@@ -1,0 +1,79 @@
+'use client';
+
+import Image from 'next/image';
+import { useSyncExternalStore } from 'react';
+import { cn } from '@/src/lib/utils';
+
+type LogoProps = {
+  className?: string;
+  iconClassName?: string;
+};
+
+const subscribe = () => () => {};
+
+export function WordMark({ className, iconClassName }: LogoProps) {
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  );
+
+  return (
+    <div
+      className={cn(
+        !mounted && 'bg-muted w-30 h-5 animate-pulse',
+        'flex items-center gap-2',
+        className
+      )}
+    >
+      {mounted && (
+        <Image
+          id="workmark"
+          src="/icon/lgc.svg"
+          width={400}
+          height={200}
+          className={cn('w-30 invert dark:invert-0', iconClassName)}
+          alt="lgc_wordmark"
+        />
+      )}
+    </div>
+  );
+}
+
+export function LogoIcon({ className, iconClassName }: LogoProps) {
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  );
+
+  return (
+    <div
+      className={cn(
+        !mounted && 'animate-pulse bg-muted',
+        'size-5 rounded',
+        className
+      )}
+    >
+      {mounted && (
+        <Image
+          id="icon"
+          width={800}
+          height={850}
+          alt="logo icon"
+          className={cn('size-full dark:invert', iconClassName)}
+          src="/icon/letsgochris.svg"
+        />
+      )}
+    </div>
+  );
+}
+
+export function LogoMark({ className }: LogoProps) {
+  return (
+    <div className={cn('flex items-center gap-3', className)}>
+      <LogoIcon />
+      <WordMark />
+    </div>
+  );
+}
