@@ -11,7 +11,6 @@ import type { Work } from '@/src/data/works';
 import { OpenExternalLink, OpenLink } from '../link';
 import { useNavigation } from '@/src/hooks/use-navigation';
 import { MaskedIcon } from '@/src/components/MaskedIcon';
-import { cn } from '@/src/lib/utils';
 import Image from 'next/image';
 
 const workIcons = {
@@ -44,6 +43,7 @@ export function ProjectCard({ work }: WorkCardProps) {
       >
         <div className="flex flex-col h-50 gap-5 relative">
           <Image
+            loading="eager"
             src={`/images/${work.coverImage}`}
             alt={`christo-razafimanga-${work.coverImage}`}
             width={1200}

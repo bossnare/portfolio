@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { SocialLinks } from './SocialLinks';
-import {cn} from '@/src/lib/utils'
+import { cn } from '@/src/lib/utils';
+import { LogoMark } from './header/logo';
 
 export function Footer() {
   return (
@@ -9,19 +10,21 @@ export function Footer() {
       <div className="flex flex-col w-full max-w-6xl gap-8 mx-auto">
         <div className="flex mt-10 md:mt-8 w-full">
           {Array.from({ length: 15 }).map((box, i) => (
-              <div
-                key={i}
-                className={cn(i % 2 ? 'bg-linear-to-b from-[#242424]/60 dark:from-#242424]/90 to-transparent' : 'bg-[#242424]/2 bg-linear-to-b from-transparent to-[#242424]/20 dark:to-[#242424]/80 -mt-20', 'size-20 shrink-0')}
-              />
-            ))}
+            <div
+              key={i}
+              className={cn(
+                i % 2
+                  ? 'bg-linear-to-b from-[#242424]/60 dark:from-#242424]/90 to-transparent'
+                  : 'bg-[#242424]/2 bg-linear-to-b from-transparent to-[#242424]/20 dark:to-[#242424]/80 -mt-20',
+                'size-20 shrink-0'
+              )}
+            />
+          ))}
         </div>
 
         <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm flex flex-col items-center text-center sm:items-start sm:text-start gap-2">
-            <p className="text-lg font-semibold font-display flex items-center gap-3">
-              <Image width={800} height={850} alt="logo icon" className="size-5 invert" src='/icon/letsgochris.svg' />
-              <Image src="/icon/lgc.svg" width={400} height={200} className="w-30" alt="lgc_wordmark" />
-            </p>
+            <LogoMark className="[#wordmark]:invert [#icon]:invert" />
             <p className="text-sm leading-6 text-[#a1a1aa]">
               Full-stack web developement & design. Creating scalable products,
               polished interfaces, and reliable experiences from concept to

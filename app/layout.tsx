@@ -2,10 +2,10 @@ import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 // import { GoogleAnalytics } from '@next/third-parties/google';
-import './globals.css';
-import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
+import { Header } from '@/src/components/Header';
 import { ThemeProvider } from '@/src/components/theme-provider';
+import './globals.css';
 
 const clashDisplay = localFont({
   src: './fonts/ClashDisplay-Variable.woff2',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 
 const personJsonLd = {
   '@context': 'https://schema.org',
-  '@id': "https://christorazafimanga.is-a.dev/#person",
+  '@id': 'https://christorazafimanga.is-a.dev/#person',
   '@type': 'Person',
   name: 'Christo Razafimanga',
   givenName: 'Christo',
@@ -50,14 +50,14 @@ const personJsonLd = {
   image: 'https://christorazafimanga.is-a.dev/images/christo.png',
   jobTitle: 'Full-Stack Web Developer & Designer',
   brand: {
-    '@type': "Brand",
-    '@id': "https://christorazafimanga.is-a.dev/#brand",
-    'name': "Let's Go Chris",
-    'alternateName': 'LGC',
-    'logo': "https://christorazafimanga.is-a.dev/images/lgc.png",
-    'url': "https://christorazafimanga.is-a.dev"
+    '@type': 'Brand',
+    '@id': 'https://christorazafimanga.is-a.dev/#brand',
+    name: "Let's Go Chris",
+    alternateName: 'LGC',
+    logo: 'https://christorazafimanga.is-a.dev/images/lgc.png',
+    url: 'https://christorazafimanga.is-a.dev',
   },
-  
+
   sameAs: [
     'https://github.com/bossnare',
     'https://www.facebook.com/thebossnare',
