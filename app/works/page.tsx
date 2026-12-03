@@ -1,4 +1,5 @@
 import { Page, PageHeader } from '@/src/components/Page';
+import { HowIWork } from '@/src/components/works/HowIWork';
 import { ProjectCard } from '@/src/components/works/ProjectCard';
 import { works } from '@/src/data/works';
 import { FolderKanban, Layers3, Sparkles } from 'lucide-react';
@@ -21,27 +22,6 @@ const summaryStats = [
   { value: '100%', label: 'Care and detail' },
 ];
 
-const process = [
-  {
-    title: 'Discover',
-    description:
-      'I frame the product problem, audience needs, and business objective before designing a solution.',
-    icon: Sparkles,
-  },
-  {
-    title: 'Design',
-    description:
-      'I shape the interface with clear structure, modern visuals, and a cohesive user journey.',
-    icon: Layers3,
-  },
-  {
-    title: 'Build',
-    description:
-      'I turn the experience into a performant, maintainable product with thoughtful implementation.',
-    icon: FolderKanban,
-  },
-];
-
 export default function WorksPage() {
   return (
     <Page id="works-page" className="pb-12 space-y-8">
@@ -61,37 +41,9 @@ export default function WorksPage() {
         ))}
       </section>
 
-      <section className="p-5 border rounded-lg border-border bg-background/90 md:p-6">
-        <div className="flex items-center justify-between gap-4 mb-5">
-          <div>
-            <p className="text-sm uppercase tracking-[0.12em] text-muted-foreground">
-              Method
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold text-foreground">
-              How I work
-            </h2>
-          </div>
-        </div>
+      <HowIWork />
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {process.map(({ title, description, icon: Icon }) => (
-            <div
-              key={title}
-              className="p-4 border rounded-md border-border dark:border-0 bg-card dark:bg-linear-to-r from-black to-black/60"
-            >
-              <div className="mb-3 inline-flex rounded-md border border-border bg-primary-foreground p-2.5 bg-[linear-gradient(to_right,rgba(148,163,184,0.6)_1px,transparent_1px),linear-gradient(to_bottom,rgba(121, 136, 151, 0.2)_1px,transparent_1px)] bg-size-[8px_8px]">
-                <Icon className="size-5 text-primary" />
-              </div>
-              <h3 className="mb-2 text-lg font-medium">{title}</h3>
-              <p className="text-sm leading-6 text-muted-foreground">
-                {description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-5">
+      <section className="space-y-5 mt-20">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-2xl font-semibold text-foreground">
             Selected works

@@ -35,7 +35,7 @@ function HeroActions() {
   return (
     <div className="flex flex-col gap-4 text-base font-medium sm:w-full sm:flex-row">
       <Link
-        className="flex items-center justify-center w-auto gap-2 px-4 transition-colors rounded-sm h-11 active:opacity-70 bg-primary text-primary-foreground hover:brightness-110 active:brightness-120"
+        className="flex items-center justify-center w-auto gap-2 px-4 font-semibold font-display transition-colors rounded-sm h-11 active:opacity-70 bg-primary text-primary-foreground hover:brightness-110 active:brightness-120"
         href="/works"
         onClick={(e) => {
           e.preventDefault();
@@ -87,27 +87,25 @@ function Technologies() {
 }
 
 function HeroStats() {
-  return (
-    null
-    // <div>
-    //   <ul className="flex justify-between gap-4 md:gap-10">
-    //     {stats.map((stat) => (
-    //       <li
-    //         key={stat.label}
-    //         className="flex flex-col items-center flex-1 gap-1.5 md:items-start"
-    //       >
-    //         <span className="text-2xl font-bold font-display text-primary">
-    //           {stat.value}
-    //           {stat.suffix}
-    //         </span>
-    //         <span className="text-sm leading-4 text-center md:text-nowrap md:text-start text-muted-foreground">
-    //           {stat.label}
-    //         </span>
-    //       </li>
-    //     ))}
-    //   </ul>
-    // </div>
-  );
+  return null;
+  // <div>
+  //   <ul className="flex justify-between gap-4 md:gap-10">
+  //     {stats.map((stat) => (
+  //       <li
+  //         key={stat.label}
+  //         className="flex flex-col items-center flex-1 gap-1.5 md:items-start"
+  //       >
+  //         <span className="text-2xl font-bold font-display text-primary">
+  //           {stat.value}
+  //           {stat.suffix}
+  //         </span>
+  //         <span className="text-sm leading-4 text-center md:text-nowrap md:text-start text-muted-foreground">
+  //           {stat.label}
+  //         </span>
+  //       </li>
+  //     ))}
+  //   </ul>
+  // </div>
 }
 
 export function HeroContent() {
