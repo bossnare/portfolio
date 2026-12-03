@@ -1,7 +1,7 @@
 export const works = [
   {
     id: 'trimly',
-    category: 'web',
+    category: 'Web app',
     type: 'Image-processing',
     name: 'Trimly',
     brandName: 'Trimly',
@@ -52,7 +52,7 @@ export const works = [
   },
   {
     id: 'melodayz-music',
-    category: 'web',
+    category: 'Web app',
     type: 'Music platform',
     name: 'MelodayzMusic',
     brandName: 'MelodayzMusic',
@@ -101,7 +101,7 @@ export const works = [
   },
   {
     id: 'talor',
-    category: 'web',
+    category: 'Web app',
     type: 'Task management app',
     name: 'Talor',
     brandName: 'Talor',
@@ -151,7 +151,7 @@ export const works = [
   },
   {
     id: 'portfolio',
-    category: 'web',
+    category: 'Portfolio',
     type: 'Portfolio website',
     name: 'Christo Razafimanga',
     brandName: "LET'S GO CHRIS",

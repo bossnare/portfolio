@@ -1,105 +1,125 @@
 'use client';
 
-import {
-  MoveRight,
-  FolderKanban,
-  GlobeCheck,
-  Music,
-  PersonStanding,
-} from 'lucide-react';
+import { MoveRight } from 'lucide-react';
+import Image from 'next/image';
+import type { KeyboardEvent } from 'react';
 import type { Work } from '@/src/data/works';
 import { OpenExternalLink, OpenLink } from '../link';
 import { useNavigation } from '@/src/hooks/use-navigation';
 import { MaskedIcon } from '@/src/components/MaskedIcon';
-import Image from 'next/image';
-
-const workIcons = {
-  music: Music,
-  'folder-kanban': FolderKanban,
-  'globe-check': GlobeCheck,
-  'person-standing': PersonStanding,
-};
+import { cn } from '@/src/lib/utils';
 
 type WorkCardProps = {
   work: Work;
+  className?: string;
 };
 
-const linkButtonCn =
-  'p-4 rounded-full hover:bg-foreground hover:text-background active:text-background active:bg-foreground';
+// Round arrow button: fills with the accent on card hover / press.
+const arrowCn =
+  'grid size-11 shrink-0 place-items-center rounded-full border border-border ' +
+  'transition-all duration-300 motion-reduce:transition-none ' +
+  'group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground ' +
+  'group-focus-visible:border-secondary group-focus-visible:bg-secondary group-focus-visible:text-secondary-foreground ' +
+  'hover:scale-105 active:scale-95';
 
-export function ProjectCard({ work }: WorkCardProps) {
-  const Icon = workIcons[work.icon as keyof typeof workIcons];
+const arrowIconCn =
+  'size-[18px] transition-transform duration-300 motion-reduce:transition-none group-hover:-rotate-45';
+
+export function ProjectCard({ work, className }: WorkCardProps) {
   const { goTo } = useNavigation();
+  const href = `/works/${work.id}`;
+
+  const open = () => goTo({ href });
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return; // ignore keys from inner links
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      open();
+    }
+  };
 
   return (
     <div
+      role="link"
       tabIndex={0}
-      className="cursor-pointer group hover:bg-muted/50 active:bg-muted-foreground/40"
+      title={work.brandName}
+      aria-label={`${work.brandName}, ${work.personal ? 'view work' : 'view details'}`}
+      onClick={open}
+      onKeyDown={onKeyDown}
+      className={cn(
+        'group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card',
+        'transition-[border-color,transform] duration-300 motion-reduce:transition-none',
+        'hover:border-secondary/40 active:scale-[0.985]',
+        'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary',
+        'before:absolute before:inset-0 active:before:opacity-100 before:opacity-0 before:bg-muted/50 before:z-12 before:pointer-events-none',
+        className
+      )}
     >
-      <div
-        title={work.brandName}
-        onClick={() => goTo({ href: `/works/${work.id}` })}
-        className="flex flex-col transition-colors shadow-xl group-hover:bg-card/80 bg-card overflow-hidden border rounded-2xl border-border/80 group-hover:border-border group-active:border-border group-active:opacity-60"
-      >
-        <div className="flex flex-col h-50 gap-5 relative">
-          <Image
-            loading="eager"
-            src={`/images/${work.coverImage}`}
-            alt={`christo-razafimanga-${work.coverImage}`}
-            width={1200}
-            height={800}
-            className="object-cover size-full"
-          />
-          <div className="flex flex-col px-2 backdrop-blur-xs bg-card/80 dark:bg-black/80 absolute bottom-0 inset-x-0 gap-5 py-2">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <div
-                  style={{ backgroundColor: work.color }}
-                  className="flex items-center gap-2 justify-center size-8 rounded-full"
-                >
-                  {work.logoIcon && (
-                    <MaskedIcon
-                      style={{ backgroundColor: work.textColor }}
-                      icon={work.logoIcon}
-                      className="size-5"
-                    />
-                  )}
-                </div>
+      {/* Cover: clean, no blur overlay */}
+      <div className="relative m-2 aspect-16/10 overflow-hidden rounded-[9px] bg-muted">
+        <span className="absolute bg-black/55 top-3 left-3 border border-white/20 backdrop-blur-md rounded-full py-1 text-[13px] z-10 px-3">
+          {work.category}
+        </span>
+        <Image
+          src={`/images/${work.coverImage}`}
+          alt={`${work.brandName} preview`}
+          fill
+          sizes="(min-width: 1000px) 33vw, (min-width: 760px) 50vw, 100vw"
+          className="object-cover transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-105"
+        />
+        <div className="absolute inset-0 pointer-events-none bg-linear-to-t from-black/40 to-transparent" />
+      </div>
 
-                <span className="font-semibold">{work.brandName}</span>
-              </div>
-
-              <span className="line-clamp-2 text-[15px] leading-5 text-foreground/80 dark:text-muted-foreground">
-                {work.description}
-              </span>
-            </div>
+      {/* Content */}
+      <div className="flex flex-col flex-1 gap-3 px-5 pt-3">
+        <div className="flex items-center gap-3">
+          <div
+            style={{ backgroundColor: work.color }}
+            className="grid size-10 shrink-0 place-items-center rounded-xl"
+          >
+            {work.logoIcon && (
+              <MaskedIcon
+                style={{ backgroundColor: work.textColor }}
+                icon={work.logoIcon}
+                className="size-5"
+              />
+            )}
           </div>
+          <h3 className="text-xl font-bold leading-tight tracking-tight">
+            {work.brandName}
+          </h3>
         </div>
 
-        <div className="flex items-center justify-between py-2 px-2 pb-2 text-">
-          <span className="text-sm">
-            {work.personal ? 'View work' : 'View details'}
-          </span>
+        <p className="line-clamp-3 text-[15px] leading-6 text-muted-foreground">
+          {work.description}
+        </p>
+      </div>
 
-          {work.personal ? (
-            <OpenExternalLink
-              onClick={(e) => e.stopPropagation()}
-              href={work.link}
-              className={linkButtonCn}
-            >
-              <MoveRight className="size-4" />
-            </OpenExternalLink>
-          ) : (
-            <OpenLink
-              className={linkButtonCn}
-              onClick={(e) => e.stopPropagation()}
-              href={`/works/${work.id}`}
-            >
-              {' '}
-              <MoveRight className="size-4" />
-            </OpenLink>
-          )}
-        </div>
+      {/* Footer / CTA */}
+      <div className="flex items-center justify-between py-4 mx-5 mt-4 border-t border-border">
+        <span className="font-semibold transition-colors duration-300 group-hover:text-secondary">
+          {work.personal ? 'View work' : 'View details'}
+        </span>
+
+        {work.personal ? (
+          <OpenExternalLink
+            href={work.link}
+            aria-label={`Open ${work.brandName}`}
+            onClick={(e) => e.stopPropagation()}
+            className={arrowCn}
+          >
+            <MoveRight className={arrowIconCn} />
+          </OpenExternalLink>
+        ) : (
+          <OpenLink
+            href={href}
+            aria-label={`Open ${work.brandName} details`}
+            onClick={(e) => e.stopPropagation()}
+            className={arrowCn}
+          >
+            <MoveRight className={arrowIconCn} />
+          </OpenLink>
+        )}
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ export function Footer() {
 
         <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm flex flex-col items-center text-center sm:items-start sm:text-start gap-2">
-            <LogoMark className="[#wordmark]:invert [#icon]:invert" />
+            <LogoMark className="[#icon]:invert!" />
             <p className="text-sm leading-6 text-[#a1a1aa]">
               Full-stack web developement & design. Creating scalable products,
               polished interfaces, and reliable experiences from concept to
