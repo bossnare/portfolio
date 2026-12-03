@@ -85,14 +85,24 @@ export function ProjectCard({ work, className }: WorkCardProps) {
               />
             )}
           </div>
-          <h3 className="text-xl font-bold leading-tight tracking-tight">
+          <h3 className="text-xl font-semibold leading-tight tracking-tight">
             {work.brandName}
           </h3>
         </div>
 
-        <p className="line-clamp-3 text-[15px] leading-6 text-muted-foreground">
+        <p className="line-clamp-2 text-[15px] leading-6 text-muted-foreground">
           {work.description}
         </p>
+        <ul className="flex flex-wrap gap-2">
+          {work.technologies.map((tech) => (
+            <li
+              key={tech}
+              className="px-3 py-1 text-xs border rounded-md border-border backdrop-blur-md"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Footer / CTA */}
