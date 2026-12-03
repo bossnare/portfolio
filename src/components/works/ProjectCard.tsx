@@ -20,10 +20,10 @@ const arrowCn =
   'transition-all duration-300 motion-reduce:transition-none ' +
   'group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground ' +
   'group-focus-visible:border-secondary group-focus-visible:bg-secondary group-focus-visible:text-secondary-foreground ' +
-  'hover:scale-105 active:scale-95';
+  'hover:scale-105 active:scale-95 active:bg-secondary';
 
 const arrowIconCn =
-  'size-[18px] transition-transform duration-300 motion-reduce:transition-none group-hover:-rotate-45';
+  'size-[18px] transition-transform duration-300 motion-reduce:transition-none group-hover:-rotate-45 active:-rotate-45';
 
 export function ProjectCard({ work, className }: WorkCardProps) {
   const { goTo } = useNavigation();
