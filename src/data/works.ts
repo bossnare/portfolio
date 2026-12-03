@@ -1,7 +1,7 @@
 export const works = [
   {
     id: 'trimly',
-    category: 'web',
+    category: 'Web app',
     type: 'Image-processing',
     name: 'Trimly',
     brandName: 'Trimly',
@@ -52,12 +52,12 @@ export const works = [
   },
   {
     id: 'melodayz-music',
-    category: 'web',
+    category: 'Web app',
     type: 'Music platform',
     name: 'MelodayzMusic',
     brandName: 'MelodayzMusic',
     description:
-      'A modern music streaming platform built with Next.js and Tailwind CSS. Features seamless audio playback, personalized playlist creation, and a responsive user interface.',
+      'A modern music streaming platform with personalised recommendations and seamless audio playback.',
     icon: 'music',
     coverImage: 'melodayzmusic-dashboard-screenshot.png',
     logoIcon: 'melodayzmusic.svg',
@@ -101,12 +101,12 @@ export const works = [
   },
   {
     id: 'talor',
-    category: 'web',
+    category: 'Web app',
     type: 'Task management app',
     name: 'Talor',
     brandName: 'Talor',
     description:
-      'A collaborative task management application featuring intercative Kanban boards, drag-and-drop functionality, and real-time updates powered by React/Vite and NestJS.',
+      'A collaborative task management with intercative Kanban boards and drag-and-drop.',
     icon: 'folder-kanban',
     coverImage: 'talor-homepage-screenshot.png',
     logoIcon: 'talor.svg',
@@ -151,12 +151,12 @@ export const works = [
   },
   {
     id: 'portfolio',
-    category: 'web',
+    category: 'Portfolio',
     type: 'Portfolio website',
     name: 'Christo Razafimanga',
     brandName: "LET'S GO CHRIS",
     description:
-      'My personal portfolio website designed to showcase my skills, projects, and professional journey. Focused on high performance, clean UI/UX, and accessibility.',
+      'Bilingual personal site with a polished, fast and accessible interface.',
     icon: 'globe-check',
     logoIcon: 'letsgochris.svg',
     color: '#191414',

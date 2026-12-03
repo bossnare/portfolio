@@ -8,6 +8,7 @@ import { Tab, tabs } from './header/Tab';
 import { LanguageSwitch } from './header/LanguageSwitch';
 import { usePathname } from 'next/navigation';
 import { WordMark } from './header/logo';
+import Link from 'next/link';
 
 export function Header() {
   const [isOpenMenu, setIsOpenMenu] = useState(false);
@@ -31,7 +32,9 @@ export function Header() {
   return (
     <header className="sticky w-full top-0 z-1000 bg-background dark:bg-black [#131313]">
       <nav className="flex items-center justify-between px-5 py-2.5 md:py-5 md:px-14">
-        <WordMark />
+        <Link href="/">
+          <WordMark />
+        </Link>
 
         <ul className="items-center hidden gap-10 tracking-tight lg:flex">
           {tabs.map((tab) => (

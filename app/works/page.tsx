@@ -4,14 +4,15 @@ import { works } from '@/src/data/works';
 import { FolderKanban, Layers3, Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
 
-const description = "A collection of product ideas, web experiences, and design-driven projects built with clarity and purpose."
+const description =
+  'A collection of product ideas, web experiences, and design-driven projects built with clarity and purpose.';
 
 export const metadata: Metadata = {
   title: 'Works',
   description,
   alternates: {
-    canonical: '/works'
-  }
+    canonical: '/works',
+  },
 };
 
 const summaryStats = [
@@ -44,11 +45,7 @@ const process = [
 export default function WorksPage() {
   return (
     <Page id="works-page" className="pb-12 space-y-8">
-      <PageHeader
-        startTitle="my"
-        title="works"
-        description={description}
-      />
+      <PageHeader startTitle="my" title="works" description={description} />
 
       <section className="grid gap-4 md:grid-cols-3">
         {summaryStats.map((item) => (
@@ -85,9 +82,7 @@ export default function WorksPage() {
               <div className="mb-3 inline-flex rounded-md border border-border bg-primary-foreground p-2.5 bg-[linear-gradient(to_right,rgba(148,163,184,0.6)_1px,transparent_1px),linear-gradient(to_bottom,rgba(121, 136, 151, 0.2)_1px,transparent_1px)] bg-size-[8px_8px]">
                 <Icon className="size-5 text-primary" />
               </div>
-              <h3 className="mb-2 text-lg font-medium">
-                {title}
-              </h3>
+              <h3 className="mb-2 text-lg font-medium">{title}</h3>
               <p className="text-sm leading-6 text-muted-foreground">
                 {description}
               </p>
@@ -110,7 +105,7 @@ export default function WorksPage() {
           {works.map((work) => {
             return (
               <article key={work.id}>
-                <ProjectCard work={work} />
+                <ProjectCard className="h-full" work={work} />
               </article>
             );
           })}
