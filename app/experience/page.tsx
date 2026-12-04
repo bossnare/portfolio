@@ -139,7 +139,7 @@ export default function ExperiencesPage() {
                   </p>
                 </div>
 
-                <Tag className="inline-flex w-fit text-xs items-center rounded-full uppercase tracking-[0.08em] text-muted-foreground">
+                <Tag className="inline-flex w-fit text-xs px-2.5 items-center rounded-full uppercase tracking-[0.08em] text-muted-foreground">
                   {item.type}
                 </Tag>
               </div>
