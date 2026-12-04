@@ -28,7 +28,7 @@ export function WordMark({ className, iconClassName }: LogoProps) {
     >
       {mounted && (
         <Image
-          id="workmark"
+          id="wordmark"
           src="/icon/lgc.svg"
           width={400}
           height={200}

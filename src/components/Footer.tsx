@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="w-full mt-auto px-4 py-10 overflow-x-hidden bg-linear-to-b from-transparent via-black via-30% to-black text-background dark:text-foreground dark:bg-linear-to-b from-transparent to-zinc-950 md:px-0 md:py-12">
       <div className="flex flex-col w-full max-w-6xl gap-8 mx-auto">
-        <div className="flex mt-10 md:mt-8 w-full">
+        <div className="flex w-full mt-10 md:mt-8">
           {Array.from({ length: 15 }).map((box, i) => (
             <div
               key={i}
@@ -23,8 +23,8 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-sm flex flex-col items-center text-center sm:items-start sm:text-start gap-2">
-            <LogoMark className="[#icon]:invert!" />
+          <div className="flex flex-col items-center max-w-sm gap-2 text-center sm:items-start sm:text-start">
+            <LogoMark className="[&_#wordmark]:invert-0! dark:[&_#wordmark]:invert-0! [&_#icon]:invert! dark:[&_#icon]:invert!" />
             <p className="text-sm leading-6 text-[#a1a1aa]">
               Full-stack web developement & design. Creating scalable products,
               polished interfaces, and reliable experiences from concept to
