@@ -43,7 +43,7 @@ export default function WorksPage() {
 
       <HowIWork />
 
-      <section className="space-y-5 mt-20">
+      <section className="space-y-5 mt-18">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-2xl font-semibold text-foreground">
             Selected works

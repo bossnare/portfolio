@@ -1,9 +1,10 @@
 import { expertiseLevel, skills } from '@/src/data/skills';
-import { Gauge } from 'lucide-react'
+import { Gauge } from 'lucide-react';
+import { Tag } from '../ui/tag';
 
 export function SkillsExpertise() {
   return (
-    <section className="flex flex-col items-start justify-center w-full min-h-screen pb-10 md:pb-0 gap-10 md:gap-10 md:items-center">
+    <section className="flex flex-col items-start justify-center w-full min-h-screen gap-10 pb-10 md:pb-0 md:gap-10 md:items-center">
       <div className="space-y-4 md:text-center">
         <h3 className="max-w-md text-3xl">Skills & Expertise</h3>
         <p className="max-w-md text-sm text-muted-foreground">
@@ -21,15 +22,16 @@ export function SkillsExpertise() {
               <span className="p-1.5 border rounded-md bg-background border-border">
                 <skill.icon className="size-5" aria-hidden={true} />
               </span>
-              <span className="font-medium font-display text-xl">{skill.name}</span>
+              <span className="text-xl font-medium font-display">
+                {skill.name}
+              </span>
             </div>
             <ul className="flex flex-wrap gap-2">
               {skill.skillItems.map((item) => (
-                <li
-                  key={item}
-                  className="p-0.5 px-2.5 text-sm border text-foreground border-border bg-muted"
-                >
-                  {item}
+                <li key={item}>
+                  <Tag className="rounded-sm text-foreground text-xs bg-muted">
+                    {item}
+                  </Tag>
                 </li>
               ))}
             </ul>
@@ -38,11 +40,13 @@ export function SkillsExpertise() {
 
         <div className="flex flex-col gap-4 p-4 border rounded-lg md:col-span-2 bg-card border-border">
           <div className="flex items-center gap-3">
-              <span className="p-1.5 border rounded-md bg-background border-border">
-                <Gauge className="size-5" aria-hidden={true} />
-              </span>
-              <span className="font-medium font-display text-xl">Expertise Level</span>
-            </div>
+            <span className="p-1.5 border rounded-md bg-background border-border">
+              <Gauge className="size-5" aria-hidden={true} />
+            </span>
+            <span className="text-xl font-medium font-display">
+              Expertise Level
+            </span>
+          </div>
           <div className="grid items-center w-full gap-3 md:gap-6 md:grid-cols-2">
             {expertiseLevel.map((level) => (
               <div key={level.name} className="flex items-center gap-4 text-sm">
@@ -53,9 +57,7 @@ export function SkillsExpertise() {
                     style={{ width: `${level.percent}%` }}
                   />
                 </div>
-                <span className="min-w-10">
-                  {level.percent}%
-                </span>
+                <span className="min-w-10">{level.percent}%</span>
               </div>
             ))}
           </div>

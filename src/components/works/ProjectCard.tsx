@@ -8,6 +8,7 @@ import { OpenExternalLink, OpenLink } from '../link';
 import { useNavigation } from '@/src/hooks/use-navigation';
 import { MaskedIcon } from '@/src/components/MaskedIcon';
 import { cn } from '@/src/lib/utils';
+import { Tag } from '../ui/tag';
 
 type WorkCardProps = {
   work: Work;
@@ -57,9 +58,9 @@ export function ProjectCard({ work, className }: WorkCardProps) {
     >
       {/* Cover: clean, no blur overlay */}
       <div className="relative m-2 aspect-16/10 overflow-hidden rounded-[9px] bg-muted">
-        <span className="absolute bg-black/55 top-3 left-3 border border-white/20 backdrop-blur-md rounded-full py-1 text-[13px] z-10 px-3">
+        <Tag className="absolute bg-black/55 top-3 left-3 text-white border-white/20 backdrop-blur-md rounded-full text-[13px] z-10">
           {work.category}
-        </span>
+        </Tag>
         <Image
           src={`/images/${work.coverImage}`}
           alt={`${work.brandName} preview`}
@@ -95,11 +96,8 @@ export function ProjectCard({ work, className }: WorkCardProps) {
         </p>
         <ul className="flex flex-wrap gap-2">
           {work.technologies.map((tech) => (
-            <li
-              key={tech}
-              className="px-3 py-1 text-xs border rounded-md border-border backdrop-blur-md"
-            >
-              {tech}
+            <li key={tech}>
+              <Tag className="text-xs">{tech}</Tag>
             </li>
           ))}
         </ul>
