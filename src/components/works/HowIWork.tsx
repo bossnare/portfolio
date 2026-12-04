@@ -68,8 +68,8 @@ export function HowIWork() {
               {/* Rail: vertical on mobile, horizontal on desktop */}
               <div className="flex flex-col items-center md:w-full md:flex-row">
                 <div
-                  className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-full border bg-background text-primary ${
-                    isLast ? 'border-primary' : 'border-border'
+                  className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-full border bg-background text-foreground ${
+                    isLast ? 'border-foreground' : 'border-border'
                   }`}
                 >
                   <Icon className="size-5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function HowIWork() {
               </div>
 
               <div className="flex flex-col pt-1 pb-10 md:pb-0 md:pt-0">
-                <span className="font-display text-[13px] font-medium tracking-wide text-muted-foreground">
+                <span className="font-display text-[13px] font-medium tracking-wide text-primary">
                   Step {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-1 text-xl font-semibold leading-tight tracking-tight font-display">

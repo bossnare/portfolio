@@ -110,7 +110,7 @@ export default function RootLayout({
       <body className="font-sans font-[optical-sizing:auto] flex flex-col">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
@@ -119,7 +119,7 @@ export default function RootLayout({
             <main className="w-full pt-8 pb-20 md:pt-0">{children}</main>
             <Footer />
 
-            {/* <a href="/personna" className="fixed right-4 bottom-6 rounded-full active:opacity-80 size-14 shadow-md border bg-background dark:bg-black hover:bg-muted dark:hover:bg-muted/50 active:bg-muted border-border flex items-center justify-center">
+            {/* <a href="/personna" className="fixed flex items-center justify-center border rounded-full shadow-md right-4 bottom-6 active:opacity-80 size-14 bg-background dark:bg-black hover:bg-muted dark:hover:bg-muted/50 active:bg-muted border-border">
               <img src="/icon/ai_icon.svg" className="size-12 dark:invert" />
             </a> */}
           </div>
