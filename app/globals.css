@@ -4,12 +4,17 @@
 :root {
   --background: #f5f5f5;
   --foreground: #000000;
-  --primary: #1DB954; /* #b8d83c; */
+  --primary: #1db954; /* #b8d83c; */
   --secondary: #000000;
   --secondary-foreground: #f5f5f5;
   --card: #fafafa;
   --muted: #dddcdc;
   --muted-foreground: #616566;
+  /* Hover/selected item background (#f4f4f5). */
+  --accent: oklch(0.967 0.001 286);
+  /* Text on accent. */
+  --accent-foreground: oklch(0.145 0.002 286);
+  --input: oklch(0 0 0 / 16%);
   --primary-foreground: #ffffff;
   --border: #dedede;
 }
@@ -25,6 +30,9 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-primary-foreground: var(--primary-foreground);
   --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-input: var(--input);
   --font-sans: var(--font-satoshi);
   --font-display: var(--font-clash-display);
 }
@@ -32,18 +40,21 @@
 .dark {
   --background: #171717;
   --foreground: #f5f5f5;
-  --primary: #1ED760;/* #d3f467 */
+  --primary: #1ed760; /* #d3f467 */
   --secondary: #ffffff;
   --secondary-foreground: #000000;
   --card: #151515;
   --muted: #242424;
+  --accent: oklch(0.22 0.01 286);
+   --accent-foreground: oklch(0.967 0.001 286);
   --muted-foreground: oklch(0.75 0 0);
+  --input: oklch(1 0 0 / 16%);
   --primary-foreground: #000000;
   --border: #303030;
 }
 
 body {
-  @apply bg-[#EDEDED] dark:bg-black selection:bg-primary selection:text-primary-foreground; 
+  @apply bg-[#EDEDED] dark:bg-black selection:bg-primary selection:text-primary-foreground;
   color: var(--foreground);
 }
 
