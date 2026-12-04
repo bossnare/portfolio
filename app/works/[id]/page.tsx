@@ -6,6 +6,7 @@ import { works } from '@/src/data/works';
 import { Page } from '@/src/components/Page';
 import { MaskedIcon } from '@/src/components/MaskedIcon';
 import { OpenExternalLink } from '@/src/components/link';
+import { Tag } from '@/src/components/ui/tag';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -104,7 +105,7 @@ export default async function WorkPage({ params }: Props) {
             <div className="flex flex-wrap items-center gap-3 mt-2">
               <OpenExternalLink
                 href={work.link}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-display font-bold text-primary-foreground transition hover:brightness-110 active:scale-[0.98] active:opacity-80"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-display font-semibold text-primary-foreground transition hover:brightness-110 active:scale-[0.98] active:opacity-80"
               >
                 Visit live site
                 <ArrowUpRight className="size-4" />
@@ -145,7 +146,7 @@ export default async function WorkPage({ params }: Props) {
           {meta.map((item) => (
             <div key={item.label} className="flex flex-col gap-1">
               <dt className="text-sm text-muted-foreground">{item.label}</dt>
-              <dd className="text-base font-bold font-display md:text-lg">
+              <dd className="text-base font-semibold font-display md:text-lg">
                 {item.value}
               </dd>
             </div>
@@ -170,7 +171,7 @@ export default async function WorkPage({ params }: Props) {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-lg font-bold font-display md:text-xl">
+                  <h3 className="text-lg font-semibold font-display md:text-xl">
                     {feature.title}
                   </h3>
                   <p className="text-muted-foreground">{feature.description}</p>
@@ -183,11 +184,8 @@ export default async function WorkPage({ params }: Props) {
             <span className="text-sm text-muted-foreground">Technologies</span>
             <ul className="flex flex-wrap gap-2">
               {work.technologies.map((tech) => (
-                <li
-                  key={tech}
-                  className="px-3 py-1 text-sm border rounded-lg border-border"
-                >
-                  {tech}
+                <li key={tech}>
+                  <Tag>{tech}</Tag>
                 </li>
               ))}
             </ul>

@@ -1,17 +1,18 @@
 import { LetsWork } from '@/src/components/LetsWork';
 import { Page, PageHeader } from '@/src/components/Page';
+import { Tag } from '@/src/components/ui/tag';
 import { BriefcaseBusiness, PanelsTopLeft, Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
 
-const description = "I design and build digital experiences at the intersection of strategy, interface design, and modern web development."
+const description =
+  'I design and build digital experiences at the intersection of strategy, interface design, and modern web development.';
 
 export const metadata: Metadata = {
   title: 'Experiences',
   description,
   alternates: {
-    canonical: "/experience"
-  }
-
+    canonical: '/experience',
+  },
 };
 
 const expertise = [
@@ -66,7 +67,7 @@ const experiences = [
       'CMS integrations',
       'HTML',
       'CSS',
-      'JavaScript'
+      'JavaScript',
     ],
   },
   {
@@ -76,7 +77,16 @@ const experiences = [
     company: 'Personal projects',
     summary:
       'Developed a portfolio of experiments and client-ready prototypes focused on clean code, design quality, and practical business value.',
-    highlights: ['Design sprints', 'Prototyping', 'Iterative improvement', 'HTML', 'Tailwind CSS', 'JavaScript/TypeScript', 'Linux', 'WSL'],
+    highlights: [
+      'Design sprints',
+      'Prototyping',
+      'Iterative improvement',
+      'HTML',
+      'Tailwind CSS',
+      'JavaScript/TypeScript',
+      'Linux',
+      'WSL',
+    ],
   },
 ];
 
@@ -129,9 +139,9 @@ export default function ExperiencesPage() {
                   </p>
                 </div>
 
-                <span className="inline-flex w-fit items-center rounded-full border border-border px-2.5 py-1 text-xs uppercase tracking-[0.08em] text-muted-foreground">
+                <Tag className="inline-flex w-fit text-xs items-center rounded-full uppercase tracking-[0.08em] text-muted-foreground">
                   {item.type}
-                </span>
+                </Tag>
               </div>
 
               <p className="max-w-2xl text-sm leading-7 text-muted-foreground">
@@ -140,11 +150,10 @@ export default function ExperiencesPage() {
 
               <ul className="flex flex-wrap gap-2">
                 {item.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="px-3 py-1 text-xs border rounded-full border-border bg-muted/80 text-foreground"
-                  >
-                    {highlight}
+                  <li key={highlight}>
+                    <Tag className="text-xs rounded-full bg-muted/80 text-foreground">
+                      {highlight}
+                    </Tag>
                   </li>
                 ))}
               </ul>
