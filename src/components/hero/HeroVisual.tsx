@@ -33,7 +33,7 @@ export function HeroVisual() {
         transition={{ duration: 0.6 }}
       >
         <Image
-          className="relative z-12 mx-auto block h-auto w-90 object-contain sm:w-130 lg:w-120 xl:w-135"
+          className="relative z-12 mx-auto block h-auto w-90 object-contain sm:w-95 lg:w-120 xl:w-135"
           src="/images/profile.png"
           alt="Christo Razafimanga"
           width={800}

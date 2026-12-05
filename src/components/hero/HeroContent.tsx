@@ -114,7 +114,7 @@ function HeroStats() {
 
 export function HeroContent() {
   return (
-    <div className="flex flex-col max-w-3xl flex-1 w-full min-w-0 items-center justify-between gap-8 md:items-start dark:bg-black">
+    <div className="flex flex-col max-w-3xl flex-1 w-full md:min-w-0 items-center justify-between gap-8 md:items-start dark:bg-black">
       <HeroIntroduction />
       <HeroActions />
       <Availability />
