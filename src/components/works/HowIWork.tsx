@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { FolderKanban, Layers3, Rocket, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -44,68 +47,131 @@ const pillCn =
   'w-fit rounded-lg border border-border px-3.5 py-1.5 text-sm text-muted-foreground';
 
 export function HowIWork() {
+  const [active, setActive] = useState(0);
+  const progress = ((active + 1) / steps.length) * 100;
+
   return (
     <section aria-labelledby="how-i-work" className="flex flex-col gap-5">
-      <span className={pillCn}>Method</span>
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-5">
+          <span className={pillCn}>Method</span>
+          <h2
+            id="how-i-work"
+            className="font-display text-3xl font-extrabold leading-none tracking-tight md:text-6xl"
+          >
+            How I work.
+          </h2>
+        </div>
+        <p className="max-w-sm text-base text-muted-foreground md:text-lg">
+          A simple process, from the first idea to a launch I can stand behind.
+        </p>
+      </div>
 
-      <h2
-        id="how-i-work"
-        className="text-2xl font-semibold leading-tight tracking-tight font-display"
-      >
-        How I work.
-      </h2>
-
-      <p className="max-w-md text-base text-muted-foreground md:text-lg">
-        A simple process, from the first idea to a launch I can stand behind.
-      </p>
-
-      <ol className="flex flex-col mt-6 md:grid md:grid-cols-4 md:gap-8">
+      {/* One seamless strip: no gaps, only thin dividers */}
+      <ol className="mt-6 flex flex-col overflow-hidden rounded-3xl border border-border bg-card md:h-104 md:flex-row">
         {steps.map(({ title, description, icon: Icon, tags }, i) => {
-          const isLast = i === steps.length - 1;
+          const isActive = i === active;
 
           return (
-            <li key={title} className="flex gap-5 md:flex-col md:gap-6">
-              {/* Rail: vertical on mobile, horizontal on desktop */}
-              <div className="flex flex-col items-center md:w-full md:flex-row">
+            <li
+              key={title}
+              onMouseEnter={() => setActive(i)}
+              className={`relative overflow-hidden border-t border-border first:border-t-0 md:basis-0 md:border-t-0 md:border-l md:first:border-l-0 md:transition-[flex-grow] md:duration-500 md:ease-out motion-reduce:transition-none ${
+                isActive ? 'md:grow-[3.2]' : 'md:grow'
+              }`}
+            >
+              {/* Soft glow, primary only */}
+              {isActive && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-primary/20 blur-3xl"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-6 top-2 hidden select-none font-display text-[10rem] font-extrabold leading-none text-primary/10 md:block"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </>
+              )}
+
+              <div className="relative flex gap-4 p-5 md:h-full md:flex-col md:justify-between md:p-6">
                 <div
-                  className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-full border bg-background text-foreground ${
-                    isLast ? 'border-foreground' : 'border-border'
+                  className={`grid size-12 shrink-0 place-items-center rounded-full border bg-background text-primary transition-colors ${
+                    isActive ? 'border-primary' : 'border-border'
                   }`}
                 >
                   <Icon className="size-5" aria-hidden="true" />
                 </div>
-                {!isLast && (
-                  <div
-                    aria-hidden="true"
-                    className="my-1.5 w-px flex-1 bg-border md:mx-3 md:my-0 md:h-px md:w-auto"
-                  />
-                )}
-              </div>
 
-              <div className="flex flex-col pt-1 pb-10 md:pb-0 md:pt-0">
-                <span className="font-display text-[13px] font-medium tracking-wide text-primary">
-                  Step {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-1 text-xl font-semibold leading-tight tracking-tight font-display">
-                  {title}
-                </h3>
-                <p className="mt-2 text-muted-foreground">{description}</p>
+                <div className="flex flex-col">
+                  <span className="font-display text-[13px] font-medium tracking-wide text-primary">
+                    {isActive ? 'Step ' : ''}
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
 
-                <ul className="flex flex-wrap gap-2 mt-4">
-                  {tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-md border border-border px-2.5 py-0.5 text-[13px] text-muted-foreground"
+                  <h3
+                    className={`mt-1 font-display font-bold leading-tight tracking-tight ${
+                      isActive
+                        ? 'text-2xl md:text-4xl'
+                        : 'text-xl text-foreground/80'
+                    }`}
+                  >
+                    {/* Whole panel is the hit area */}
+                    <button
+                      type="button"
+                      aria-expanded={isActive}
+                      aria-controls={`step-${i}`}
+                      onClick={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                      className="text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary"
                     >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
+                      {title}
+                    </button>
+                  </h3>
+
+                  <div
+                    id={`step-${i}`}
+                    className={isActive ? 'block' : 'hidden'}
+                  >
+                    <p className="mt-3 max-w-sm text-muted-foreground">
+                      {description}
+                    </p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-lg border border-border px-3 py-0.5 text-sm text-muted-foreground"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
             </li>
           );
         })}
       </ol>
+
+      {/* Progress line (desktop) */}
+      <div aria-hidden="true" className="mt-4 hidden flex-col gap-3 md:flex">
+        <div className="relative h-px bg-border">
+          <span
+            style={{ width: `${progress}%` }}
+            className="absolute -top-px left-0 h-0.75 rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none"
+          />
+        </div>
+        <div className="flex justify-between text-sm text-muted-foreground">
+          {steps.map((s, i) => (
+            <span key={s.title} className={i === active ? 'text-primary' : ''}>
+              {s.title}
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

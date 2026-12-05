@@ -3,6 +3,7 @@
 import { Plus } from 'lucide-react';
 import { motion } from 'motion/react';
 import Image from 'next/image';
+import { stats } from '@/src/data/stats';
 import { useReveal } from '@/src/hooks/use-reveal';
 
 export function HeroVisual() {
@@ -11,8 +12,20 @@ export function HeroVisual() {
     amount: 0.5,
   });
 
+  // Small floating chip (only shown if a "projects" stat exists).
+  const projectsStat = stats.find((s) => /project/i.test(s.label));
+
   return (
-    <div className="relative overflow-hidden md:w-1/2">
+    // Wrapper: relative only, NO overflow, so the chip can stick out.
+    <div className="relative">
+      {/* Clipped frame: every decoration lives in here */}
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card pt-10 md:pt-14">
+      {/* Soft glow, primary only */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 z-0 size-80 rounded-full bg-primary/20 blur-3xl"
+      />
+
       <motion.div
         ref={ref}
         initial={{ opacity: 0, y: 40 }}
@@ -20,7 +33,7 @@ export function HeroVisual() {
         transition={{ duration: 0.6 }}
       >
         <Image
-          className="relative object-contain h-auto mx-auto w-80 lg:w-105 sm:w-85 xl:w-140 z-12"
+          className="relative z-12 mx-auto block h-auto w-90 object-contain sm:w-130 lg:w-120 xl:w-130"
           src="/images/profile.png"
           alt="Christo Razafimanga"
           width={800}
@@ -28,32 +41,35 @@ export function HeroVisual() {
           priority
         />
       </motion.div>
+
       <div className="absolute inset-0 z-10 bg-[radial-gradient(circle,rgba(115,115,115)_1px,transparent_1px)] dark:bg-[radial-gradient(circle,rgba(148,163,184,0.6)_1px,transparent_1px)] bg-size-[24px_24px] opacity-50 mask-[radial-gradient(circle_at_center,black_35%,transparent_100%)] [-webkit-mask-image:radial-gradient(circle_at_center,black_35%,transparent_100%)]"></div>
-      <Image
-        className="absolute hidden top-0 object-contain h-auto dark:invert -right-10 w-35 lg:w-45 sm:w-40 xl:w-50 z-11"
-        src="/icon/graphic-1.svg"
-        alt="graphic-1"
-        width={600}
-        height={600}
-        priority
-      />
-      <div className="flex z-10 bottom-15 md:bottom-40 absolute">
-            {Array.from({length:4}).map((box, i) => (
-              <div key={i} style={{marginTop: i % 2 ? '-28px' : '0px'}} className="bg-foreground size-7" />
-            ))}
+
+      <div className="absolute bottom-15 sm:bottom-6 z-10 flex lg:bottom-40">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div
+            key={i}
+            style={{ marginTop: i % 2 ? '-28px' : '0px' }}
+            className="size-7 bg-foreground"
+          />
+        ))}
       </div>
-      <Image
-        className="absolute hidden left-0 object-contain h-auto dark:invert -bottom-10 w-35 lg:w-45 sm:w-40 xl:w-50 z-11"
-        src="/icon/graphic-2.svg"
-        alt="graphic-2"
-        width={600}
-        height={600}
-        priority
-      />
-      <div className="absolute z-20 rounded-full border-3 size-3 md:size-4 border-foreground top-10 left-8 md:top-20 md:left-30"></div>
-      <div className="absolute z-20 bottom-50 right-14 md:bottom-80 md:right-38">
+
+      {/* <div className="absolute left-8 top-10 z-20 size-3 rounded-full border-3 border-foreground md:left-30 md:top-20 md:size-4"></div>
+      <div className="absolute bottom-50 right-14 z-20 md:bottom-80 md:right-38">
         <Plus className="size-5" />
+      </div> */}
+
       </div>
+
+      {projectsStat && (
+        <div className="absolute bottom-15  lg:bottom-40 -left-10 z-20 rounded-2xl border border-border bg-background/70 px-4 py-2.5 backdrop-blur-md md:-left-4 lg:-left-16">
+          <span className="block font-display text-base font-bold leading-tight">
+            {projectsStat.value}
+            {projectsStat.suffix} projects
+          </span>
+          <span className="text-xs text-muted-foreground">Shipped</span>
+        </div>
+      )}
     </div>
   );
 }

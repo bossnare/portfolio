@@ -5,26 +5,29 @@ import { stats } from '@/src/data/stats';
 import { useNavigation } from '@/src/hooks/use-navigation';
 import { handleWait } from '@/src/utils/handle-wait';
 import { ChevronRight, Send } from 'lucide-react';
-import Link from 'next/link';
 import { MaskedIcon } from '../MaskedIcon';
 import { Availability } from './Availability';
+import { ButtonLink } from '@/src/components/ui/button-link';
 
 function HeroIntroduction() {
   return (
-    <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
+    <div className="flex flex-col items-center gap-5 px-6 md:px-0 text-center md:items-start md:text-left">
       {/* <p className="uppercase text-muted-foreground">Hi, I&apos;m...</p> */}
-      <div className="max-w-xl text-black dark:text-zinc-50">
-        <span className="uppercase border-r animate-typewriter [word-spacing:0.3rem]">
+      <div className="flex items-center rounded-lg border border-border px-3.5 py-1.5 text-sm">
+        <span className="border-r animate-typewriter text-foreground/90">
           Christo Razafimanga
         </span>
       </div>
-      <h1 className="max-w-xl text-3xl font-medium leading-10 md:text-4xl">
-        Full-stack developer & Designer creating scalable products, polished
-        interfaces, and{' '}
-        <span className="text-muted-foreground">
-          reliable experiences from concept to launch.
-        </span>
+
+      {/* Short, big headline. The rest moves to the lead below. */}
+      <h1 className="max-w-3xl w-full font-display text-5xl font-extrabold leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
+        Full-stack <span className="block sm:inline-block md:block lg:inline-block">developer</span> <span className="text-primary lg:mx-2">&</span> Designer.
       </h1>
+
+      <p className="max-w-md text-base text-muted-foreground px-8 md:px-0 md:text-lg">
+        I create scalable products, polished interfaces and reliable
+        experiences, from concept to launch.
+      </p>
     </div>
   );
 }
@@ -33,9 +36,9 @@ function HeroActions() {
   const { goTo } = useNavigation();
 
   return (
-    <div className="flex flex-col gap-4 text-base font-medium sm:w-full sm:flex-row">
-      <Link
-        className="flex items-center justify-center w-auto gap-2 px-4 font-semibold font-display transition-colors rounded-sm h-11 active:opacity-70 bg-primary text-primary-foreground hover:brightness-110 active:brightness-120"
+    <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      <ButtonLink
+        className=""
         href="/works"
         onClick={(e) => {
           e.preventDefault();
@@ -44,9 +47,10 @@ function HeroActions() {
       >
         View my works
         <ChevronRight />
-      </Link>
-      <Link
-        className="flex h-11 w-auto active:opacity-70 items-center justify-center gap-2 rounded-sm border border-solid border-border px-4 transition-colors hover:border-transparent bg-black/4 dark:bg-[#1a1a1a]/80 hover:bg-black/8 active:bg-black/8 dark:active:bg-background dark:hover:bg-background"
+      </ButtonLink>
+      <ButtonLink
+        className=""
+        variant="outline"
         href="/contact"
         onClick={(e) => {
           e.preventDefault();
@@ -55,24 +59,24 @@ function HeroActions() {
       >
         Get in touch
         <Send className="size-5" />
-      </Link>
+      </ButtonLink>
     </div>
   );
 }
 
 function Technologies() {
   return (
-    <div className="flex flex-col items-center w-full overflow-hidden md:items-start">
-      <span className="uppercase text-muted-foreground font-display">
-        Technologies & Tools
+    <div className="flex flex-col items-center md:items-start w-full">
+      <span className="text-sm text-muted-foreground">
+        Technologies & tools
       </span>
-      <div className="overflow-hidden w-full sm:w-[80%] mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <ul className="flex items-center gap-4 mt-4 w-max animate-marquee">
+      <div className="overflow-hidden w-full mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <ul className="mt-4 w-max flex animate-marquee items-center gap-3 pr-3">
           {[...stacks, ...stacks].map((stack, index) => (
             <li
               title={stack.name}
               key={`${stack}-${index}`}
-              className="p-2 rounded-sm bg-muted/50"
+              className="rounded-xl border border-border p-2.5"
             >
               <MaskedIcon
                 icon={stack.icon}
@@ -110,7 +114,7 @@ function HeroStats() {
 
 export function HeroContent() {
   return (
-    <div className="flex flex-col items-center justify-between flex-1 w-full max-w-3xl gap-6 px-4 md:px-0 dark:bg-black md:items-start">
+    <div className="flex overflow-hidden flex-col items-center justify-between gap-6 md:items-start dark:bg-black">
       <HeroIntroduction />
       <HeroActions />
       <Availability />

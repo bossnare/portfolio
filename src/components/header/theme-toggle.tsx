@@ -18,7 +18,7 @@ export function ThemeToggle() {
 
   return (
     <button
-      className="flex items-center justify-center border rounded-full size-11 hover:bg-accent border-input active:bg-accent"
+      className="flex items-center justify-center border rounded-full size-11 md:size-10 hover:bg-accent border-input active:bg-accent"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={
         mounted
