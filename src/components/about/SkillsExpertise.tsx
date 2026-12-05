@@ -29,9 +29,7 @@ export function SkillsExpertise() {
             <ul className="flex flex-wrap gap-2">
               {skill.skillItems.map((item) => (
                 <li key={item}>
-                  <Tag className="rounded-sm text-foreground text-xs bg-muted">
-                    {item}
-                  </Tag>
+                  <Tag className="text-xs rounded-sm bg-muted">{item}</Tag>
                 </li>
               ))}
             </ul>

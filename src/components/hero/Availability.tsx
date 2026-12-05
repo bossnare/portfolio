@@ -10,9 +10,9 @@ export function Availability({ className }: { className?: string }) {
         className
       )}
     >
-      <span className="size-2 bg-primary ml-1 "></span>
+      <span className="size-2 bg-success rounded-full ml-1 "></span>
       <span className="ml-2 text-sm text-muted-foreground">
-        Available for <span >{availabilities.join(' - ')}. </span>
+        Available for <span >{availabilities.join(', ')}. </span>
       </span>
       {/* <span className="p-1 border rounded-md border-border">
         <Terminal className="text-muted-foreground size-5" />

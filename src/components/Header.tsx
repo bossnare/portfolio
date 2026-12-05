@@ -10,6 +10,7 @@ import { usePathname } from 'next/navigation';
 import { WordMark } from './header/logo';
 import Link from 'next/link';
 import { ThemeToggle } from './header/theme-toggle';
+import { ButtonLink } from '@/src/components/ui/button-link';
 
 export function Header() {
   const [isOpenMenu, setIsOpenMenu] = useState(false);
@@ -32,7 +33,7 @@ export function Header() {
 
   return (
     <header className="sticky w-full top-0 z-1000 bg-background dark:bg-black [#131313]">
-      <nav className="flex items-center justify-between px-5 py-2.5 md:py-5 md:px-14">
+      <nav className="flex items-center mx-auto max-w-[1200px] justify-between px-5 py-2.5 md:py-5 xl:px-0">
         <Link href="/">
           <WordMark />
         </Link>
@@ -47,18 +48,20 @@ export function Header() {
 
         <div className="flex items-center gap-4 md:gap-3">
           <ThemeToggle />
-          <a
-            className="hidden lg:flex h-8 items-center justify-center gap-2 rounded-sm px-3 bg-secondary text-secondary-foreground transition-colors hover:bg-[#383838] dark:hover:text-background dark:hover:bg-[#ccc] active:bg-[#383838] dark:active:bg-[#ccc] font-medium"
+          <ButtonLink
+            variant="outline"
+            size="sm"
+            className="hidden lg:inline-flex"
             href="/christo_razafimanga_cv.pdf"
             download
           >
             Download CV
             <Download className="size-5" />
-          </a>
+          </ButtonLink>
           <LanguageSwitch />
           <button
             onClick={handleTogleOpenMenu}
-            className="flex items-center justify-center md:hidden active:bg-muted/80 active:opacity-70"
+            className="flex items-center justify-center lg:hidden active:bg-muted/80 active:opacity-70"
           >
             {isOpenMenu ? (
               <X className="text-zinc-800 dark:text-zinc-100 size-8" />
@@ -74,7 +77,7 @@ export function Header() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col gap-3 px-5 py-8 border-t border-b bg-background dark:bg-muted/40 border-border md:hidden"
+          className="flex flex-col gap-3 px-5 py-8 border-t border-b bg-background dark:bg-muted/40 border-border lg:hidden"
         >
           <ul className="flex flex-col items-start gap-5">
             {tabs.map((tab, i) => (

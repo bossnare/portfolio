@@ -6,9 +6,9 @@ export function Hero() {
   return (
     <Section
       id="hero"
-      className="relative min-h-screen pt-0 pb-0 overflow-hidden border-b md:min-h-auto border-border dark:border-border/70"
+      className="relative min-h-screen overflow-hidden pt-0 pb-0 border-b md:min-h-auto border-border dark:border-border/70"
     >
-      <div className="flex flex-col items-center justify-between space-y-10 md:space-y-0 md:flex-row md:items-center">
+      <div className="flex flex-col items-center py-4 justify-between gap-8 lg:gap-12 md:flex-row md:items-center">
         <HeroContent />
         <HeroVisual />
       </div>
