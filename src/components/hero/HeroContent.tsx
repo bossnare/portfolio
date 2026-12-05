@@ -11,7 +11,7 @@ import { ButtonLink } from '@/src/components/ui/button-link';
 
 function HeroIntroduction() {
   return (
-    <div className="flex flex-col items-center gap-5 px-6 md:px-0 text-center md:items-start md:text-left">
+    <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
       {/* <p className="uppercase text-muted-foreground">Hi, I&apos;m...</p> */}
       <div className="flex items-center rounded-lg border border-border px-3.5 py-1.5 text-sm">
         <span className="border-r animate-typewriter text-foreground/90">
@@ -24,7 +24,7 @@ function HeroIntroduction() {
         Full-stack <span className="block sm:inline-block md:block lg:inline-block">developer</span> <span className="text-primary lg:mx-2">&</span> Designer.
       </h1>
 
-      <p className="max-w-md text-base text-muted-foreground px-8 md:px-0 md:text-lg">
+      <p className="max-w-md text-base text-muted-foreground md:text-lg">
         I create scalable products, polished interfaces and reliable
         experiences, from concept to launch.
       </p>
@@ -70,8 +70,8 @@ function Technologies() {
       <span className="text-sm text-muted-foreground">
         Technologies & tools
       </span>
-      <div className="overflow-hidden w-full mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <ul className="mt-4 w-max flex animate-marquee items-center gap-3 pr-3">
+      <div className="w-[90%] md:w-[70%] mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] overflow-hidden">
+        <ul className="mt-4 w-max inline-flex animate-marquee items-center gap-3">
           {[...stacks, ...stacks].map((stack, index) => (
             <li
               title={stack.name}
@@ -114,7 +114,7 @@ function HeroStats() {
 
 export function HeroContent() {
   return (
-    <div className="flex overflow-hidden flex-col items-center justify-between gap-6 md:items-start dark:bg-black">
+    <div className="flex flex-col max-w-3xl flex-1 w-full min-w-0 items-center justify-between gap-8 md:items-start dark:bg-black">
       <HeroIntroduction />
       <HeroActions />
       <Availability />
