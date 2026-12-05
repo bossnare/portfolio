@@ -194,7 +194,7 @@ export const works = [
     icon: 'globe-check',
     logoIcon: 'letsgochris.svg',
     color: '#191414',
-    coverImage: 'portfolio-homepage-screenshot.png',
+    coverImage: 'portfolio-homepage-screenshot.webp',
     textColor: '#F1f1f1',
     link: 'https://christorazafimanga.is-a.dev',
     cover: '',
