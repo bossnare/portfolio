@@ -33,7 +33,7 @@ export function HeroVisual() {
         transition={{ duration: 0.6 }}
       >
         <Image
-          className="relative z-12 mx-auto block h-auto w-90 object-contain sm:w-130 lg:w-120 xl:w-130"
+          className="relative z-12 mx-auto block h-auto w-90 object-contain sm:w-95 lg:w-120 xl:w-135"
           src="/images/profile.png"
           alt="Christo Razafimanga"
           width={800}
@@ -62,7 +62,7 @@ export function HeroVisual() {
       </div>
 
       {projectsStat && (
-        <div className="absolute bottom-15  lg:bottom-40 -left-10 z-20 rounded-2xl border border-border bg-background/70 px-4 py-2.5 backdrop-blur-md md:-left-4 lg:-left-16">
+        <div className="absolute bottom-15  lg:bottom-40 -left-4 z-20 rounded-2xl border border-border bg-background/70 px-4 py-2.5 backdrop-blur-md lg:-left-16">
           <span className="block font-display text-base font-bold leading-tight">
             {projectsStat.value}
             {projectsStat.suffix} projects
