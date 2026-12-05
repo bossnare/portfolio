@@ -38,7 +38,7 @@ export function Header() {
           <WordMark />
         </Link>
 
-        <ul className="items-center hidden gap-10 tracking-tight lg:flex">
+        <ul className="items-center hidden sm:gap-8 xl:gap-10 tracking-tight lg:flex">
           {tabs.map((tab) => (
             <li key={tab.label}>
               <Tab label={tab.label} href={tab.href} dir={direction} />
