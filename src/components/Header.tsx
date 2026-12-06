@@ -56,7 +56,7 @@ export function Header() {
             download
           >
             Download CV
-            <Download className="size-5" />
+            <Download className="size-4" />
           </ButtonLink>
           <LanguageSwitch />
           <button

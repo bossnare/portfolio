@@ -10,9 +10,18 @@ export const works = [
     overview:
       'Image tools are usually scattered across several sites, each with its own limits. Trimly brings resizing, format conversion, compression and background removal into a single tab, so a quick edit takes seconds instead of a handful of tools.',
     features: [
-      { title: 'Resize and crop', description: 'Set exact dimensions for any image.' },
-      { title: 'Convert and compress', description: 'Switch formats and shrink file size.' },
-      { title: 'Remove background', description: 'Cut out the subject from a photo.' },
+      {
+        title: 'Resize and crop',
+        description: 'Set exact dimensions for any image.',
+      },
+      {
+        title: 'Convert and compress',
+        description: 'Switch formats and shrink file size.',
+      },
+      {
+        title: 'Remove background',
+        description: 'Cut out the subject from a photo.',
+      },
     ],
     icon: 'person-standing',
     logoIcon: 'trimly.svg',
@@ -55,80 +64,31 @@ export const works = [
     ],
   },
   {
-    id: 'melodayz-music',
-    category: 'Web app',
-    type: 'Music platform',
-    name: 'MelodayzMusic',
-    brandName: 'MelodayzMusic',
-    description:
-      'A modern music streaming platform with personalised recommendations and seamless audio playback.',
-    overview:
-      'Music apps tend to bury what you actually want to hear. MelodayzMusic focuses on discovery by mood and personalised shelves, backed by a full-stack setup built for smooth, uninterrupted playback.',
-    features: [
-      { title: 'Search by vibe', description: 'Find music by mood, album or artist.' },
-      { title: 'Made for you', description: 'Personalised shelves for each listener.' },
-      { title: 'Seamless playback', description: 'Smooth, uninterrupted audio.' },
-    ],
-    icon: 'music',
-    coverImage: 'melodayzmusic-dashboard-screenshot.png',
-    logoIcon: 'melodayzmusic.svg',
-    color: '#296EC9',
-    textColor: '#f5f5f5',
-    link: 'https://melodayzmusic.vercel.app',
-    cover: '',
-    personal: true,
-    status: 'In-progress',
-    github: 'https://github.com/bossnare/melodayzmusic',
-    technologies: [
-      'Tailwind CSS',
-      'TypeScript',
-      'Next.js',
-      'NestJS',
-      'PostgreSQL',
-      'Prisma',
-    ],
-    previews: {
-      mockups: [],
-      screenshots: [
-        { title: 'Home page', description: 'Explore more home design.' },
-        { title: 'Alignment', description: 'Look like clean space, try it.' },
-        { title: 'Design', description: 'What a clean space. Love it.' },
-        { title: 'UI/UX', description: 'Smooth and clean for your rythm.' },
-      ],
-    },
-    metadata: [
-      {
-        label: 'Role',
-        value: ['Full-stack developer'],
-      },
-      {
-        label: 'Year',
-        value: ['2025'],
-      },
-      {
-        label: 'Framework',
-        value: ['Next.js', 'NestJS'],
-      },
-      {
-        label: 'Category',
-        value: ['Full-stack'],
-      },
-    ],
-  },
-  {
     id: 'talor',
-    category: 'Web app',
+    category: 'SaaS',
     type: 'Task management app',
     name: 'Talor',
     brandName: 'Talor',
     description:
-      'A collaborative task management with intercative Kanban boards and drag-and-drop.',
+      'Talor is a collaborative note-taking and writing web app built for small teams, students and writers. It turns scattered notes into finished stories, from first draft to publication, all in one workspace.',
     overview:
       'Tasks get lost when they live in chats and scattered lists. Talor gathers them on shared Kanban boards where work can be dragged between stages and followed by the whole team.',
     features: [
-      { title: 'Kanban boards', description: 'See every task by stage at a glance.' },
-      { title: 'Drag and drop', description: 'Move work between columns naturally.' },
-      { title: 'Collaboration', description: 'Keep the whole team on the same page.' },
+      {
+        title: 'From notes to stories',
+        description:
+          'Select several notes and stitch them into a draft, with each passage staying linked to the note it came from.',
+      },
+      {
+        title: 'A kanban for writing',
+        description:
+          'A board organized by stage (idea, outline, draft, review, published), where each card is a note or a chapter.',
+      },
+      {
+        title: 'Writing together',
+        description:
+          'Roles, suggested edits and paragraph-level comments, plus a read-only link to share without requiring an account.',
+      },
     ],
     icon: 'folder-kanban',
     coverImage: 'talor-homepage-screenshot.png',
@@ -177,6 +137,76 @@ export const works = [
     ],
   },
   {
+    id: 'melodayz-music',
+    category: 'Web app',
+    type: 'Music platform',
+    name: 'MelodayzMusic',
+    brandName: 'MelodayzMusic',
+    description:
+      'A modern music streaming platform with personalised recommendations and seamless audio playback.',
+    overview:
+      'Music apps tend to bury what you actually want to hear. MelodayzMusic focuses on discovery by mood and personalised shelves, backed by a full-stack setup built for smooth, uninterrupted playback.',
+    features: [
+      {
+        title: 'Search by vibe',
+        description: 'Find music by mood, album or artist.',
+      },
+      {
+        title: 'Made for you',
+        description: 'Personalised shelves for each listener.',
+      },
+      {
+        title: 'Seamless playback',
+        description: 'Smooth, uninterrupted audio.',
+      },
+    ],
+    icon: 'music',
+    coverImage: 'melodayzmusic-dashboard-screenshot.png',
+    logoIcon: 'melodayzmusic.svg',
+    color: '#296EC9',
+    textColor: '#f5f5f5',
+    link: 'https://melodayzmusic.vercel.app',
+    cover: '',
+    personal: true,
+    status: 'In-progress',
+    github: 'https://github.com/bossnare/melodayzmusic',
+    technologies: [
+      'Tailwind CSS',
+      'TypeScript',
+      'Next.js',
+      'NestJS',
+      'PostgreSQL',
+      'Prisma',
+    ],
+    previews: {
+      mockups: [],
+      screenshots: [
+        { title: 'Home page', description: 'Explore more home design.' },
+        { title: 'Alignment', description: 'Look like clean space, try it.' },
+        { title: 'Design', description: 'What a clean space. Love it.' },
+        { title: 'UI/UX', description: 'Smooth and clean for your rythm.' },
+      ],
+    },
+    metadata: [
+      {
+        label: 'Role',
+        value: ['Full-stack developer'],
+      },
+      {
+        label: 'Year',
+        value: ['2025'],
+      },
+      {
+        label: 'Framework',
+        value: ['Next.js', 'NestJS'],
+      },
+      {
+        label: 'Category',
+        value: ['Full-stack'],
+      },
+    ],
+  },
+  {
     id: 'portfolio',
     category: 'Portfolio',
     type: 'Portfolio website',
@@ -189,7 +219,10 @@ export const works = [
     features: [
       { title: 'Bilingual', description: 'Available in English and French.' },
       { title: 'Fast', description: 'Light pages that load quickly.' },
-      { title: 'Accessible', description: 'Usable on any device and by everyone.' },
+      {
+        title: 'Accessible',
+        description: 'Usable on any device and by everyone.',
+      },
     ],
     icon: 'globe-check',
     logoIcon: 'letsgochris.svg',
