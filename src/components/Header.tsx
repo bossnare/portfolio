@@ -50,7 +50,7 @@ export function Header() {
           <ThemeToggle />
           <ButtonLink
             variant="outline"
-            size="sm"
+            size="xs"
             className="hidden lg:inline-flex"
             href="/christo_razafimanga_cv.pdf"
             download
