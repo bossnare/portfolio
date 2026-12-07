@@ -10,6 +10,7 @@ import localFont from 'next/font/local';
 import { Footer } from '@/src/components/Footer';
 import { Header } from '@/src/components/Header';
 import { ThemeProvider } from '@/src/components/theme-provider';
+import {ThemeClassKeeper} from '@/src/components/ThemeClassKeeper'
 import '../globals.css';
 
 const clashDisplay = localFont({
@@ -120,7 +121,7 @@ const personJsonLd = {
       name: 'Digital Training Center(DTC)',
     },
   ],
-  knowsLanguage: ['English', 'French', 'Malagasy'],
+  knowsLanguage: ['mg', 'fr', 'en'],
 };
 
 export default async function RootLayout({ children, params }: LayoutProps) {
@@ -137,38 +138,39 @@ export default async function RootLayout({ children, params }: LayoutProps) {
     >
       <body className="font-sans font-[optical-sizing:auto] flex flex-col">
         <NextIntlClientProvider>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="flex flex-col items-center justify-center flex-1 min-h-screen">
-            <Header />
-            <main className="w-full pt-8 pb-20 md:pt-0">{children}</main>
-            <Footer />
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <ThemeClassKeeper />
+            <div className="flex flex-col items-center justify-center flex-1 min-h-screen">
+              <Header />
+              <main className="w-full pt-8 pb-20 md:pt-0">{children}</main>
+              <Footer />
 
-            {/* <a href="/personna" className="fixed flex items-center justify-center border rounded-full shadow-md right-4 bottom-6 active:opacity-80 size-14 bg-background dark:bg-black hover:bg-muted dark:hover:bg-muted/50 active:bg-muted border-border">
+              {/* <a href="/personna" className="fixed flex items-center justify-center border rounded-full shadow-md right-4 bottom-6 active:opacity-80 size-14 bg-background dark:bg-black hover:bg-muted dark:hover:bg-muted/50 active:bg-muted border-border">
               <img src="/icon/ai_icon.svg" className="size-12 dark:invert" />
             </a> */}
-          </div>
+            </div>
 
-          {/* <GoogleAnalytics /> */}
-          <Analytics />
-          {/* jsonLd - SEO */}
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                ...personJsonLd,
-                jobTitle: t('jobTitle'),
-                description: t('description'),
-                inLanguage: locale,
-              }),
-            }}
-          />
-        </ThemeProvider>
+            {/* <GoogleAnalytics /> */}
+            <Analytics />
+          </ThemeProvider>
         </NextIntlClientProvider>
+        {/* jsonLd - SEO */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              ...personJsonLd,
+              jobTitle: t('jobTitle'),
+              description: t('description'),
+              inLanguage: locale,
+            }),
+          }}
+        />
       </body>
     </html>
   );
