@@ -1,6 +1,7 @@
 'use client';
 
 import { MoveRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import type { KeyboardEvent } from 'react';
 import type { Work } from '@/src/data/works';
@@ -27,6 +28,8 @@ const arrowIconCn =
   'size-[18px] transition-transform duration-300 motion-reduce:transition-none group-hover:-rotate-45 active:-rotate-45';
 
 export function ProjectCard({ work, className }: WorkCardProps) {
+  const t = useTranslations('ProjectCard');
+  const tItem = useTranslations(`WorkItems.${work.id}`);
   const { goTo } = useNavigation();
   const href = `/works/${work.id}`;
 
@@ -44,7 +47,9 @@ export function ProjectCard({ work, className }: WorkCardProps) {
       role="link"
       tabIndex={0}
       title={work.brandName}
-      aria-label={`${work.brandName}, ${work.personal ? 'view work' : 'view details'}`}
+      aria-label={t(work.personal ? 'ariaWork' : 'ariaDetails', {
+        name: work.brandName,
+      })}
       onClick={open}
       onKeyDown={onKeyDown}
       className={cn(
@@ -59,11 +64,11 @@ export function ProjectCard({ work, className }: WorkCardProps) {
       {/* Cover: clean, no blur overlay */}
       <div className="relative m-2 aspect-16/10 overflow-hidden rounded-[9px] bg-muted">
         <Tag className="absolute bg-black/55 top-3 left-3 text-white border-white/20 backdrop-blur-md rounded-full text-[13px] z-10">
-          {work.category}
+          {tItem('category')}
         </Tag>
         <Image
           src={`/images/${work.coverImage}`}
-          alt={`${work.brandName} preview`}
+          alt={t('previewAlt', { name: work.brandName })}
           fill
           sizes="(min-width: 1000px) 33vw, (min-width: 760px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-105"
@@ -92,7 +97,7 @@ export function ProjectCard({ work, className }: WorkCardProps) {
         </div>
 
         <p className="line-clamp-2 text-[15px] leading-6 text-muted-foreground">
-          {work.description}
+          {tItem('description')}
         </p>
         <ul className="flex flex-wrap gap-2">
           {work.technologies.map((tech) => (
@@ -106,13 +111,13 @@ export function ProjectCard({ work, className }: WorkCardProps) {
       {/* Footer / CTA */}
       <div className="flex items-center justify-between py-4 mx-5 mt-4 border-t border-border">
         <span className="font-semibold transition-colors duration-300 group-hover:text-secondary">
-          {work.personal ? 'View work' : 'View details'}
+          {work.personal ? t('viewWork') : t('viewDetails')}
         </span>
 
         {work.personal ? (
           <OpenExternalLink
             href={work.link}
-            aria-label={`Open ${work.brandName}`}
+            aria-label={t('open', { name: work.brandName })}
             onClick={(e) => e.stopPropagation()}
             className={arrowCn}
           >
@@ -121,7 +126,7 @@ export function ProjectCard({ work, className }: WorkCardProps) {
         ) : (
           <OpenLink
             href={href}
-            aria-label={`Open ${work.brandName} details`}
+            aria-label={t('openDetails', { name: work.brandName })}
             onClick={(e) => e.stopPropagation()}
             className={arrowCn}
           >

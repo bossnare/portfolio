@@ -1,14 +1,19 @@
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { routing } from '@/src/i18n/routing';
+import { localizedAlternates, OG_LOCALE } from '@/src/i18n/seo';
 import localFont from 'next/font/local';
 // import { GoogleAnalytics } from '@next/third-parties/google';
 import { Footer } from '@/src/components/Footer';
 import { Header } from '@/src/components/Header';
 import { ThemeProvider } from '@/src/components/theme-provider';
-import './globals.css';
+import '../globals.css';
 
 const clashDisplay = localFont({
-  src: './fonts/ClashDisplay-Variable.woff2',
+  src: '../fonts/ClashDisplay-Variable.woff2',
   variable: '--font-clash-display',
   display: 'swap',
 });
@@ -20,23 +25,45 @@ const clashDisplay = localFont({
 // });
 
 const satoshi = localFont({
-  src: './fonts/Satoshi-Variable.woff2',
+  src: '../fonts/Satoshi-Variable.woff2',
   variable: '--font-satoshi',
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://christorazafimanga.is-a.dev'),
-  title: {
-    default: 'Christo Razafimanga — Full-stack Web Developer & Designer',
-    template: '%s | Christo Razafimanga',
-  },
-  description:
-    'Full-stack developer and designer with 2 years of experience, creating scalable products, polished interfaces, and reliable experiences from concept to launch.',
-  alternates: {
-    canonical: '/',
-  },
+type LayoutProps = {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 };
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: Omit<LayoutProps, 'children'>): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+
+  return {
+    metadataBase: new URL('https://christorazafimanga.is-a.dev'),
+    title: {
+      default: t('defaultTitle'),
+      template: '%s | Christo Razafimanga',
+    },
+    description: t('description'),
+    alternates: localizedAlternates(locale, '/'),
+    openGraph: {
+      type: 'website',
+      siteName: 'Christo Razafimanga',
+      locale: OG_LOCALE[locale],
+      alternateLocale: routing.locales
+        .filter((l) => l !== locale)
+        .map((l) => OG_LOCALE[l]),
+    },
+  };
+}
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -96,18 +123,20 @@ const personJsonLd = {
   knowsLanguage: ['English', 'French', 'Malagasy'],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children, params }: LayoutProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+
   return (
     <html
       suppressHydrationWarning
-      lang="en"
+      lang={locale}
       className={`${clashDisplay.variable} ${satoshi.variable} antialiased`}
     >
       <body className="font-sans font-[optical-sizing:auto] flex flex-col">
+        <NextIntlClientProvider>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -130,10 +159,16 @@ export default function RootLayout({
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(personJsonLd),
+              __html: JSON.stringify({
+                ...personJsonLd,
+                jobTitle: t('jobTitle'),
+                description: t('description'),
+                inLanguage: locale,
+              }),
             }}
           />
         </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

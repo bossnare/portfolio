@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 import type { ComponentProps } from "react";
 import type { VariantProps } from "class-variance-authority";
 import { cn } from "@/src/lib/utils";

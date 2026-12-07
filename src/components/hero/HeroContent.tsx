@@ -5,11 +5,14 @@ import { stats } from '@/src/data/stats';
 import { useNavigation } from '@/src/hooks/use-navigation';
 import { handleWait } from '@/src/utils/handle-wait';
 import { ChevronRight, Send } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { MaskedIcon } from '../MaskedIcon';
 import { Availability } from './Availability';
 import { ButtonLink } from '@/src/components/ui/button-link';
 
 function HeroIntroduction() {
+  const t = useTranslations('Hero');
+
   return (
     <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
       {/* <p className="uppercase text-muted-foreground">Hi, I&apos;m...</p> */}
@@ -21,18 +24,22 @@ function HeroIntroduction() {
 
       {/* Short, big headline. The rest moves to the lead below. */}
       <h1 className="max-w-3xl w-full font-display text-5xl font-extrabold leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
-        Full-stack <span className="block sm:inline-block md:block lg:inline-block">developer</span> <span className="text-primary lg:mx-2">&</span> Designer.
+        {t('titleLead')}{' '}
+        <span className="block sm:inline-block md:block lg:inline-block">
+          {t('titleWord')}
+        </span>{' '}
+        <span className="text-primary lg:mx-2">&</span> {t('titleAfter')}
       </h1>
 
       <p className="max-w-md text-base text-muted-foreground md:text-lg">
-        I create scalable products, polished interfaces and reliable
-        experiences, from concept to launch.
+        {t('lead')}
       </p>
     </div>
   );
 }
 
 function HeroActions() {
+  const t = useTranslations('Hero');
   const { goTo } = useNavigation();
 
   return (
@@ -45,7 +52,7 @@ function HeroActions() {
           handleWait(() => goTo({ href: '/works' }), 300);
         }}
       >
-        View my works
+        {t('viewWorks')}
         <ChevronRight />
       </ButtonLink>
       <ButtonLink
@@ -57,7 +64,7 @@ function HeroActions() {
           handleWait(() => goTo({ href: '/contact' }), 300);
         }}
       >
-        Get in touch
+        {t('getInTouch')}
         <Send className="size-5" />
       </ButtonLink>
     </div>
@@ -65,10 +72,12 @@ function HeroActions() {
 }
 
 function Technologies() {
+  const t = useTranslations('Hero');
+
   return (
     <div className="flex flex-col items-center md:items-start w-full">
       <span className="text-sm text-muted-foreground">
-        Technologies & tools
+        {t('technologies')}
       </span>
       <div className="w-[90%] md:w-[70%] mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] overflow-hidden">
         <ul className="mt-4 w-max inline-flex animate-marquee items-center gap-3">

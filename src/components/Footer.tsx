@@ -1,10 +1,14 @@
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/src/i18n/navigation';
 import Image from 'next/image';
 import { SocialLinks } from './SocialLinks';
 import { cn } from '@/src/lib/utils';
 import { LogoMark } from './header/logo';
 
 export function Footer() {
+  const t = useTranslations('Footer');
+  const tNav = useTranslations('Nav');
+
   return (
     <footer className="w-full mt-auto px-4 py-10 overflow-x-hidden bg-linear-to-b from-transparent via-black via-30% to-black text-background dark:text-foreground dark:bg-linear-to-b from-transparent to-zinc-950 md:px-0 md:py-12">
       <div className="flex flex-col w-full max-w-6xl gap-8 mx-auto">
@@ -26,15 +30,13 @@ export function Footer() {
           <div className="flex flex-col items-center max-w-sm gap-2 text-center sm:items-start sm:text-start">
             <LogoMark className="[&_#wordmark]:invert-0! dark:[&_#wordmark]:invert-0! [&_#icon]:invert! dark:[&_#icon]:invert!" />
             <p className="text-sm leading-6 text-[#a1a1aa]">
-              Full-stack web developement & design. Creating scalable products,
-              polished interfaces, and reliable experiences from concept to
-              launch.
+              {t('description')}
             </p>
           </div>
 
           <div className="flex flex-col items-center gap-2 sm:items-end">
             <span className="text-xs font-semibold tracking-wider font-display uppercase text-[#a1a1aa]">
-              Connect
+              {t('connect')}
             </span>
             <SocialLinks />
           </div>
@@ -42,26 +44,26 @@ export function Footer() {
 
         <div className="flex flex-col items-center gap-3 pt-5 text-sm border-t text-[#a1a1aa] border-[#ffffff0a] sm:flex-row sm:items-center sm:justify-between">
           <nav
-            aria-label="Footer navigation"
+            aria-label={t('navAria')}
             className="flex flex-wrap gap-x-5 gap-y-2"
           >
             <Link
               className="transition-colors hover:text-white active:text-white active:bg-muted"
               href="/about"
             >
-              About
+              {tNav('about')}
             </Link>
             <Link
               className="transition-colors hover:text-white active:text-white active:bg-muted"
               href="/works"
             >
-              Works
+              {tNav('works')}
             </Link>
             <Link
               className="transition-colors hover:text-white active:text-white active:bg-muted"
               href="/"
             >
-              Home
+              {tNav('home')}
             </Link>
           </nav>
           <span>© {new Date().getFullYear()} Christo Razafimanga</span>

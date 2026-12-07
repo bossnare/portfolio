@@ -1,14 +1,14 @@
-import Link from 'next/link';
+import { Link } from '@/src/i18n/navigation';
 import { useActivePath } from '../../hooks/useActivePath';
 import { cn } from '../../lib/utils';
 import { motion } from 'motion/react';
 
 export const tabs = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Works', href: '/works' },
-  { label: 'Experience', href: '/experience' },
-  { label: 'Contact', href: '/contact' },
+  { key: 'home', href: '/' },
+  { key: 'about', href: '/about' },
+  { key: 'works', href: '/works' },
+  { key: 'experience', href: '/experience' },
+  { key: 'contact', href: '/contact' },
 ];
 
 export function Tab({

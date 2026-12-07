@@ -1,7 +1,10 @@
 import { Section, SectionLinkButton } from '@/src/components/Section';
 import { ChevronRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 export function AboutMe() {
+  const t = useTranslations('Home');
+
   return (
     <Section
       id="about"
@@ -10,42 +13,40 @@ export function AboutMe() {
       <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <div className="flex flex-col items-start gap-5">
           <div className="flex flex-col items-start gap-4">
-            <h2 className="text-3xl font-medium font-display">About me</h2>
+            <h2 className="text-3xl font-medium font-display">{t('aboutTitle')}</h2>
             <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-              A full-stack developer focused on thoughtful, dependable digital
-              products and modern technologies.
+              {t('aboutText')}
             </p>
           </div>
           <SectionLinkButton href="/about">
-            More about me
+            {t('moreAbout')}
             <ChevronRight className="size-4" />
           </SectionLinkButton>
         </div>
 
         <div className="flex flex-col gap-6">
           <p className="max-w-3xl text-2xl leading-snug font-display md:text-3xl">
-            From architecture to interface, I build digital products that
-            balance functionality and design.
+            {t('headline')}
           </p>
 
           <div className="grid gap-5 pt-6 border-t border-border dark:border-border/70 sm:grid-cols-3">
             <div className="flex flex-col gap-2">
               <span className="text-xs font-medium uppercase text-muted-foreground">
-                Frontend
+                {t('frontend')}
               </span>
               <span className="text-sm">TypeScript · React/Next.js</span>
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-xs font-medium uppercase text-muted-foreground">
-                Backend
+                {t('backend')}
               </span>
               <span className="text-sm">Node.js/NestJS · RESTful APIs</span>
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-xs font-medium uppercase text-muted-foreground">
-                Design
+                {t('design')}
               </span>
-              <span className="text-sm">Adobe suite</span>
+              <span className="text-sm">{t('adobe')}</span>
             </div>
           </div>
         </div>

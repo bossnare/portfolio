@@ -1,3 +1,5 @@
+// Texts (category, type, description, overview, features, status, metadata) live in
+// messages/*.json under `WorkItems.<id>`.
 export const works = [
   {
     id: 'trimly',
@@ -70,7 +72,7 @@ export const works = [
     name: 'Talor',
     brandName: 'Talor',
     description:
-      'Talor is a collaborative note-taking and writing web app built for small teams, students and writers. It turns scattered notes into finished stories, from first draft to publication, all in one workspace.',
+      'A collaborative note-taking and writing web app built for small teams, students and writers. It turns scattered notes into finished stories, from first draft to publication, all in one workspace.',
     overview:
       'Tasks get lost when they live in chats and scattered lists. Talor gathers them on shared Kanban boards where work can be dragged between stages and followed by the whole team.',
     features: [

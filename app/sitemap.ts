@@ -1,57 +1,54 @@
-import type {MetadataRoute} from 'next'
-import {works} from '@/src/data/works'
+import type { MetadataRoute } from 'next';
+import { works } from '@/src/data/works';
+import { routing } from '@/src/i18n/routing';
+import { BASE_URL, localizedPath } from '@/src/i18n/seo';
 
-const BASE_URL = "https://christorazafimanga.is-a.dev"
+type Page = {
+  path: string;
+  changeFrequency: 'monthly';
+  priority: number;
+  lastModified?: Date;
+};
+
+const pages: Page[] = [
+  { path: '/', changeFrequency: 'monthly', priority: 1, lastModified: new Date() },
+  { path: '/about', changeFrequency: 'monthly', priority: 0.8, lastModified: new Date() },
+  { path: '/works', changeFrequency: 'monthly', priority: 0.9, lastModified: new Date() },
+  { path: '/experience', changeFrequency: 'monthly', priority: 0.8, lastModified: new Date() },
+  { path: '/contact', changeFrequency: 'monthly', priority: 0.9, lastModified: new Date() },
+  ...works.map((work) => ({
+    path: `/works/${work.id}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  })),
+  { path: '/cv', changeFrequency: 'monthly', priority: 0.8 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const projectUrls: MetadataRoute.Sitemap = works.map((work) => ({
-        url: `${BASE_URL}/works/${work.id}`,
-        changeFrequency: "monthly",
-        priority: 0.7
+  // One entry per locale, each one pointing to all its language versions (hreflang).
+  const localizedEntries: MetadataRoute.Sitemap = pages.flatMap((page) =>
+    routing.locales.map((locale) => ({
+      url: `${BASE_URL}${localizedPath(locale, page.path) === '/' ? '' : localizedPath(locale, page.path)}`,
+      lastModified: page.lastModified,
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+      alternates: {
+        languages: Object.fromEntries(
+          routing.locales.map((l) => [
+            l,
+            `${BASE_URL}${localizedPath(l, page.path) === '/' ? '' : localizedPath(l, page.path)}`,
+          ])
+        ),
+      },
     }))
+  );
 
-    return [
-        {
-        url: BASE_URL,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 1,
-        },
-        {
-        url: `${BASE_URL}/about`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-        },
-        {
-        url: `${BASE_URL}/works`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.9,
-        },
-        {
-        url: `${BASE_URL}/experience`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-        },
-        {
-        url: `${BASE_URL}/contact`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.9,
-        },
-        ...projectUrls,
-        {
-        url: `${BASE_URL}/cv`,
-        changeFrequency: "monthly",
-        priority: 0.8,
-        },
-        {
-        url: `${BASE_URL}/christo_razafimanga_cv.pdf`,
-        changeFrequency: "monthly",
-        priority: 0.7,
-        },
-    ]
-
+  return [
+    ...localizedEntries,
+    {
+      url: `${BASE_URL}/christo_razafimanga_cv.pdf`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+  ];
 }
