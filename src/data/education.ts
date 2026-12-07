@@ -1,25 +1,8 @@
+// Titles, schools, descriptions and degrees live in messages/*.json under `About.education.items.<key>`.
 export const educations = [
-  {
-    period: '2024 - 2026',
-    title: "Audiovisual Communication and Technology",
-    school: 'E-media University Madagascar',
-    description: 'Digital media and visual storytelling, and web development.',
-    degree: 'Bachelor',
-  },
-  {
-    period: '2023 - 2024',
-    title: "Web development",
-    school: 'Digital Training Center(DTC) Madagascar',
-    description: 'Modern technologies and interactive web applications.',
-    degree: 'Certificate',
-  },
-  {
-    period: '2021 - 2022',
-    title: 'Baccalaureate - A2',
-    school: 'Saint Jean Paul II, Madagascar',
-    description: 'Completed secondary education.',
-    degree: 'High School Diploma',
-  },
+  { key: 'media', period: '2024 - 2026' },
+  { key: 'dtc', period: '2023 - 2024' },
+  { key: 'bac', period: '2021 - 2022' },
 ];
 
 export type Education = (typeof educations)[number];

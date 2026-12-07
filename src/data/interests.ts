@@ -2,15 +2,15 @@ import {Headphones, Gamepad2, Moon} from 'lucide-react'
 
 export const interests = [
     {
-        title: 'Music',
+        key: 'music',
         icon: Headphones
     },
     {
-        title: 'Gaming',
+        key: 'gaming',
         icon: Gamepad2
     },
     {
-        title: 'Lifestyle',
+        key: 'lifestyle',
         icon: Moon
     }
 ]

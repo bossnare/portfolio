@@ -1,0 +1,564 @@
+{
+  "Metadata": {
+    "defaultTitle": "Christo Razafimanga — Développeur web full-stack & Designer",
+    "description": "Développeur full-stack et designer avec 2 ans d'expérience, je crée des produits évolutifs, des interfaces soignées et des expériences fiables, du concept au lancement.",
+    "jobTitle": "Développeur web full-stack & Designer"
+  },
+  "Nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "works": "Projets",
+    "experience": "Expérience",
+    "contact": "Contact"
+  },
+  "Header": {
+    "downloadCv": "Télécharger le CV",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "language": "Langue"
+  },
+  "Theme": {
+    "toLight": "Passer en mode clair",
+    "toDark": "Passer en mode sombre",
+    "toggle": "Changer le thème de couleur"
+  },
+  "Hero": {
+    "titleLead": "Développeur",
+    "titleWord": "full-stack",
+    "titleAfter": "Designer.",
+    "lead": "Je crée des produits évolutifs, des interfaces soignées et des expériences fiables, du concept au lancement.",
+    "viewWorks": "Voir mes projets",
+    "getInTouch": "Me contacter",
+    "technologies": "Technologies et outils",
+    "availableFor": "Disponible pour",
+    "projects": "{count} projets",
+    "shipped": "Livrés",
+    "photoAlt": "Christo Razafimanga"
+  },
+  "Home": {
+    "aboutTitle": "À propos de moi",
+    "aboutText": "Un développeur full-stack attaché à des produits numériques réfléchis et fiables, avec des technologies modernes.",
+    "moreAbout": "En savoir plus sur moi",
+    "headline": "De l'architecture à l'interface, je conçois des produits numériques qui allient fonctionnalité et design.",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "design": "Design",
+    "adobe": "Suite Adobe",
+    "featuredTitle": "Projets à la une",
+    "viewAll": "Voir tous les projets",
+    "featuredText": "Une sélection de projets que j'ai construits, explorés et menés à bien."
+  },
+  "Stats": {
+    "experience": {
+      "label": "Années d'expérience",
+      "description": "Des années passées à concevoir et à faire évoluer des projets concrets."
+    },
+    "projects": {
+      "label": "Projets réalisés",
+      "description": "Des projets conçus, développés et livrés avec succès."
+    },
+    "clients": {
+      "label": "Clients satisfaits",
+      "description": "Des clients qui ont fait confiance à mon travail et apprécié les résultats."
+    },
+    "focus": {
+      "label": "Engagement",
+      "description": "L'envie d'apprendre, de construire et de progresser."
+    }
+  },
+  "About": {
+    "meta": {
+      "title": "À propos",
+      "description": "Un aperçu de qui je suis et de ce que je fais, avec les compétences et l'expertise que j'apporte à chaque expérience numérique que je crée."
+    },
+    "header": {
+      "start": "",
+      "title": "À propos",
+      "end": "de moi"
+    },
+    "intro": {
+      "title": "Introduction",
+      "p1": "Développeur full-stack et designer avec 2 ans d'expérience, je crée des produits évolutifs, des interfaces soignées et des expériences fiables, du concept au lancement.",
+      "p2": "Je me spécialise dans le nettoyage des architectures bancales et la transformation de designs brouillons en designs réussis.",
+      "studio": "Studio indépendant",
+      "studioText": "Une initiative pour créer des solutions numériques utiles grâce à la technologie et au design.",
+      "markAlt": "logo",
+      "infoStudioLabel": "Studio numérique",
+      "infoFoundedLabel": "Fondé",
+      "infoFoundedValue": "23 septembre 2026"
+    },
+    "personal": {
+      "title": "Informations personnelles",
+      "role": "Développeur web full-stack et designer",
+      "text": "Je suis Razafimanga Gervais Christo, connu professionnellement sous le nom de Christo Razafimanga, développeur web full-stack et designer malgache basé à Antananarivo, Madagascar. Né le 9 décembre 2003, je parle malgache et anglais et je suis prêt à travailler dans la technologie, le développement logiciel et le design.",
+      "photoAlt": "photo-de-christo"
+    },
+    "statsTitle": "Mes chiffres et mon impact",
+    "goProjects": "Voir les projets",
+    "skills": {
+      "title": "Compétences et expertise",
+      "description": "Les technologies et les outils que j'utilise pour créer des expériences numériques modernes, évolutives et soignées.",
+      "groups": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "database": "Base de données",
+        "design": "Design et outils"
+      },
+      "expertise": "Niveau d'expertise",
+      "levels": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "database": "Base de données",
+        "devops": "DevOps",
+        "ai": "Intégration IA"
+      }
+    },
+    "education": {
+      "title": "Formation",
+      "description": "Mon parcours académique et les formations qui ont façonné mon chemin de développeur.",
+      "items": {
+        "media": {
+          "title": "Communication audiovisuelle et technologie",
+          "school": "E-media University Madagascar",
+          "description": "Médias numériques, narration visuelle et développement web.",
+          "degree": "Licence"
+        },
+        "dtc": {
+          "title": "Développement web",
+          "school": "Digital Training Center (DTC) Madagascar",
+          "description": "Technologies modernes et applications web interactives.",
+          "degree": "Certificat"
+        },
+        "bac": {
+          "title": "Baccalauréat - A2",
+          "school": "Saint Jean Paul II, Madagascar",
+          "description": "Études secondaires terminées.",
+          "degree": "Baccalauréat"
+        }
+      }
+    },
+    "beyond": {
+      "title": "Au-delà du code / Centres d'intérêt",
+      "description": "Je suis plus qu'un développeur. Voici quelques-unes des choses qui m'inspirent chaque jour.",
+      "items": {
+        "music": "Musique",
+        "gaming": "Jeux vidéo",
+        "lifestyle": "Style de vie"
+      }
+    },
+    "letsWork": {
+      "label": "Focus actuel",
+      "text": "Créer des expériences utilisateur soignées avec un vrai sens du produit.",
+      "cta": "Travaillons ensemble"
+    }
+  },
+  "Contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Voici mes coordonnées si vous souhaitez discuter d'un projet, d'une collaboration ou d'une opportunité professionnelle."
+    },
+    "header": {
+      "start": "Mon",
+      "title": "Contact",
+      "end": ""
+    },
+    "items": {
+      "email": {
+        "name": "E-mail",
+        "content": "Pour les demandes professionnelles."
+      },
+      "call": {
+        "name": "Appel direct",
+        "content": "Appelez-moi."
+      },
+      "whatsapp": {
+        "name": "WhatsApp",
+        "content": "Démarrons une conversation."
+      }
+    },
+    "emailSubject": "Demande via le portfolio",
+    "emailBody": "Bonjour Christo, "
+  },
+  "Works": {
+    "meta": {
+      "title": "Projets",
+      "description": "Une collection d'idées de produits, d'expériences web et de projets guidés par le design, construits avec clarté et intention."
+    },
+    "header": {
+      "start": "Mes",
+      "title": "Projets",
+      "end": ""
+    },
+    "summary": {
+      "selected": "Projets sélectionnés",
+      "iterations": "Itérations de design",
+      "care": "Soin et souci du détail"
+    },
+    "selectedWorks": "Projets sélectionnés",
+    "featuredBuilds": "{count} réalisations à la une",
+    "method": {
+      "pill": "Méthode",
+      "title": "Ma façon de travailler.",
+      "lead": "Un processus simple, de la première idée à un lancement dont je peux être fier.",
+      "step": "Étape",
+      "steps": [
+        {
+          "title": "Découvrir",
+          "description": "Je commence par le problème, le public et l'objectif, pour que chaque décision suivante ait une raison claire.",
+          "tags": [
+            "Brief",
+            "Recherche"
+          ]
+        },
+        {
+          "title": "Concevoir",
+          "description": "Je définis une structure claire, des visuels modernes et un parcours cohérent, puis je les teste tôt sur de vrais écrans.",
+          "tags": [
+            "Maquette",
+            "Prototype"
+          ]
+        },
+        {
+          "title": "Construire",
+          "description": "Je transforme le design en un produit rapide et maintenable, avec du code typé et l'accessibilité intégrée.",
+          "tags": [
+            "Code",
+            "Tests"
+          ]
+        },
+        {
+          "title": "Lancer",
+          "description": "Je livre avec soin, puis je mesure et j'améliore en continu, car un lancement est un début, pas une fin.",
+          "tags": [
+            "Déploiement",
+            "Itération"
+          ]
+        }
+      ]
+    }
+  },
+  "ProjectCard": {
+    "viewWork": "Voir le projet",
+    "viewDetails": "Voir les détails",
+    "open": "Ouvrir {name}",
+    "openDetails": "Ouvrir les détails de {name}",
+    "previewAlt": "Aperçu de {name}",
+    "ariaWork": "{name}, voir le projet",
+    "ariaDetails": "{name}, voir les détails"
+  },
+  "WorkDetail": {
+    "notFound": "Projet introuvable",
+    "allWorks": "Tous les projets",
+    "visitLive": "Voir le site",
+    "sourceCode": "Code source",
+    "sourceAria": "Code source de {name} sur GitHub",
+    "overviewPill": "Aperçu",
+    "overviewTitle": "Ce que j'ai construit et pourquoi c'est important.",
+    "technologies": "Technologies",
+    "screens": "Écrans",
+    "closerLook": "Un regard de plus près.",
+    "more": "Plus",
+    "otherWorks": "Autres projets",
+    "previewAlt": "Aperçu de {name}",
+    "screenAlt": "{name}, écran {n}",
+    "type": "Type",
+    "status": "Statut"
+  },
+  "WorkItems": {
+    "trimly": {
+      "category": "Application web",
+      "type": "Traitement d'images",
+      "description": "Redimensionnez, convertissez, compressez et supprimez l'arrière-plan d'une image dans un seul onglet.",
+      "overview": "Les outils d'image sont souvent dispersés sur plusieurs sites, chacun avec ses limites. Trimly réunit redimensionnement, conversion de format, compression et suppression d'arrière-plan dans un seul onglet, pour qu'une retouche rapide prenne quelques secondes plutôt que plusieurs outils.",
+      "status": "En cours",
+      "features": [
+        {
+          "title": "Redimensionner et recadrer",
+          "description": "Définissez les dimensions exactes de n'importe quelle image."
+        },
+        {
+          "title": "Convertir et compresser",
+          "description": "Changez de format et réduisez le poids du fichier."
+        },
+        {
+          "title": "Supprimer l'arrière-plan",
+          "description": "Détourez le sujet d'une photo."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Rôle",
+          "value": [
+            "Développeur full-stack"
+          ]
+        },
+        {
+          "label": "Année",
+          "value": [
+            "2026"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "Next.js",
+            "Fastify"
+          ]
+        },
+        {
+          "label": "Catégorie",
+          "value": [
+            "Application web"
+          ]
+        }
+      ]
+    },
+    "talor": {
+      "category": "SaaS",
+      "type": "Application de gestion de tâches",
+      "description": "Une application web de prise de notes et d'écriture collaborative, pensée pour les pétites équipes, les étudiants et les auteurs. Elle transforme des notes éparses en histoires abouties, du premier jet jusqu'à la publication, dans un seul espace.",
+      "overview": "Les tâches se perdent quand elles vivent dans des discussions et des listes éparpillées. Talor les rassemble sur des tableaux Kanban partagés, où le travail se déplace d'une étape à l'autre et reste suivi par toute l'équipe.",
+      "status": "En cours",
+      "features": [
+        {
+          "title": "Des notes aux histoires",
+          "description": "On sélectionne plusieurs notes et on les assemble en brouillon, chaque passage restant lié à la note d'origine."
+        },
+        {
+          "title": "Un kanban pour écrire",
+          "description": "Un tableau par étape (idée, plan, brouillon, relecture, publié) ou chaque carte est une note ou un chapitre."
+        },
+        {
+          "title": "Ecriture à plusieurs",
+          "description": "Rôles, suggestions de modifications et commentaires par paragraphe, avec un lien de lecture à partager sans compte."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Rôle",
+          "value": [
+            "Développeur full-stack"
+          ]
+        },
+        {
+          "label": "Année",
+          "value": [
+            "2026"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "React/Vite",
+            "NestJS"
+          ]
+        },
+        {
+          "label": "Catégorie",
+          "value": [
+            "Full-stack"
+          ]
+        }
+      ]
+    },
+    "melodayz-music": {
+      "category": "Application web",
+      "type": "Plateforme musicale",
+      "description": "Une plateforme moderne de streaming musical avec des recommandations personnalisées et une lecture audio fluide.",
+      "overview": "Les applications musicales ont tendance à enfouir ce que l'on veut vraiment écouter. MelodayzMusic privilégie la découverte par ambiance et des sélections personnalisées, avec une architecture full-stack pensée pour une lecture fluide et ininterrompue.",
+      "status": "En cours",
+      "features": [
+        {
+          "title": "Recherche par ambiance",
+          "description": "Trouvez de la musique par humeur, album ou artiste."
+        },
+        {
+          "title": "Fait pour vous",
+          "description": "Des sélections personnalisées pour chaque auditeur."
+        },
+        {
+          "title": "Lecture fluide",
+          "description": "Un son continu et sans coupure."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Rôle",
+          "value": [
+            "Développeur full-stack"
+          ]
+        },
+        {
+          "label": "Année",
+          "value": [
+            "2025"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "Next.js",
+            "NestJS"
+          ]
+        },
+        {
+          "label": "Catégorie",
+          "value": [
+            "Full-stack"
+          ]
+        }
+      ]
+    },
+    "portfolio": {
+      "category": "Portfolio",
+      "type": "Site portfolio",
+      "description": "Un site personnel bilingue, avec une interface soignée, rapide et accessible.",
+      "overview": "Un portfolio doit montrer le travail et le soin qui l'accompagne. Ce site présente mes projets en anglais et en français, avec une interface pensée pour être rapide, soignée et accessible sur tous les appareils.",
+      "status": "Terminé",
+      "features": [
+        {
+          "title": "Bilingue",
+          "description": "Disponible en anglais et en français."
+        },
+        {
+          "title": "Rapide",
+          "description": "Des pages légères qui se chargent vite."
+        },
+        {
+          "title": "Accessible",
+          "description": "Utilisable sur tous les appareils et par tout le monde."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Rôle",
+          "value": [
+            "Designer",
+            "Développeur"
+          ]
+        },
+        {
+          "label": "Année",
+          "value": [
+            "2026"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "Next.js"
+          ]
+        },
+        {
+          "label": "Catégorie",
+          "value": [
+            "Full-stack"
+          ]
+        }
+      ]
+    }
+  },
+  "Experience": {
+    "meta": {
+      "title": "Expériences",
+      "description": "Je conçois et je construis des expériences numériques à la croisée de la stratégie, du design d'interface et du développement web moderne."
+    },
+    "header": {
+      "start": "Mon",
+      "title": "Expérience",
+      "end": ""
+    },
+    "expertise": [
+      {
+        "title": "Développement frontend",
+        "description": "Des expériences web modernes avec TypeScript, Next.js, tout leur écosystème et des interfaces responsives."
+      },
+      {
+        "title": "Design produit",
+        "description": "Des interfaces centrées sur l'utilisateur, construites autour de la clarté, du rythme et de la conversion."
+      },
+      {
+        "title": "Développement backend",
+        "description": "Des API et des systèmes backend évolutifs, axés sur la sécurité, la performance et la maintenabilité."
+      }
+    ],
+    "items": [
+      {
+        "period": "2026 — Aujourd'hui",
+        "type": "Freelance",
+        "role": "Développeur web full-stack & Product designer",
+        "company": "Projets indépendants",
+        "summary": "J'aide les startups et les marques personnelles à transformer leurs idées en expériences web claires et percutantes, avec une narration forte et des interfaces modernes.",
+        "highlights": [
+          "Rédaction UX",
+          "Systèmes d'UI",
+          "React",
+          "Projets Next.js",
+          "NestJS/Express",
+          "API REST",
+          "TypeScript"
+        ]
+      },
+      {
+        "period": "Juin — Octobre 2026",
+        "type": "Stage développement web",
+        "role": "Intégrateur web",
+        "company": "Société Créative",
+        "summary": "J'ai travaillé sur des pages produit, des pages d'atterrissage, des tableaux de bord et des sites marketing, en améliorant la cohérence visuelle et la performance front-end. Travail en HTML, CSS et JavaScript.",
+        "highlights": [
+          "Mises en page responsives",
+          "Architecture de composants",
+          "Intégrations CMS",
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "period": "2023 — 2025",
+        "type": "Parcours d'apprentissage",
+        "role": "Autodidacte",
+        "company": "Projets personnels",
+        "summary": "J'ai développé un ensemble d'expérimentations et de prototypes prêts pour des clients, centrés sur un code propre, la qualité du design et une valeur concrète.",
+        "highlights": [
+          "Sprints de design",
+          "Prototypage",
+          "Amélioration itérative",
+          "HTML",
+          "Tailwind CSS",
+          "JavaScript/TypeScript",
+          "Linux",
+          "WSL"
+        ]
+      }
+    ]
+  },
+  "CV": {
+    "meta": {
+      "title": "CV - Développeur full-stack & Designer",
+      "description": "Téléchargez le CV de Christo Razafimanga, développeur web full-stack et designer spécialisé en React, TypeScript, NestJS et interfaces modernes."
+    },
+    "header": {
+      "start": "Curriculum",
+      "title": "Vitae",
+      "end": ""
+    },
+    "role": "Développeur web full-stack et designer",
+    "view": "Voir le CV",
+    "download": "Télécharger le CV"
+  },
+  "Footer": {
+    "description": "Développement web full-stack et design. Je crée des produits évolutifs, des interfaces soignées et des expériences fiables, du concept au lancement.",
+    "connect": "Réseaux",
+    "navAria": "Navigation du pied de page"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "text": "La page que vous recherchez n'existe pas.",
+    "back": "Retour à l'accueil"
+  },
+  "Social": {
+    "sendMessage": "Envoyez-moi un message sur {name}",
+    "whatsappText": "Bonjour Christo"
+  }
+}

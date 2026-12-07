@@ -6,13 +6,16 @@ import { useState, useEffect, useRef } from 'react';
 import { handleWait } from '../utils/handle-wait';
 import { Tab, tabs } from './header/Tab';
 import { LanguageSwitch } from './header/LanguageSwitch';
-import { usePathname } from 'next/navigation';
+import { Link, usePathname } from '@/src/i18n/navigation';
+import { useTranslations } from 'next-intl';
 import { WordMark } from './header/logo';
-import Link from 'next/link';
 import { ThemeToggle } from './header/theme-toggle';
-import { ButtonLink } from '@/src/components/ui/button-link';
+import { buttonVariants } from '@/src/components/ui/button';
+import { cn } from '../lib/utils';
 
 export function Header() {
+  const t = useTranslations('Header');
+  const tNav = useTranslations('Nav');
   const [isOpenMenu, setIsOpenMenu] = useState(false);
 
   const handleTogleOpenMenu = () => setIsOpenMenu((prev) => !prev);
@@ -40,26 +43,30 @@ export function Header() {
 
         <ul className="items-center hidden sm:gap-8 xl:gap-10 tracking-tight lg:flex">
           {tabs.map((tab) => (
-            <li key={tab.label}>
-              <Tab label={tab.label} href={tab.href} dir={direction} />
+            <li key={tab.key}>
+              <Tab label={tNav(tab.key)} href={tab.href} dir={direction} />
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-4 md:gap-3">
           <ThemeToggle />
-          <ButtonLink
-            variant="outline"
-            size="xs"
-            className="hidden lg:inline-flex"
+          {/* Plain anchor: the PDF is a static file, it must not get a locale prefix. */}
+          <a
+            className={cn(
+              buttonVariants({ variant: 'outline', size: 'xs' }),
+              'hidden lg:inline-flex'
+            )}
             href="/christo_razafimanga_cv.pdf"
             download
           >
-            Download CV
+            {t('downloadCv')}
             <Download className="size-4" />
-          </ButtonLink>
+          </a>
           <LanguageSwitch />
           <button
+            aria-label={isOpenMenu ? t('closeMenu') : t('menu')}
+            aria-expanded={isOpenMenu}
             onClick={handleTogleOpenMenu}
             className="flex items-center justify-center lg:hidden active:bg-muted/80 active:opacity-70"
           >
@@ -86,9 +93,9 @@ export function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: (i + 1) * 0.09 }}
                 onClick={() => handleWait(handleTogleOpenMenu, 150)}
-                key={tab.label}
+                key={tab.key}
               >
-                <Tab label={tab.label} href={tab.href} />
+                <Tab label={tNav(tab.key)} href={tab.href} />
               </motion.li>
             ))}
           </ul>
@@ -97,7 +104,7 @@ export function Header() {
             href="/christo_razafimanga_cv.pdf"
             download
           >
-            Download CV
+            {t('downloadCv')}
             <Download className="size-5" />
           </a>
         </motion.nav>

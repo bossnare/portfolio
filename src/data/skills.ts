@@ -1,10 +1,11 @@
 import { Database, PanelsTopLeft, Server, Palette } from 'lucide-react';
 
+// Group names and expertise labels live in messages/*.json under `About.skills`.
 export const skills = [
   {
     icon: PanelsTopLeft,
 
-    name: 'Frontend',
+    key: 'frontend',
     skillItems: [
       'HTML5',
       'CSS3',
@@ -17,7 +18,7 @@ export const skills = [
   },
   {
     icon: Server,
-    name: 'Backend',
+    key: 'backend',
     skillItems: [
       'NodeJS',
       'NestJS',
@@ -32,13 +33,13 @@ export const skills = [
   },
   {
     icon: Database,
-    name: 'Database',
+    key: 'database',
     skillItems: ['PostgreSQL', 'MySQL', 'MongoDB', 'Prisma ORM'],
   },
   {
     icon: Palette,
 
-    name: 'Design & Tools',
+    key: 'design',
     skillItems: [
       'Git',
       'GitHub',
@@ -62,23 +63,23 @@ export const skills = [
 
 export const expertiseLevel = [
   {
-    name: 'Frontend',
+    key: 'frontend',
     percent: 90,
   },
   {
-    name: 'Backend',
+    key: 'backend',
     percent: 75,
   },
   {
-    name: 'Database',
+    key: 'database',
     percent: 70,
   },
   {
-    name: 'DevOps',
+    key: 'devops',
     percent: 55,
   },
   {
-    name: 'AI Integration',
+    key: 'ai',
     percent: 35,
   },
 ];

@@ -4,18 +4,20 @@
 import Image from 'next/image';
 import { motion } from 'motion/react';
 import { useReveal } from '@/src/hooks/use-reveal';
+import { useTranslations } from 'next-intl';
 
 export const PersonalInformation = () => {
+  const t = useTranslations('About.personal');
   const { ref, isInView } = useReveal<HTMLDivElement>({ amount: 0.9 });
 
   return (
     <section className="flex flex-col items-start justify-center w-full min-h-screen gap-10 md:gap-10 md:items-center">
-      <h3 className="max-w-md text-3xl">Personal Information</h3>
+      <h3 className="max-w-md text-3xl">{t('title')}</h3>
       <div className="flex flex-col md:flex-row gap-10 w-full">
         <div className="overflow-hidden shrink-0 w-full bg-muted dark:bg-muted/40 h-55 md:h-80 md:w-[50%]">
           <Image
             src="/images/profile.png"
-            alt="christo-profile"
+            alt={t('photoAlt')}
             width={1200}
             height={1200}
             className="object-cover"
@@ -25,16 +27,10 @@ export const PersonalInformation = () => {
           <div className="space-y-2">
             <span>Christo Razafimanga</span>
             <p className="text-muted-foreground text-sm">
-              Full-stack web developer and designer
+              {t('role')}
             </p>
           </div>
-          <p className="text-">
-            I am Razafimanga Gervais Christo, professionally known as Christo
-            Razafimanga, a Malagasy full-stack web developer and designer based in
-            Antananarivo, Madagascar. Born on December 9, 2003, I speak Malagasy
-            and English and am ready to work about technology, software
-            development, design.
-          </p>
+          <p className="text-">{t('text')}</p>
           <div className="flex mt-40 md:mt-auto">
             {Array.from({ length: 10 }).map((box, i) => (
               <motion.div

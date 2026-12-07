@@ -1,0 +1,8 @@
+app/page.tsx
+app/contact/page.tsx
+app/works/[id]/page.tsx
+app/works/page.tsx
+app/cv/page.tsx
+app/layout.tsx
+app/about/page.tsx
+app/experience/page.tsx

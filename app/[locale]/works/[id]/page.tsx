@@ -1,6 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link } from '@/src/i18n/navigation';
+import { routing } from '@/src/i18n/routing';
+import { localizedAlternates } from '@/src/i18n/seo';
 import { ArrowLeft, ArrowUpRight, MoveRight } from 'lucide-react';
 import { works } from '@/src/data/works';
 import { Page } from '@/src/components/Page';
@@ -8,24 +12,35 @@ import { MaskedIcon } from '@/src/components/MaskedIcon';
 import { OpenExternalLink } from '@/src/components/link';
 import { Tag } from '@/src/components/ui/tag';
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ locale: string; id: string }> };
+
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) =>
+    works.map((work) => ({ locale, id: work.id }))
+  );
+}
 
 export async function generateMetadata({ params }: Props) {
-  const { id } = await params;
+  const { locale, id } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
   const work = works.find((w) => w.id === id);
+  const t = await getTranslations({ locale, namespace: 'WorkDetail' });
 
   if (!work)
     return {
-      title: 'Work not found',
+      title: t('notFound'),
       robots: { index: false, follow: false }, // stop indexing and follow this not found page work
     };
 
+  const tItem = await getTranslations({
+    locale,
+    namespace: `WorkItems.${work.id}`,
+  });
+
   return {
     title: work.brandName,
-    description: work.description,
-    alternates: {
-      canonical: `/works/${id}`,
-    },
+    description: tItem('description'),
+    alternates: localizedAlternates(locale, `/works/${id}`),
   };
 }
 
@@ -37,9 +52,19 @@ const sectionTitleCn =
   'font-display text-2xl md:text-3xl font-bold leading-tight tracking-tight max-w-2xl';
 
 export default async function WorkPage({ params }: Props) {
-  const { id } = await params;
+  const { locale, id } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
   const work = works.find((w) => w.id === id);
   if (!work) notFound();
+
+  const t = await getTranslations({ locale, namespace: 'WorkDetail' });
+  const tItem = await getTranslations({
+    locale,
+    namespace: `WorkItems.${work.id}`,
+  });
+  const tItems = await getTranslations({ locale, namespace: 'WorkItems' });
 
   const othersWorks = works.filter((w) => w.id !== id);
 
@@ -48,12 +73,14 @@ export default async function WorkPage({ params }: Props) {
   const gallery: string[] = 'gallery' in work ? (work.gallery as string[]) : [];
 
   const meta = [
-    ...work.metadata.map((m) => ({
+    ...(
+      tItem.raw('metadata') as { label: string; value: string[] }[]
+    ).map((m) => ({
       label: m.label,
       value: m.value.join(', '),
     })),
-    { label: 'Type', value: work.type },
-    { label: 'Status', value: work.status },
+    { label: t('type'), value: tItem('type') },
+    { label: t('status'), value: tItem('status') },
   ];
 
   return (
@@ -65,7 +92,7 @@ export default async function WorkPage({ params }: Props) {
           className="flex items-center gap-2 px-2 -ml-2 text-sm transition-colors rounded-full h-11 w-fit text-muted-foreground hover:text-primary active:opacity-70"
         >
           <ArrowLeft className="size-4" />
-          All works
+          {t('allWorks')}
         </Link>
 
         {/* Hero */}
@@ -90,7 +117,7 @@ export default async function WorkPage({ params }: Props) {
                 </span>
               )}
             </div>
-            <span className={pillCn}>{work.category}</span>
+            <span className={pillCn}>{tItem('category')}</span>
           </div>
 
           <h1 className="font-display text-4xl md:text-6xl font-extrabold leading-[1.02] tracking-tight">
@@ -98,7 +125,7 @@ export default async function WorkPage({ params }: Props) {
           </h1>
 
           <p className="max-w-xl text-base md:text-lg text-muted-foreground">
-            {work.description}
+            {tItem('description')}
           </p>
 
           {work.personal && (
@@ -107,20 +134,20 @@ export default async function WorkPage({ params }: Props) {
                 href={work.link}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-display font-semibold text-primary-foreground transition hover:brightness-110 active:scale-[0.98] active:opacity-80"
               >
-                Visit live site
+                {t('visitLive')}
                 <ArrowUpRight className="size-4" />
               </OpenExternalLink>
               {work.github && (
                 <OpenExternalLink
                   href={work.github}
-                  aria-label={`${work.brandName} source code on GitHub`}
+                  aria-label={t('sourceAria', { name: work.brandName })}
                   className="inline-flex items-center justify-center h-12 gap-2 px-5 font-medium transition-colors border rounded-full border-border hover:border-primary/50 hover:text-primary active:opacity-70"
                 >
                   <MaskedIcon
                     className="size-4 bg-current!"
                     icon="github.svg"
                   />
-                  Source code
+                  {t('sourceCode')}
                 </OpenExternalLink>
               )}
             </div>
@@ -133,7 +160,7 @@ export default async function WorkPage({ params }: Props) {
             <Image
               priority
               src={`/images/${work.coverImage}`}
-              alt={`${work.brandName} preview`}
+              alt={t('previewAlt', { name: work.brandName })}
               fill
               sizes="(min-width: 1024px) 960px, 100vw"
               className="object-cover"
@@ -155,14 +182,16 @@ export default async function WorkPage({ params }: Props) {
 
         {/* Overview + technologies */}
         <section className="flex flex-col gap-5">
-          <span className={pillCn}>Overview</span>
-          <h2 className={sectionTitleCn}>What I built and why it matters.</h2>
+          <span className={pillCn}>{t('overviewPill')}</span>
+          <h2 className={sectionTitleCn}>{t('overviewTitle')}</h2>
           <p className="max-w-xl text-base md:text-lg text-muted-foreground">
-            {work.overview}
+            {tItem('overview')}
           </p>
 
           <ol className="flex flex-col max-w-2xl mt-4 border-t border-border">
-            {work.features.map((feature, i) => (
+            {(
+              tItem.raw('features') as { title: string; description: string }[]
+            ).map((feature, i) => (
               <li
                 key={feature.title}
                 className="flex gap-4 py-5 border-b border-border md:gap-6"
@@ -181,7 +210,7 @@ export default async function WorkPage({ params }: Props) {
           </ol>
 
           <div className="flex flex-col gap-3 mt-6">
-            <span className="text-sm text-muted-foreground">Technologies</span>
+            <span className="text-sm text-muted-foreground">{t('technologies')}</span>
             <ul className="flex flex-wrap gap-2">
               {work.technologies.map((tech) => (
                 <li key={tech}>
@@ -195,8 +224,8 @@ export default async function WorkPage({ params }: Props) {
         {/* Screens (only when real screenshots exist) */}
         {gallery.length > 0 && (
           <section className="flex flex-col gap-5">
-            <span className={pillCn}>Screens</span>
-            <h2 className={sectionTitleCn}>A closer look.</h2>
+            <span className={pillCn}>{t('screens')}</span>
+            <h2 className={sectionTitleCn}>{t('closerLook')}</h2>
             <div className="flex gap-4 px-4 pb-2 -mx-4 overflow-x-auto snap-x snap-mandatory md:mx-0 md:px-0">
               {gallery.map((file, i) => (
                 <div
@@ -205,7 +234,7 @@ export default async function WorkPage({ params }: Props) {
                 >
                   <Image
                     src={`/images/${file}`}
-                    alt={`${work.brandName} screen ${i + 1}`}
+                    alt={t('screenAlt', { name: work.brandName, n: i + 1 })}
                     fill
                     sizes="320px"
                     className="object-cover"
@@ -219,8 +248,8 @@ export default async function WorkPage({ params }: Props) {
         {/* Other works */}
         {othersWorks.length > 0 && (
           <section className="flex flex-col gap-5">
-            <span className={pillCn}>More</span>
-            <h2 className={sectionTitleCn}>Other works</h2>
+            <span className={pillCn}>{t('more')}</span>
+            <h2 className={sectionTitleCn}>{t('otherWorks')}</h2>
             <ul className="flex flex-col border-t border-border">
               {othersWorks.map((other) => (
                 <li key={other.id} className="border-b border-border">
@@ -252,7 +281,7 @@ export default async function WorkPage({ params }: Props) {
                         {other.brandName}
                       </span>
                       <span className="text-sm text-muted-foreground">
-                        {other.category}
+                        {tItems(`${other.id}.category`)}
                       </span>
                     </div>
                     <span className="grid transition-colors border rounded-full size-11 shrink-0 place-items-center border-border group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">

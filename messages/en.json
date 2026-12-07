@@ -1,0 +1,564 @@
+{
+  "Metadata": {
+    "defaultTitle": "Christo Razafimanga — Full-stack Web Developer & Designer",
+    "description": "Full-stack developer and designer with 2 years of experience, creating scalable products, polished interfaces, and reliable experiences from concept to launch.",
+    "jobTitle": "Full-Stack Web Developer & Designer"
+  },
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "works": "Works",
+    "experience": "Experience",
+    "contact": "Contact"
+  },
+  "Header": {
+    "downloadCv": "Download CV",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "Theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode",
+    "toggle": "Toggle color theme"
+  },
+  "Hero": {
+    "titleLead": "Full-stack",
+    "titleWord": "developer",
+    "titleAfter": "Designer.",
+    "lead": "I create scalable products, polished interfaces and reliable experiences, from concept to launch.",
+    "viewWorks": "View my works",
+    "getInTouch": "Get in touch",
+    "technologies": "Technologies & tools",
+    "availableFor": "Available for",
+    "projects": "{count} projects",
+    "shipped": "Shipped",
+    "photoAlt": "Christo Razafimanga"
+  },
+  "Home": {
+    "aboutTitle": "About me",
+    "aboutText": "A full-stack developer focused on thoughtful, dependable digital products and modern technologies.",
+    "moreAbout": "More about me",
+    "headline": "From architecture to interface, I build digital products that balance functionality and design.",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "design": "Design",
+    "adobe": "Adobe suite",
+    "featuredTitle": "Featured works",
+    "viewAll": "View all works",
+    "featuredText": "A curated selection of projects I've built, explored, and brought to life."
+  },
+  "Stats": {
+    "experience": {
+      "label": "Years of experience",
+      "description": "Years spent building and refering real-word projects."
+    },
+    "projects": {
+      "label": "Completed projects",
+      "description": "Projects successfuly designed, developed, and delivered."
+    },
+    "clients": {
+      "label": "Satisfied clients",
+      "description": "Clients who trusted the work and valued the results."
+    },
+    "focus": {
+      "label": "Focus",
+      "description": "Drive to learn, build, and improve."
+    }
+  },
+  "About": {
+    "meta": {
+      "title": "About",
+      "description": "A little bit about me and what I do, highlighting the skills, and expertise I bring to every digital experience I create."
+    },
+    "header": {
+      "start": "",
+      "title": "About",
+      "end": "me"
+    },
+    "intro": {
+      "title": "Intro",
+      "p1": "Full-stack developer and designer with 2 years of experience, creating scalable products, polished interfaces, and reliable experiences from concept to launch.",
+      "p2": "I specialize in cleaning up bad architecture and turning messy designs into great ones.",
+      "studio": "Independent studio",
+      "studioText": "Is an initiative to create meaningful digital solutions through technology and design.",
+      "markAlt": "mark",
+      "infoStudioLabel": "Digital Studio",
+      "infoFoundedLabel": "Founded",
+      "infoFoundedValue": "September 23, 2026"
+    },
+    "personal": {
+      "title": "Personal Information",
+      "role": "Full-stack web developer and designer",
+      "text": "I am Razafimanga Gervais Christo, professionally known as Christo Razafimanga, a Malagasy full-stack web developer and designer based in Antananarivo, Madagascar. Born on December 9, 2003, I speak Malagasy and English and am ready to work about technology, software development, design.",
+      "photoAlt": "christo-profile"
+    },
+    "statsTitle": "My stats & impacts",
+    "goProjects": "Go to projects",
+    "skills": {
+      "title": "Skills & Expertise",
+      "description": "Technologies and tools I use to build modern, scalable and beautiful digital experiences.",
+      "groups": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "database": "Database",
+        "design": "Design & Tools"
+      },
+      "expertise": "Expertise Level",
+      "levels": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "database": "Database",
+        "devops": "DevOps",
+        "ai": "AI Integration"
+      }
+    },
+    "education": {
+      "title": "Education",
+      "description": "My academic background and training that shaped my path as a developer.",
+      "items": {
+        "media": {
+          "title": "Audiovisual Communication and Technology",
+          "school": "E-media University Madagascar",
+          "description": "Digital media and visual storytelling, and web development.",
+          "degree": "Bachelor"
+        },
+        "dtc": {
+          "title": "Web development",
+          "school": "Digital Training Center(DTC) Madagascar",
+          "description": "Modern technologies and interactive web applications.",
+          "degree": "Certificate"
+        },
+        "bac": {
+          "title": "Baccalaureate - A2",
+          "school": "Saint Jean Paul II, Madagascar",
+          "description": "Completed secondary education.",
+          "degree": "High School Diploma"
+        }
+      }
+    },
+    "beyond": {
+      "title": "Beyond code / Interests",
+      "description": "I'm more than a developer. Here are a few things that inspire me every day.",
+      "items": {
+        "music": "Music",
+        "gaming": "Gaming",
+        "lifestyle": "Lifestyle"
+      }
+    },
+    "letsWork": {
+      "label": "Current focus",
+      "text": "Building polished user experiences with a strong product mindset.",
+      "cta": "Let's work"
+    }
+  },
+  "Contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Here are my contact details if you'd like to discuss a project, collaboration, or professional opportunity."
+    },
+    "header": {
+      "start": "My",
+      "title": "Contact",
+      "end": ""
+    },
+    "items": {
+      "email": {
+        "name": "Email",
+        "content": "For professional inquires."
+      },
+      "call": {
+        "name": "Direct call",
+        "content": "Give me a call."
+      },
+      "whatsapp": {
+        "name": "WhatsApp",
+        "content": "Start a conversation."
+      }
+    },
+    "emailSubject": "Portfolio Inquiry",
+    "emailBody": "Hello Christo, "
+  },
+  "Works": {
+    "meta": {
+      "title": "Works",
+      "description": "A collection of product ideas, web experiences, and design-driven projects built with clarity and purpose."
+    },
+    "header": {
+      "start": "My",
+      "title": "Works",
+      "end": ""
+    },
+    "summary": {
+      "selected": "Selected projects",
+      "iterations": "Design iterations",
+      "care": "Care and detail"
+    },
+    "selectedWorks": "Selected works",
+    "featuredBuilds": "{count} featured builds",
+    "method": {
+      "pill": "Method",
+      "title": "How I work.",
+      "lead": "A simple process, from the first idea to a launch I can stand behind.",
+      "step": "Step",
+      "steps": [
+        {
+          "title": "Discover",
+          "description": "I start with the problem, the audience and the goal, so every decision that follows has a clear reason.",
+          "tags": [
+            "Brief",
+            "Research"
+          ]
+        },
+        {
+          "title": "Design",
+          "description": "I shape a clear structure, modern visuals and a cohesive journey, then test it early on real screens.",
+          "tags": [
+            "Layout",
+            "Prototype"
+          ]
+        },
+        {
+          "title": "Build",
+          "description": "I turn the design into a fast, maintainable product, with typed code and accessibility built in.",
+          "tags": [
+            "Code",
+            "Test"
+          ]
+        },
+        {
+          "title": "Launch",
+          "description": "I ship with care, then measure and keep improving, because a launch is a beginning, not the end.",
+          "tags": [
+            "Deploy",
+            "Iterate"
+          ]
+        }
+      ]
+    }
+  },
+  "ProjectCard": {
+    "viewWork": "View work",
+    "viewDetails": "View details",
+    "open": "Open {name}",
+    "openDetails": "Open {name} details",
+    "previewAlt": "{name} preview",
+    "ariaWork": "{name}, view work",
+    "ariaDetails": "{name}, view details"
+  },
+  "WorkDetail": {
+    "notFound": "Work not found",
+    "allWorks": "All works",
+    "visitLive": "Visit live site",
+    "sourceCode": "Source code",
+    "sourceAria": "{name} source code on GitHub",
+    "overviewPill": "Overview",
+    "overviewTitle": "What I built and why it matters.",
+    "technologies": "Technologies",
+    "screens": "Screens",
+    "closerLook": "A closer look.",
+    "more": "More",
+    "otherWorks": "Other works",
+    "previewAlt": "{name} preview",
+    "screenAlt": "{name} screen {n}",
+    "type": "Type",
+    "status": "Status"
+  },
+  "WorkItems": {
+    "trimly": {
+      "category": "Web app",
+      "type": "Image-processing",
+      "description": "Resize, convert, compress and removebackground an image in one tab.",
+      "overview": "Image tools are usually scattered across several sites, each with its own limits. Trimly brings resizing, format conversion, compression and background removal into a single tab, so a quick edit takes seconds instead of a handful of tools.",
+      "status": "In-progress",
+      "features": [
+        {
+          "title": "Resize and crop",
+          "description": "Set exact dimensions for any image."
+        },
+        {
+          "title": "Convert and compress",
+          "description": "Switch formats and shrink file size."
+        },
+        {
+          "title": "Remove background",
+          "description": "Cut out the subject from a photo."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Role",
+          "value": [
+            "Full-stack developer"
+          ]
+        },
+        {
+          "label": "Year",
+          "value": [
+            "2026"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "Next.js",
+            "Fastify"
+          ]
+        },
+        {
+          "label": "Category",
+          "value": [
+            "Web app"
+          ]
+        }
+      ]
+    },
+    "talor": {
+      "category": "SaaS",
+      "type": "Task management app",
+      "description": "A collaborative note-taking and writing web app built for small teams, students and writers. It turns scattered notes into finished stories, from first draft to publication, all in one workspace.",
+      "overview": "Tasks get lost when they live in chats and scattered lists. Talor gathers them on shared Kanban boards where work can be dragged between stages and followed by the whole team.",
+      "status": "In-progress",
+      "features": [
+        {
+          "title": "From notes to stories",
+          "description": "Select several notes and stitch them into a draft, with each passage staying linked to the note it came from."
+        },
+        {
+          "title": "A kanban for writing",
+          "description": "A board organized by stage (idea, outline, draft, review, published), where each card is a note or a chapter."
+        },
+        {
+          "title": "Writing together",
+          "description": "Roles, suggested edits and paragraph-level comments, plus a read-only link to share without requiring an account."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Role",
+          "value": [
+            "Full-stack developer"
+          ]
+        },
+        {
+          "label": "Year",
+          "value": [
+            "2026"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "React/Vite",
+            "NestJS"
+          ]
+        },
+        {
+          "label": "Category",
+          "value": [
+            "Full-stack"
+          ]
+        }
+      ]
+    },
+    "melodayz-music": {
+      "category": "Web app",
+      "type": "Music platform",
+      "description": "A modern music streaming platform with personalised recommendations and seamless audio playback.",
+      "overview": "Music apps tend to bury what you actually want to hear. MelodayzMusic focuses on discovery by mood and personalised shelves, backed by a full-stack setup built for smooth, uninterrupted playback.",
+      "status": "In-progress",
+      "features": [
+        {
+          "title": "Search by vibe",
+          "description": "Find music by mood, album or artist."
+        },
+        {
+          "title": "Made for you",
+          "description": "Personalised shelves for each listener."
+        },
+        {
+          "title": "Seamless playback",
+          "description": "Smooth, uninterrupted audio."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Role",
+          "value": [
+            "Full-stack developer"
+          ]
+        },
+        {
+          "label": "Year",
+          "value": [
+            "2025"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "Next.js",
+            "NestJS"
+          ]
+        },
+        {
+          "label": "Category",
+          "value": [
+            "Full-stack"
+          ]
+        }
+      ]
+    },
+    "portfolio": {
+      "category": "Portfolio",
+      "type": "Portfolio website",
+      "description": "Bilingual personal site with a polished, fast and accessible interface.",
+      "overview": "A portfolio should show the work and the care behind it. This site presents my projects in English and French, with an interface designed to be fast, polished and accessible on any device.",
+      "status": "Completed",
+      "features": [
+        {
+          "title": "Bilingual",
+          "description": "Available in English and French."
+        },
+        {
+          "title": "Fast",
+          "description": "Light pages that load quickly."
+        },
+        {
+          "title": "Accessible",
+          "description": "Usable on any device and by everyone."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Role",
+          "value": [
+            "Designer",
+            "Developer"
+          ]
+        },
+        {
+          "label": "Year",
+          "value": [
+            "2026"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "Next.js"
+          ]
+        },
+        {
+          "label": "Category",
+          "value": [
+            "Full-stack"
+          ]
+        }
+      ]
+    }
+  },
+  "Experience": {
+    "meta": {
+      "title": "Experiences",
+      "description": "I design and build digital experiences at the intersection of strategy, interface design, and modern web development."
+    },
+    "header": {
+      "start": "My",
+      "title": "Experience",
+      "end": ""
+    },
+    "expertise": [
+      {
+        "title": "Frontend dev",
+        "description": "Modern web experiences with TypeScript, Next.js, everything around them and responsive UI patterns."
+      },
+      {
+        "title": "Product design",
+        "description": "User-focused interfaces built around clarity, rhythm, and conversion."
+      },
+      {
+        "title": "Backend development",
+        "description": "Scalable APIs and backend systems with a focus on security, performance, and maintainability."
+      }
+    ],
+    "items": [
+      {
+        "period": "2026 — Present",
+        "type": "Freelance",
+        "role": "Full-stack Web Developer & Product Designer",
+        "company": "Independent projects",
+        "summary": "I help startups and personal brands turn ideas into clean, high-impact web experiences with strong storytelling and modern interfaces.",
+        "highlights": [
+          "UX writing",
+          "UI systems",
+          "React",
+          "Next.js builds",
+          "NestJS/Express",
+          "REST API",
+          "TypeScript"
+        ]
+      },
+      {
+        "period": "June — October 2026",
+        "type": "Stage Web dev",
+        "role": "Web integrator",
+        "company": "Société Créative",
+        "summary": "Worked on product pages, landing experiences, dashboards, and marketing websites, improving visual coherence and front-end performance. Work in HTML, CSS and JavaScript",
+        "highlights": [
+          "Responsive layouts",
+          "Component architecture",
+          "CMS integrations",
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "period": "2023 — 2025",
+        "type": "Learning path",
+        "role": "Self-taught builder",
+        "company": "Personal projects",
+        "summary": "Developed a portfolio of experiments and client-ready prototypes focused on clean code, design quality, and practical business value.",
+        "highlights": [
+          "Design sprints",
+          "Prototyping",
+          "Iterative improvement",
+          "HTML",
+          "Tailwind CSS",
+          "JavaScript/TypeScript",
+          "Linux",
+          "WSL"
+        ]
+      }
+    ]
+  },
+  "CV": {
+    "meta": {
+      "title": "CV - Full-Stack Developer & Designer",
+      "description": "Download the CV of Christo Razafimanga, Full-Stack Web Developer and Designer specializing in React, TypeScript, NestJS and modern interface."
+    },
+    "header": {
+      "start": "Curriculum",
+      "title": "Vitae",
+      "end": ""
+    },
+    "role": "Full-Stack Web Developer and Designer",
+    "view": "View CV",
+    "download": "Download CV"
+  },
+  "Footer": {
+    "description": "Full-stack web developement & design. Creating scalable products, polished interfaces, and reliable experiences from concept to launch.",
+    "connect": "Connect",
+    "navAria": "Footer navigation"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist.",
+    "back": "Back to home"
+  },
+  "Social": {
+    "sendMessage": "Send me a message {name}",
+    "whatsappText": "Hello Christo"
+  }
+}

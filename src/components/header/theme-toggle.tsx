@@ -2,11 +2,13 @@
 
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useTranslations } from 'next-intl';
 import { useSyncExternalStore } from 'react';
 
 const subscribe = () => () => {};
 
 export function ThemeToggle() {
+  const t = useTranslations('Theme');
   const { resolvedTheme, setTheme } = useTheme();
   // false on the server and during hydration, true afterwards: avoids a theme mismatch flash.
   const mounted = useSyncExternalStore(
@@ -23,9 +25,9 @@ export function ThemeToggle() {
       aria-label={
         mounted
           ? isDark
-            ? 'Switch to light mode'
-            : 'Switch to dark mode'
-          : 'Toggle color theme'
+            ? t('toLight')
+            : t('toDark')
+          : t('toggle')
       }
     >
       {mounted &&

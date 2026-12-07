@@ -1,52 +1,25 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { FolderKanban, Layers3, Rocket, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 type Step = {
   title: string;
   description: string;
-  icon: LucideIcon;
   tags: string[];
 };
 
-// Renamed from `process` to avoid shadowing Node's global `process`.
-const steps: Step[] = [
-  {
-    title: 'Discover',
-    description:
-      'I start with the problem, the audience and the goal, so every decision that follows has a clear reason.',
-    icon: Sparkles,
-    tags: ['Brief', 'Research'],
-  },
-  {
-    title: 'Design',
-    description:
-      'I shape a clear structure, modern visuals and a cohesive journey, then test it early on real screens.',
-    icon: Layers3,
-    tags: ['Layout', 'Prototype'],
-  },
-  {
-    title: 'Build',
-    description:
-      'I turn the design into a fast, maintainable product, with typed code and accessibility built in.',
-    icon: FolderKanban,
-    tags: ['Code', 'Test'],
-  },
-  {
-    title: 'Launch',
-    description:
-      'I ship with care, then measure and keep improving, because a launch is a beginning, not the end.',
-    icon: Rocket,
-    tags: ['Deploy', 'Iterate'],
-  },
-];
+// Icons by step order. Texts live in messages/*.json under `Works.method`.
+const stepIcons: LucideIcon[] = [Sparkles, Layers3, FolderKanban, Rocket];
 
 const pillCn =
   'w-fit rounded-lg border border-border px-3.5 py-1.5 text-sm text-muted-foreground';
 
 export function HowIWork() {
+  const t = useTranslations('Works.method');
+  const steps = t.raw('steps') as Step[];
   const [active, setActive] = useState(0);
   const progress = ((active + 1) / steps.length) * 100;
 
@@ -54,22 +27,23 @@ export function HowIWork() {
     <section aria-labelledby="how-i-work" className="flex flex-col gap-5">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-5">
-          <span className={pillCn}>Method</span>
+          <span className={pillCn}>{t('pill')}</span>
           <h2
             id="how-i-work"
             className="font-display text-3xl font-extrabold leading-none tracking-tight md:text-6xl"
           >
-            How I work.
+            {t('title')}
           </h2>
         </div>
         <p className="max-w-sm text-base text-muted-foreground md:text-lg">
-          A simple process, from the first idea to a launch I can stand behind.
+          {t('lead')}
         </p>
       </div>
 
       {/* One seamless strip: no gaps, only thin dividers */}
       <ol className="mt-6 flex flex-col overflow-hidden rounded-3xl border border-border bg-card md:h-104 md:flex-row">
-        {steps.map(({ title, description, icon: Icon, tags }, i) => {
+        {steps.map(({ title, description, tags }, i) => {
+          const Icon = stepIcons[i];
           const isActive = i === active;
 
           return (
@@ -107,7 +81,7 @@ export function HowIWork() {
 
                 <div className="flex flex-col">
                   <span className="font-display text-[13px] font-medium tracking-wide text-primary">
-                    {isActive ? 'Step ' : ''}
+                    {isActive ? `${t('step')} ` : ''}
                     {String(i + 1).padStart(2, '0')}
                   </span>
 

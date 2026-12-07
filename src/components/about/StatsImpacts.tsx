@@ -6,11 +6,14 @@ import { useReveal } from '@/src/hooks/use-reveal';
 import { handleWait } from '@/src/utils/handle-wait';
 import { MoveRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/src/i18n/navigation';
 import { Counter } from './Counter';
 import { Availability } from '../hero/Availability';
 
 export function StatsImpacts() {
+  const t = useTranslations('About');
+  const tStats = useTranslations('Stats');
   const { ref, isInView } = useReveal<HTMLDivElement>({
     once: true,
     amount: 0.8,
@@ -20,18 +23,18 @@ export function StatsImpacts() {
 
   return (
     <section className="flex flex-col items-start justify-center w-full min-h-screen gap-10 md:gap-10 md:items-center">
-      <h3 className="max-w-md text-3xl">My stats & impacts</h3>
+      <h3 className="max-w-md text-3xl">{t('statsTitle')}</h3>
       <div className="grid justify-between grid-cols-2 gap-12 md:grid-cols-4">
         {stats.map((stat) => (
           <div
-            key={stat.label}
+            key={stat.key}
             className="flex flex-col gap-2 min-w-40 md:min-w-50"
           >
             <span className="text-6xl font-medium font-display">
               <Counter value={stat.value} suffix={stat.suffix} />
             </span>
             <span className="text-sm font-medium md:max-w-55 text-foreground/90">
-              {stat.description}
+              {tStats(`${stat.key}.description`)}
             </span>
           </div>
         ))}
@@ -50,7 +53,7 @@ export function StatsImpacts() {
             handleWait(() => goTo({ href: '/works' }), 500);
           }}
         >
-          <span className="relative z-5">Go to projects</span>
+          <span className="relative z-5">{t('goProjects')}</span>
           <MoveRight className="relative z-5" />
           <span className="absolute rounded-full transition-all z-2 size-8 left-[-30%] ease-in-out duration-300 sm:duration-1200 group-active:size-[100rem] group-hover:size-[100rem] bg-foreground" />
         </Link>
