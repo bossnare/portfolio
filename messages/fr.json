@@ -313,6 +313,54 @@
         }
       ]
     },
+    "oneway": {
+      "category": "Application web",
+      "type": "Gestion du temps",
+      "description": "Sachez exactement quand partir, avec un compte à rebours en direct.",
+      "overview": "Être en retard vient rarement d'une grosse erreur, mais de petites estimations qu'on n'additionne jamais. Oneway réunit l'heure du rendez-vous, le trajet, la préparation et une marge de sécurité au même endroit, pour toujours savoir quand sortir.",
+      "status": "En cours",
+      "features": [
+        {
+          "title": "Calcul de l'heure de départ",
+          "description": "Obtenez l'heure de départ à partir du rendez-vous, du trajet, de la préparation et de la marge."
+        },
+        {
+          "title": "Compte à rebours et rappels",
+          "description": "Suivez un minuteur en direct et soyez prévenu à temps."
+        },
+        {
+          "title": "Historique et favoris",
+          "description": "Réutilisez vos derniers calculs et vos destinations enregistrées."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Rôle",
+          "value": [
+            "Designer",
+            "Développeur"
+          ]
+        },
+        {
+          "label": "Année",
+          "value": [
+            "2026"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "Aucun"
+          ]
+        },
+        {
+          "label": "Catégorie",
+          "value": [
+            "Front-end"
+          ]
+        }
+      ]
+    },
     "talor": {
       "category": "SaaS",
       "type": "Application de gestion de tâches",

@@ -149,10 +149,6 @@ export default async function RootLayout({ children, params }: LayoutProps) {
               <Header />
               <main className="w-full pt-8 pb-20 md:pt-0">{children}</main>
               <Footer />
-
-              {/* <a href="/personna" className="fixed flex items-center justify-center border rounded-full shadow-md right-4 bottom-6 active:opacity-80 size-14 bg-background dark:bg-black hover:bg-muted dark:hover:bg-muted/50 active:bg-muted border-border">
-              <img src="/icon/ai_icon.svg" className="size-12 dark:invert" />
-            </a> */}
             </div>
 
             {/* <GoogleAnalytics /> */}
