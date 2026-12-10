@@ -313,6 +313,54 @@
         }
       ]
     },
+    "oneway": {
+      "category": "Web app",
+      "type": "Time management",
+      "description": "Work out exactly when to leave, with a live countdown to departure.",
+      "overview": "Being late rarely comes from one big mistake, it comes from small time estimates that never get added up. Oneway brings meeting time, travel, preparation and a safety buffer into one place, so you always know when to walk out the door.",
+      "status": "In-progress",
+      "features": [
+        {
+          "title": "Departure calculator",
+          "description": "Get your leave time from meeting, travel, prep and buffer."
+        },
+        {
+          "title": "Countdown and reminders",
+          "description": "Follow a live timer and get notified in time."
+        },
+        {
+          "title": "History and favorites",
+          "description": "Reuse recent calculations and saved destinations."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Role",
+          "value": [
+            "Designer",
+            "Developer"
+          ]
+        },
+        {
+          "label": "Year",
+          "value": [
+            "2026"
+          ]
+        },
+        {
+          "label": "Framework",
+          "value": [
+            "None"
+          ]
+        },
+        {
+          "label": "Category",
+          "value": [
+            "Front-end"
+          ]
+        }
+      ]
+    },
     "talor": {
       "category": "SaaS",
       "type": "Task management app",

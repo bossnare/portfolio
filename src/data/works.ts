@@ -66,6 +66,85 @@ export const works = [
     ],
   },
   {
+    id: 'oneway',
+    category: 'Web app',
+    type: 'Time management',
+    name: 'Oneway',
+    brandName: 'Oneway',
+    description:
+      'A simple web app that tells you exactly when to leave. Enter your meeting time, travel duration, preparation time and a safety buffer, and Oneway calculates your departure time and counts down to it.',
+    overview:
+      'Being late rarely comes from one big mistake, it comes from small time estimates that never get added up. Oneway puts meeting, travel, preparation and buffer in one place, then shows a clear departure time with a live countdown.',
+    features: [
+      {
+        title: 'Automatic departure time',
+        description:
+          'Set your meeting time, travel duration, preparation time and buffer. The departure time updates as you type, with a visual breakdown of each step.',
+      },
+      {
+        title: 'Countdown and reminders',
+        description:
+          'A live countdown to the moment you should leave, plus optional notifications when it is time to get ready and time to go.',
+      },
+      {
+        title: 'History and favorites',
+        description:
+          'Recent calculations are kept so you can reuse them in one click, and favorite destinations remember their travel time.',
+      },
+    ],
+    icon: 'alarm-clock',
+    coverImage: 'oneway-hero-dark.png',
+    logoIcon: 'oneway.svg',
+    color: '#e980fc',
+    textColor: '#020402',
+    link: '',
+    personal: true,
+    github: 'https://github.com/bossnare/oneway',
+    status: 'In-progress',
+    technologies: ['CSS', 'TypeScript', 'Bun'],
+    previews: {
+      mockups: [],
+      screenshots: [
+        {
+          title: 'Hero',
+          description:
+            'A grainy landing with a departure ticket that rolls to your leave time.',
+        },
+        {
+          title: 'Planner',
+          description: 'Four inputs, one clear answer, updated as you type.',
+        },
+        {
+          title: 'Light mode',
+          description: 'The same layout, switched in one click and remembered.',
+        },
+        {
+          title: 'Countdown',
+          description:
+            'A live timer to departure, with a breakdown of prep, travel and buffer.',
+        },
+      ],
+    },
+    metadata: [
+      {
+        label: 'Role',
+        value: ['Designer', 'Developer'],
+      },
+      {
+        label: 'Year',
+        value: ['2026'],
+      },
+      {
+        label: 'Framework',
+        value: ['None'],
+      },
+      {
+        label: 'Category',
+        value: ['Front-end'],
+      },
+    ],
+  },
+  {
     id: 'talor',
     category: 'SaaS',
     type: 'Task management app',

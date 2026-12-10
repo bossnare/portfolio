@@ -73,12 +73,12 @@ export default async function WorkPage({ params }: Props) {
   const gallery: string[] = 'gallery' in work ? (work.gallery as string[]) : [];
 
   const meta = [
-    ...(
-      tItem.raw('metadata') as { label: string; value: string[] }[]
-    ).map((m) => ({
-      label: m.label,
-      value: m.value.join(', '),
-    })),
+    ...(tItem.raw('metadata') as { label: string; value: string[] }[]).map(
+      (m) => ({
+        label: m.label,
+        value: m.value.join(', '),
+      })
+    ),
     { label: t('type'), value: tItem('type') },
     { label: t('status'), value: tItem('status') },
   ];
@@ -130,13 +130,15 @@ export default async function WorkPage({ params }: Props) {
 
           {work.personal && (
             <div className="flex flex-wrap items-center gap-3 mt-2">
-              <OpenExternalLink
-                href={work.link}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-display font-semibold text-primary-foreground transition hover:brightness-110 active:scale-[0.98] active:opacity-80"
-              >
-                {t('visitLive')}
-                <ArrowUpRight className="size-4" />
-              </OpenExternalLink>
+              {work.link && (
+                <OpenExternalLink
+                  href={work.link}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-display font-semibold text-primary-foreground transition hover:brightness-110 active:scale-[0.98] active:opacity-80"
+                >
+                  {t('visitLive')}
+                  <ArrowUpRight className="size-4" />
+                </OpenExternalLink>
+              )}
               {work.github && (
                 <OpenExternalLink
                   href={work.github}
@@ -210,7 +212,9 @@ export default async function WorkPage({ params }: Props) {
           </ol>
 
           <div className="flex flex-col gap-3 mt-6">
-            <span className="text-sm text-muted-foreground">{t('technologies')}</span>
+            <span className="text-sm text-muted-foreground">
+              {t('technologies')}
+            </span>
             <ul className="flex flex-wrap gap-2">
               {work.technologies.map((tech) => (
                 <li key={tech}>
