@@ -111,10 +111,10 @@ export function ProjectCard({ work, className }: WorkCardProps) {
       {/* Footer / CTA */}
       <div className="flex items-center justify-between py-4 mx-5 mt-4 border-t border-border">
         <span className="font-semibold transition-colors duration-300 group-hover:text-secondary">
-          {work.personal ? t('viewWork') : t('viewDetails')}
+          {work.personal && work.link ? t('viewWork') : t('viewDetails')}
         </span>
 
-        {work.personal ? (
+        {work.personal && work.link ? (
           <OpenExternalLink
             href={work.link}
             aria-label={t('open', { name: work.brandName })}
