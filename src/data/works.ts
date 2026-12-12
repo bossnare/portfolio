@@ -97,10 +97,10 @@ export const works = [
     logoIcon: 'oneway.svg',
     color: '#e980fc',
     textColor: '#020402',
-    link: '',
+    link: 'https://oneway-time.vercel.app',
     personal: true,
     github: 'https://github.com/bossnare/oneway',
-    status: 'In-progress',
+    status: 'mvp',
     technologies: ['CSS', 'TypeScript', 'Bun'],
     previews: {
       mockups: [],
