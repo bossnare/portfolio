@@ -12,7 +12,9 @@ export function WorkCover({ work }: { work: Work }) {
         src={`/images/${work.coverImage}`}
         alt={t('previewAlt', { name: work.brandName })}
         fill
-        sizes="(min-width: 1024px) 960px, 100vw"
+        // Real rendered width: 1152px (max-w-6xl) on desktop, full width below.
+        sizes="(min-width: 1152px) 1152px, (min-width: 768px) 100vw, calc(100vw - 2rem)"
+        quality={90}
         className="object-cover"
       />
     </figure>
