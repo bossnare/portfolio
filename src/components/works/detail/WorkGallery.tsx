@@ -22,13 +22,14 @@ export function WorkGallery({ brandName, images }: WorkGalleryProps) {
         {images.map((file, i) => (
           <li
             key={file}
-            className="relative w-64 overflow-hidden border aspect-4/5 shrink-0 snap-start rounded-2xl border-border bg-card md:w-80"
+            className="relative w-64 overflow-hidden border aspect-3/2 shrink-0 snap-start rounded-2xl border-border bg-card w-88 md:w-120"
           >
             <Image
-              src={`/images/${file}`}
+              src={`/images/gallery/${file}`}
               alt={t('screenAlt', { name: brandName, n: i + 1 })}
               fill
-              sizes="320px"
+              quality={90}
+              sizes="(min-width: 768px) 480px, 350px"
               className="object-cover"
             />
           </li>
