@@ -1,349 +1,205 @@
-// Texts (category, type, description, overview, features, status, metadata) live in
-// messages/*.json under `WorkItems.<id>`.
-export const works = [
+// Language-neutral data only. Every visible text lives in messages/*.json:
+//   - WorkItems.<id>  → description, overview, features
+//   - WorkTerms       → labels for the codes below (type, category, subcategory, ...)
+
+/** What kind of product it is. */
+export type WorkType = 'web-app' | 'saas' | 'cli' | 'website';
+/** Domain of the product. */
+export type WorkCategory =
+  | 'productivity'
+  | 'creative-tools'
+  | 'entertainment'
+  | 'personal-branding';
+/** Precise niche inside the category. */
+export type WorkSubcategory =
+  | 'image-processing'
+  | 'time-management'
+  | 'writing-and-notes'
+  | 'music-streaming'
+  | 'portfolio';
+export type WorkStatus = 'in-progress' | 'completed' | 'mvp';
+/** What was built: only the interface, or the whole product. */
+export type WorkScope = 'frontend' | 'fullstack';
+export type WorkRole = 'fullstack-developer' | 'developer' | 'designer';
+/** `personal`: own project (live site + source shown). `client`: work for someone else. */
+export type WorkOrigin = 'personal' | 'client';
+
+export type Technology = {
+  name: string;
+  /** Main framework of the project: shown in the "Framework" fact of the page. */
+  framework?: boolean;
+};
+
+export type Work = {
+  id: string;
+  /** Name shown to visitors. */
+  brandName: string;
+  type: WorkType;
+  category: WorkCategory;
+  subcategory: WorkSubcategory;
+  scope: WorkScope;
+  status: WorkStatus;
+  year: number;
+  roles: WorkRole[];
+  origin: WorkOrigin;
+  /** Single source of truth for the stack (chips + "Framework" fact). */
+  technologies: Technology[];
+  /** Live site (omit when there is none). */
+  link?: string;
+  /** Source code (omit when private). */
+  github?: string;
+  /** Card and page cover, file name in /public/images. */
+  coverImage: string;
+  /** Extra screenshots, file names in /public/images (the section is hidden when empty). */
+  gallery: string[];
+  /** Logo file name in /public/icon, drawn with the brand colors below. */
+  logoIcon?: string;
+  /** Brand background color. */
+  color: string;
+  /** Brand foreground color (logo and text on top of `color`). */
+  textColor: string;
+};
+
+const tech = (name: string, framework = false): Technology => ({
+  name,
+  ...(framework && { framework }),
+});
+
+export const works: Work[] = [
   {
     id: 'trimly',
-    category: 'Web app',
-    type: 'Image-processing',
-    name: 'Trimly',
     brandName: 'Trimly',
-    description:
-      'Resize, convert, compress and removebackground an image in one tab.',
-    overview:
-      'Image tools are usually scattered across several sites, each with its own limits. Trimly brings resizing, format conversion, compression and background removal into a single tab, so a quick edit takes seconds instead of a handful of tools.',
-    features: [
-      {
-        title: 'Resize and crop',
-        description: 'Set exact dimensions for any image.',
-      },
-      {
-        title: 'Convert and compress',
-        description: 'Switch formats and shrink file size.',
-      },
-      {
-        title: 'Remove background',
-        description: 'Cut out the subject from a photo.',
-      },
+    type: 'web-app',
+    category: 'creative-tools',
+    subcategory: 'image-processing',
+    scope: 'fullstack',
+    status: 'in-progress',
+    year: 2026,
+    roles: ['fullstack-developer'],
+    origin: 'personal',
+    technologies: [
+      tech('Tailwind CSS'),
+      tech('TypeScript'),
+      tech('Next.js', true),
+      tech('React'),
+      tech('Fastify', true),
+      tech('Node.js'),
+      tech('Sharp'),
     ],
-    icon: 'person-standing',
+    link: 'https://trimly-web-alpha.vercel.app',
+    github: 'https://github.com/bossnare/trimly',
+    coverImage: 'trimly-landing-hero-dark.png',
+    gallery: [],
     logoIcon: 'trimly.svg',
     color: '#0c8477',
     textColor: '#fafafa',
-    link: 'https://trimly-web-alpha.vercel.app',
-    github: 'https://github.com/bossnare/trimly',
-    personal: true,
-    famous: true,
-    cover: '',
-    coverImage: 'trimly-landing-hero-dark.png',
-    status: 'In-progress',
-    technologies: ['Tailwind CSS', 'TypeScript', 'React', 'Fastify', 'Sharp'],
-    previews: {
-      mockups: [],
-      screenshots: [
-        { title: 'Home page', description: 'Explore more home design.' },
-        { title: 'Alignment', description: 'Look like clean space, try it.' },
-        { title: 'Design', description: 'What a clean space. Love it.' },
-        { title: 'UI/UX', description: 'Smooth and clean for your rythm.' },
-      ],
-    },
-    metadata: [
-      {
-        label: 'Role',
-        value: ['Full-stack developer'],
-      },
-      {
-        label: 'Year',
-        value: ['2026'],
-      },
-      {
-        label: 'Framework',
-        value: ['Next.js', 'Fastify'],
-      },
-      {
-        label: 'Category',
-        value: ['Web app'],
-      },
-    ],
   },
   {
     id: 'oneway',
-    category: 'Web app',
-    type: 'Time management',
-    name: 'Oneway',
     brandName: 'Oneway',
-    description:
-      'A simple web app that tells you exactly when to leave. Enter your meeting time, travel duration, preparation time and a safety buffer, and Oneway calculates your departure time and counts down to it.',
-    overview:
-      'Being late rarely comes from one big mistake, it comes from small time estimates that never get added up. Oneway puts meeting, travel, preparation and buffer in one place, then shows a clear departure time with a live countdown.',
-    features: [
-      {
-        title: 'Automatic departure time',
-        description:
-          'Set your meeting time, travel duration, preparation time and buffer. The departure time updates as you type, with a visual breakdown of each step.',
-      },
-      {
-        title: 'Countdown and reminders',
-        description:
-          'A live countdown to the moment you should leave, plus optional notifications when it is time to get ready and time to go.',
-      },
-      {
-        title: 'History and favorites',
-        description:
-          'Recent calculations are kept so you can reuse them in one click, and favorite destinations remember their travel time.',
-      },
-    ],
-    icon: 'alarm-clock',
+    type: 'web-app',
+    category: 'productivity',
+    subcategory: 'time-management',
+    scope: 'frontend',
+    status: 'mvp',
+    year: 2026,
+    roles: ['designer', 'developer'],
+    origin: 'personal',
+    technologies: [tech('CSS'), tech('TypeScript'), tech('Bun')],
+    link: 'https://oneway-time.vercel.app',
+    github: 'https://github.com/bossnare/oneway',
     coverImage: 'oneway-hero-dark.png',
+    gallery: [],
     logoIcon: 'oneway.svg',
     color: '#e980fc',
     textColor: '#020402',
-    link: 'https://oneway-time.vercel.app',
-    personal: true,
-    github: 'https://github.com/bossnare/oneway',
-    status: 'mvp',
-    technologies: ['CSS', 'TypeScript', 'Bun'],
-    previews: {
-      mockups: [],
-      screenshots: [
-        {
-          title: 'Hero',
-          description:
-            'A grainy landing with a departure ticket that rolls to your leave time.',
-        },
-        {
-          title: 'Planner',
-          description: 'Four inputs, one clear answer, updated as you type.',
-        },
-        {
-          title: 'Light mode',
-          description: 'The same layout, switched in one click and remembered.',
-        },
-        {
-          title: 'Countdown',
-          description:
-            'A live timer to departure, with a breakdown of prep, travel and buffer.',
-        },
-      ],
-    },
-    metadata: [
-      {
-        label: 'Role',
-        value: ['Designer', 'Developer'],
-      },
-      {
-        label: 'Year',
-        value: ['2026'],
-      },
-      {
-        label: 'Framework',
-        value: ['None'],
-      },
-      {
-        label: 'Category',
-        value: ['Front-end'],
-      },
-    ],
   },
   {
     id: 'talor',
-    category: 'SaaS',
-    type: 'Task management app',
-    name: 'Talor',
     brandName: 'Talor',
-    description:
-      'A collaborative note-taking and writing web app built for small teams, students and writers. It turns scattered notes into finished stories, from first draft to publication, all in one workspace.',
-    overview:
-      'Tasks get lost when they live in chats and scattered lists. Talor gathers them on shared Kanban boards where work can be dragged between stages and followed by the whole team.',
-    features: [
-      {
-        title: 'From notes to stories',
-        description:
-          'Select several notes and stitch them into a draft, with each passage staying linked to the note it came from.',
-      },
-      {
-        title: 'A kanban for writing',
-        description:
-          'A board organized by stage (idea, outline, draft, review, published), where each card is a note or a chapter.',
-      },
-      {
-        title: 'Writing together',
-        description:
-          'Roles, suggested edits and paragraph-level comments, plus a read-only link to share without requiring an account.',
-      },
+    type: 'saas',
+    category: 'productivity',
+    subcategory: 'writing-and-notes',
+    scope: 'fullstack',
+    status: 'in-progress',
+    year: 2026,
+    roles: ['fullstack-developer'],
+    origin: 'personal',
+    technologies: [
+      tech('Tailwind CSS'),
+      tech('TypeScript'),
+      tech('Next.js', true),
+      tech('React'),
+      tech('NestJS', true),
+      tech('Express'),
+      tech('Prisma'),
+      tech('PostgreSQL'),
     ],
-    icon: 'folder-kanban',
+    link: 'https://talor.vercel.app',
+    github: 'https://github.com/bossnare/talor',
     coverImage: 'talor-homepage-screenshot.png',
+    gallery: [],
     logoIcon: 'talor.svg',
     color: '#A9DCBD',
     textColor: '#162B22',
-    link: 'https://talor.vercel.app',
-    cover: '',
-    personal: true,
-    github: 'https://github.com/bossnare/talor',
-    status: 'In-progress',
-    technologies: [
-      'Tailwind CSS',
-      'TypeScript',
-      'React',
-      'NestJS',
-      'PostgreSQL',
-      'Prisma',
-    ],
-    previews: {
-      mockups: [],
-      screenshots: [
-        { title: 'Home page', description: 'Explore more home design.' },
-        { title: 'Alignment', description: 'Look like clean space, try it.' },
-        { title: 'Design', description: 'What a clean space. Love it.' },
-        { title: 'UI/UX', description: 'Smooth and clean for your rythm.' },
-      ],
-    },
-    metadata: [
-      {
-        label: 'Role',
-        value: ['Full-stack developer'],
-      },
-      {
-        label: 'Year',
-        value: ['2026'],
-      },
-      {
-        label: 'Framework',
-        value: ['React/Vite', 'NestJS'],
-      },
-      {
-        label: 'Category',
-        value: ['Full-stack'],
-      },
-    ],
   },
   {
     id: 'melodayz-music',
-    category: 'Web app',
-    type: 'Music platform',
-    name: 'MelodayzMusic',
     brandName: 'MelodayzMusic',
-    description:
-      'A modern music streaming platform with personalised recommendations and seamless audio playback.',
-    overview:
-      'Music apps tend to bury what you actually want to hear. MelodayzMusic focuses on discovery by mood and personalised shelves, backed by a full-stack setup built for smooth, uninterrupted playback.',
-    features: [
-      {
-        title: 'Search by vibe',
-        description: 'Find music by mood, album or artist.',
-      },
-      {
-        title: 'Made for you',
-        description: 'Personalised shelves for each listener.',
-      },
-      {
-        title: 'Seamless playback',
-        description: 'Smooth, uninterrupted audio.',
-      },
+    type: 'web-app',
+    category: 'entertainment',
+    subcategory: 'music-streaming',
+    scope: 'fullstack',
+    status: 'in-progress',
+    year: 2025,
+    roles: ['fullstack-developer'],
+    origin: 'personal',
+    technologies: [
+      tech('Tailwind CSS'),
+      tech('TypeScript'),
+      tech('Next.js', true),
+      tech('NestJS', true),
+      tech('PostgreSQL'),
+      tech('Prisma'),
     ],
-    icon: 'music',
+    link: 'https://melodayzmusic.vercel.app',
+    github: 'https://github.com/bossnare/melodayzmusic',
     coverImage: 'melodayzmusic-dashboard-screenshot.png',
+    gallery: [],
     logoIcon: 'melodayzmusic.svg',
     color: '#296EC9',
     textColor: '#f5f5f5',
-    link: 'https://melodayzmusic.vercel.app',
-    cover: '',
-    personal: true,
-    status: 'In-progress',
-    github: 'https://github.com/bossnare/melodayzmusic',
-    technologies: [
-      'Tailwind CSS',
-      'TypeScript',
-      'Next.js',
-      'NestJS',
-      'PostgreSQL',
-      'Prisma',
-    ],
-    previews: {
-      mockups: [],
-      screenshots: [
-        { title: 'Home page', description: 'Explore more home design.' },
-        { title: 'Alignment', description: 'Look like clean space, try it.' },
-        { title: 'Design', description: 'What a clean space. Love it.' },
-        { title: 'UI/UX', description: 'Smooth and clean for your rythm.' },
-      ],
-    },
-    metadata: [
-      {
-        label: 'Role',
-        value: ['Full-stack developer'],
-      },
-      {
-        label: 'Year',
-        value: ['2025'],
-      },
-      {
-        label: 'Framework',
-        value: ['Next.js', 'NestJS'],
-      },
-      {
-        label: 'Category',
-        value: ['Full-stack'],
-      },
-    ],
   },
   {
     id: 'portfolio',
-    category: 'Portfolio',
-    type: 'Portfolio website',
-    name: 'Christo Razafimanga',
     brandName: "LET'S GO CHRIS",
-    description:
-      'Bilingual personal site with a polished, fast and accessible interface.',
-    overview:
-      'A portfolio should show the work and the care behind it. This site presents my projects in English and French, with an interface designed to be fast, polished and accessible on any device.',
-    features: [
-      { title: 'Bilingual', description: 'Available in English and French.' },
-      { title: 'Fast', description: 'Light pages that load quickly.' },
-      {
-        title: 'Accessible',
-        description: 'Usable on any device and by everyone.',
-      },
+    type: 'website',
+    category: 'personal-branding',
+    subcategory: 'portfolio',
+    scope: 'fullstack',
+    status: 'completed',
+    year: 2026,
+    roles: ['designer', 'developer'],
+    origin: 'personal',
+    technologies: [
+      tech('Tailwind CSS'),
+      tech('TypeScript'),
+      tech('Next.js', true),
     ],
-    icon: 'globe-check',
+    link: 'https://christorazafimanga.is-a.dev',
+    github: 'https://github.com/bossnare/portfolio',
+    coverImage: 'portfolio-homepage-screenshot.webp',
+    gallery: [],
     logoIcon: 'letsgochris.svg',
     color: '#191414',
-    coverImage: 'portfolio-homepage-screenshot.webp',
     textColor: '#F1f1f1',
-    link: 'https://christorazafimanga.is-a.dev',
-    cover: '',
-    personal: true,
-    github: 'https://github.com/bossnare/portfolio',
-    status: 'Completed',
-    technologies: ['Tailwind CSS', 'TypeScript', 'Next.js'],
-    previews: {
-      mockups: [],
-      screenshots: [
-        { title: 'Home page', description: 'Explore more home design.' },
-        { title: 'Alignment', description: 'Look like clean space, try it.' },
-        { title: 'Design', description: 'What a clean space. Love it.' },
-        { title: 'UI/UX', description: 'Smooth and clean for your rythm.' },
-      ],
-    },
-    metadata: [
-      {
-        label: 'Role',
-        value: ['Designer', 'Developer'],
-      },
-      {
-        label: 'Year',
-        value: ['2026'],
-      },
-      {
-        label: 'Framework',
-        value: ['Next.js'],
-      },
-      {
-        label: 'Category',
-        value: ['Full-stack'],
-      },
-    ],
   },
 ];
 
-export type Work = (typeof works)[number];
+/** Newest first; works of the same year keep the order above. */
+export const sortedWorks: Work[] = [...works].sort((a, b) => b.year - a.year);
+
+export const getFrameworks = (work: Work) =>
+  work.technologies.filter((t) => t.framework).map((t) => t.name);
+
+export const isPersonal = (work: Work) => work.origin === 'personal';

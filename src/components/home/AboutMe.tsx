@@ -1,4 +1,4 @@
-import { Section, SectionLinkButton } from '@/src/components/Section';
+import { Section, SectionLinkButton } from '@/src/components/shared/Section';
 import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -20,7 +20,7 @@ export function AboutMe() {
           </div>
           <SectionLinkButton href="/about">
             {t('moreAbout')}
-            <ChevronRight className="size-4" />
+            <ChevronRight aria-hidden="true" className="size-4" />
           </SectionLinkButton>
         </div>
 
@@ -29,26 +29,26 @@ export function AboutMe() {
             {t('headline')}
           </p>
 
-          <div className="grid gap-5 pt-6 border-t border-border dark:border-border/70 sm:grid-cols-3">
+          <dl className="grid gap-5 pt-6 border-t border-border dark:border-border/70 sm:grid-cols-3">
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-medium uppercase text-muted-foreground">
+              <dt className="text-xs font-medium uppercase text-muted-foreground">
                 {t('frontend')}
-              </span>
-              <span className="text-sm">TypeScript · React/Next.js</span>
+              </dt>
+              <dd className="text-sm">TypeScript · React/Next.js</dd>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-medium uppercase text-muted-foreground">
+              <dt className="text-xs font-medium uppercase text-muted-foreground">
                 {t('backend')}
-              </span>
-              <span className="text-sm">Node.js/NestJS · RESTful APIs</span>
+              </dt>
+              <dd className="text-sm">Node.js/NestJS · RESTful APIs</dd>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-medium uppercase text-muted-foreground">
+              <dt className="text-xs font-medium uppercase text-muted-foreground">
                 {t('design')}
-              </span>
-              <span className="text-sm">{t('adobe')}</span>
+              </dt>
+              <dd className="text-sm">{t('adobe')}</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
     </Section>

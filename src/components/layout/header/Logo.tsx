@@ -11,12 +11,17 @@ type LogoProps = {
 
 const subscribe = () => () => {};
 
-export function WordMark({ className, iconClassName }: LogoProps) {
-  const mounted = useSyncExternalStore(
+/** false on the server and during hydration, true afterwards (avoids a theme flash). */
+function useMounted() {
+  return useSyncExternalStore(
     subscribe,
     () => true,
     () => false
   );
+}
+
+export function WordMark({ className, iconClassName }: LogoProps) {
+  const mounted = useMounted();
 
   return (
     <div
@@ -28,24 +33,21 @@ export function WordMark({ className, iconClassName }: LogoProps) {
     >
       {mounted && (
         <Image
-          id="wordmark"
+          data-logo="wordmark"
           src="/icon/lgc.svg"
           width={400}
           height={200}
           className={cn('w-30 invert dark:invert-0', iconClassName)}
-          alt="lgc_wordmark"
+          alt="LET'S GO CHRIS"
         />
       )}
     </div>
   );
 }
 
+/** Decorative: it always sits next to the wordmark, so it has an empty alt. */
 export function LogoIcon({ className, iconClassName }: LogoProps) {
-  const mounted = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false
-  );
+  const mounted = useMounted();
 
   return (
     <div
@@ -57,10 +59,10 @@ export function LogoIcon({ className, iconClassName }: LogoProps) {
     >
       {mounted && (
         <Image
-          id="icon"
+          data-logo="icon"
           width={800}
           height={850}
-          alt="logo icon"
+          alt=""
           className={cn('size-full dark:invert', iconClassName)}
           src="/icon/letsgochris.svg"
         />

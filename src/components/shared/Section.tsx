@@ -1,5 +1,5 @@
 import { Link } from '@/src/i18n/navigation';
-import { cn } from '../lib/utils';
+import { cn } from '@/src/lib/utils';
 
 type SectionProps = React.ComponentProps<'section'>;
 
@@ -17,18 +17,8 @@ export function Section({ className, children, ...props }: SectionProps) {
   );
 }
 
-export function SectionHeader({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex items-start justify-between gap-3">{children}</div>
-  );
-}
-
-export function SectionContent({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-3">{children}</div>;
-}
-
 export function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-2xl md:text-3xl font-medium">{children}</h3>;
+  return <h2 className="text-2xl md:text-3xl font-medium">{children}</h2>;
 }
 
 export function SectionParagraphe({ children }: { children: React.ReactNode }) {

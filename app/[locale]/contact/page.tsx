@@ -5,7 +5,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/src/i18n/routing';
 import { localizedAlternates } from '@/src/i18n/seo';
 import { contacts } from '@/src/data/contacts';
-import { Page, PageHeader } from '@/src/components/Page';
+import { Page } from '@/src/components/shared/Page';
+import { PageHeader } from '@/src/components/shared/PageHeader';
 import { ContactCard } from '@/src/components/contact/ContactCard';
 
 type Props = { params: Promise<{ locale: string }> };

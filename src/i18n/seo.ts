@@ -1,4 +1,4 @@
-import { routing, type Locale } from './routing';
+import { routing, type Locale } from '@/src/i18n/routing';
 
 const BASE_URL = 'https://christorazafimanga.is-a.dev';
 

@@ -1,6 +1,6 @@
-import { HeroContent } from './hero/HeroContent';
-import { HeroVisual } from './hero/HeroVisual';
-import { Section } from './Section';
+import { HeroContent } from '@/src/components/hero/HeroContent';
+import { HeroVisual } from '@/src/components/hero/HeroVisual';
+import { Section } from '@/src/components/shared/Section';
 
 export function Hero() {
   return (

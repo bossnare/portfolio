@@ -1,6 +1,6 @@
-import { intro } from '@/src/data/abouts';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { intro } from '@/src/data/abouts';
 
 export const Intro = () => {
   const t = useTranslations('About.intro');
@@ -26,7 +26,7 @@ export const Intro = () => {
               alt={`${intro.letsgochris.name} ${t('markAlt')}`}
               width={60}
               height={60}
-              className="size-12 shrink-0 dark:"
+              className="size-12 shrink-0"
             />
             <div>
               <p className="text-xs font-medium uppercase text-muted-foreground">
@@ -42,29 +42,27 @@ export const Intro = () => {
             {t('studioText')}
           </p>
 
-          <div className="grid grid-cols-2 gap-4 border-t border-border pt-4">
+          <dl className="grid grid-cols-2 gap-4 border-t border-border pt-4">
             {[
               {
                 label: t('infoStudioLabel'),
                 value: intro.letsgochris.name,
-                font: 'semibold' as string | undefined,
+                valueClassName: 'font-semibold',
               },
               {
                 label: t('infoFoundedLabel'),
                 value: t('infoFoundedValue'),
-                font: undefined as string | undefined,
+                valueClassName: undefined,
               },
             ].map((info) => (
               <div key={info.label} className="flex flex-col gap-1.5">
-                <span className="text-xs uppercase text-muted-foreground">
+                <dt className="text-xs uppercase text-muted-foreground">
                   {info.label}
-                </span>
-                <span className={info.font ? `font-${info.font}` : undefined}>
-                  {info.value}
-                </span>
+                </dt>
+                <dd className={info.valueClassName}>{info.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>

@@ -3,60 +3,48 @@
 import { MoveRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import type { KeyboardEvent } from 'react';
-import type { Work } from '@/src/data/works';
-import { OpenExternalLink, OpenLink } from '../link';
-import { useNavigation } from '@/src/hooks/use-navigation';
-import { MaskedIcon } from '@/src/components/MaskedIcon';
+import { MaskedIcon } from '@/src/components/shared/MaskedIcon';
+import { OpenExternalLink, OpenLink } from '@/src/components/shared/AppLinks';
+import { Tag } from '@/src/components/ui/tag';
+import { isPersonal, type Work } from '@/src/data/works';
+import { Link } from '@/src/i18n/navigation';
 import { cn } from '@/src/lib/utils';
-import { Tag } from '../ui/tag';
 
-type WorkCardProps = {
+type ProjectCardProps = {
   work: Work;
   className?: string;
 };
 
 // Round arrow button: fills with the accent on card hover / press.
 const arrowCn =
-  'grid size-11 shrink-0 place-items-center rounded-full border border-border ' +
+  'relative z-20 grid size-11 shrink-0 place-items-center rounded-full border border-border ' +
   'transition-all duration-300 motion-reduce:transition-none ' +
   'group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground ' +
-  'group-focus-visible:border-secondary group-focus-visible:bg-secondary group-focus-visible:text-secondary-foreground ' +
+  'group-focus-within:border-secondary group-focus-within:bg-secondary group-focus-within:text-secondary-foreground ' +
   'hover:scale-105 active:scale-95 active:bg-secondary active:text-secondary-foreground';
 
 const arrowIconCn =
   'size-[18px] transition-transform duration-300 motion-reduce:transition-none group-hover:-rotate-45 active:-rotate-45';
 
-export function ProjectCard({ work, className }: WorkCardProps) {
+/**
+ * Project card. The whole card is clickable through a "stretched link" on the
+ * title (one real <a>, keyboard and screen-reader friendly); the arrow button
+ * sits above it and opens the live site for personal projects.
+ */
+export function ProjectCard({ work, className }: ProjectCardProps) {
   const t = useTranslations('ProjectCard');
   const tItem = useTranslations(`WorkItems.${work.id}`);
-  const { goTo } = useNavigation();
+  const tTerms = useTranslations('WorkTerms');
   const href = `/works/${work.id}`;
-
-  const open = () => goTo({ href });
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.target !== e.currentTarget) return; // ignore keys from inner links
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      open();
-    }
-  };
+  const hasLiveSite = Boolean(isPersonal(work) && work.link);
 
   return (
-    <div
-      role="link"
-      tabIndex={0}
-      title={work.brandName}
-      aria-label={t(work.personal ? 'ariaWork' : 'ariaDetails', {
-        name: work.brandName,
-      })}
-      onClick={open}
-      onKeyDown={onKeyDown}
+    <article
       className={cn(
-        'group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card',
+        'group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card',
         'transition-[border-color,transform] duration-300 motion-reduce:transition-none',
         'hover:border-secondary/40 active:scale-[0.985]',
-        'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary',
+        'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-secondary',
         'before:absolute before:inset-0 active:before:opacity-100 before:opacity-0 before:bg-muted/50 before:z-12 before:pointer-events-none',
         className
       )}
@@ -64,7 +52,7 @@ export function ProjectCard({ work, className }: WorkCardProps) {
       {/* Cover: clean, no blur overlay */}
       <div className="relative m-2 aspect-16/10 overflow-hidden rounded-[9px] bg-muted">
         <Tag className="absolute bg-black/55 top-3 left-3 text-white border-white/20 backdrop-blur-md rounded-full text-[13px] z-10">
-          {tItem('category')}
+          {tTerms(`type.${work.type}`)}
         </Tag>
         <Image
           src={`/images/${work.coverImage}`}
@@ -73,7 +61,10 @@ export function ProjectCard({ work, className }: WorkCardProps) {
           sizes="(min-width: 1000px) 33vw, (min-width: 760px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-105"
         />
-        <div className="absolute inset-0 pointer-events-none bg-linear-to-t from-black/40 to-transparent" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-linear-to-t from-black/40 to-transparent"
+        />
       </div>
 
       {/* Content */}
@@ -92,7 +83,13 @@ export function ProjectCard({ work, className }: WorkCardProps) {
             )}
           </div>
           <h3 className="text-xl font-semibold leading-tight tracking-tight">
-            {work.brandName}
+            <Link
+              href={href}
+              aria-label={t('ariaDetails', { name: work.brandName })}
+              className="focus-visible:outline-none after:absolute after:inset-0 after:z-10"
+            >
+              {work.brandName}
+            </Link>
           </h3>
         </div>
 
@@ -101,8 +98,8 @@ export function ProjectCard({ work, className }: WorkCardProps) {
         </p>
         <ul className="flex flex-wrap gap-2">
           {work.technologies.map((tech) => (
-            <li key={tech}>
-              <Tag className="text-xs">{tech}</Tag>
+            <li key={tech.name}>
+              <Tag className="text-xs">{tech.name}</Tag>
             </li>
           ))}
         </ul>
@@ -111,29 +108,27 @@ export function ProjectCard({ work, className }: WorkCardProps) {
       {/* Footer / CTA */}
       <div className="flex items-center justify-between py-4 mx-5 mt-4 border-t border-border">
         <span className="font-semibold transition-colors duration-300 group-hover:text-secondary">
-          {work.personal && work.link ? t('viewWork') : t('viewDetails')}
+          {hasLiveSite ? t('viewWork') : t('viewDetails')}
         </span>
 
-        {work.personal && work.link ? (
+        {hasLiveSite ? (
           <OpenExternalLink
             href={work.link}
             aria-label={t('open', { name: work.brandName })}
-            onClick={(e) => e.stopPropagation()}
             className={arrowCn}
           >
-            <MoveRight className={arrowIconCn} />
+            <MoveRight aria-hidden="true" className={arrowIconCn} />
           </OpenExternalLink>
         ) : (
           <OpenLink
             href={href}
             aria-label={t('openDetails', { name: work.brandName })}
-            onClick={(e) => e.stopPropagation()}
             className={arrowCn}
           >
-            <MoveRight className={arrowIconCn} />
+            <MoveRight aria-hidden="true" className={arrowIconCn} />
           </OpenLink>
         )}
       </div>
-    </div>
+    </article>
   );
 }

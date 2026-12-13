@@ -1,8 +1,8 @@
 'use client';
 
 import { Moon, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
 import { useTranslations } from 'next-intl';
+import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
 
 const subscribe = () => () => {};
@@ -20,21 +20,16 @@ export function ThemeToggle() {
 
   return (
     <button
+      type="button"
       className="flex items-center justify-center border rounded-full size-11 md:size-10 hover:bg-accent border-input active:bg-accent"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      aria-label={
-        mounted
-          ? isDark
-            ? t('toLight')
-            : t('toDark')
-          : t('toggle')
-      }
+      aria-label={mounted ? (isDark ? t('toLight') : t('toDark')) : t('toggle')}
     >
       {mounted &&
         (isDark ? (
-          <Sun aria-hidden className="size-4.5" />
+          <Sun aria-hidden="true" className="size-4.5" />
         ) : (
-          <Moon aria-hidden className="size-4.5" />
+          <Moon aria-hidden="true" className="size-4.5" />
         ))}
     </button>
   );

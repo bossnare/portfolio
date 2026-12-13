@@ -1,14 +1,17 @@
 'use client';
 
-import { cn } from '../lib/utils';
-import { handleWait } from '../utils/handle-wait';
+import { useLocale } from 'next-intl';
 import { useNavigation } from '@/src/hooks/use-navigation';
 import { getPathname } from '@/src/i18n/navigation';
-import { useLocale } from 'next-intl';
+import { cn } from '@/src/lib/utils';
+import { handleWait } from '@/src/utils/handle-wait';
 
 type Props = React.ComponentProps<'a'>;
 
-function OpenLink({
+const baseCn = 'flex items-center justify-center gap-3';
+
+/** Internal link: crawlable, locale-aware href; the click goes through the router. */
+export function OpenLink({
   children,
   onClick,
   className,
@@ -17,7 +20,6 @@ function OpenLink({
 }: Props) {
   const { goTo } = useNavigation();
   const locale = useLocale();
-  // Crawlable, locale-aware href (the click itself is handled by the router).
   const localizedHref = href.startsWith('/')
     ? getPathname({ href, locale })
     : href;
@@ -28,9 +30,9 @@ function OpenLink({
       onClick={(e) => {
         e.preventDefault();
         onClick?.(e);
-        handleWait(() => goTo({ href: href }), 200);
+        handleWait(() => goTo({ href }), 200);
       }}
-      className={cn('flex items-center justify-center gap-3', className)}
+      className={cn(baseCn, className)}
       {...props}
     >
       {children}
@@ -38,7 +40,8 @@ function OpenLink({
   );
 }
 
-function OpenExternalLink({
+/** External link: opens in a new tab (the click handler uses window.open with noopener). */
+export function OpenExternalLink({
   children,
   className,
   onClick,
@@ -50,17 +53,17 @@ function OpenExternalLink({
   return (
     <a
       href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       onClick={(e) => {
         e.preventDefault();
         onClick?.(e);
-        handleWait(() => goTo({ href: href, openExternal: true }), 200);
+        handleWait(() => goTo({ href, openExternal: true }), 200);
       }}
-      className={cn('flex items-center justify-center gap-3', className)}
+      className={cn(baseCn, className)}
       {...props}
     >
       {children}
     </a>
   );
 }
-
-export { OpenLink, OpenExternalLink };

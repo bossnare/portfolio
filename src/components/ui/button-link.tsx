@@ -1,8 +1,8 @@
-import { Link } from "@/src/i18n/navigation";
+import { Link } from '@/src/i18n/navigation';
 import type { ComponentProps } from "react";
 import type { VariantProps } from "class-variance-authority";
-import { cn } from "@/src/lib/utils";
-import { buttonVariants } from "./button";
+import { cn } from '@/src/lib/utils';
+import { buttonVariants } from '@/src/components/ui/button';
 
 type ButtonLinkProps = ComponentProps<typeof Link> & VariantProps<typeof buttonVariants>;
 

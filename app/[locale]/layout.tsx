@@ -7,10 +7,10 @@ import { routing } from '@/src/i18n/routing';
 import { localizedAlternates, OG_LOCALE } from '@/src/i18n/seo';
 import localFont from 'next/font/local';
 // import { GoogleAnalytics } from '@next/third-parties/google';
-import { Footer } from '@/src/components/Footer';
-import { Header } from '@/src/components/Header';
-import { ThemeProvider } from '@/src/components/theme-provider';
-import {ThemeClassKeeper} from '@/src/components/ThemeClassKeeper'
+import { Footer } from '@/src/components/layout/footer/Footer';
+import { Header } from '@/src/components/layout/header/Header';
+import { ThemeProvider } from '@/src/components/providers/ThemeProvider';
+import { ThemeClassKeeper } from '@/src/components/providers/ThemeClassKeeper';
 import '../globals.css';
 
 const clashDisplay = localFont({
@@ -129,6 +129,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Metadata' });
+  const tHeader = await getTranslations({ locale, namespace: 'Header' });
 
   return (
     <html
@@ -145,9 +146,21 @@ export default async function RootLayout({ children, params }: LayoutProps) {
             disableTransitionOnChange
           >
             <ThemeClassKeeper />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-2000 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg"
+            >
+              {tHeader('skipToContent')}
+            </a>
             <div className="flex flex-col items-center justify-center flex-1 min-h-screen">
               <Header />
-              <main className="w-full pt-8 pb-20 md:pt-0">{children}</main>
+              <main
+                id="main-content"
+                tabIndex={-1}
+                className="w-full pt-8 pb-20 md:pt-0 focus:outline-none"
+              >
+                {children}
+              </main>
               <Footer />
             </div>
 
