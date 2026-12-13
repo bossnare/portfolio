@@ -2,18 +2,11 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/src/i18n/navigation';
-import { routing } from '@/src/i18n/routing';
+import { routing, type Locale } from '@/src/i18n/routing';
 import { cn } from '@/src/lib/utils';
 
-const labels: Record<(typeof routing.locales)[number], string> = {
-  en: 'EN',
-  fr: 'FR',
-};
-
-const names: Record<(typeof routing.locales)[number], string> = {
-  en: 'English',
-  fr: 'Français',
-};
+const labels: Record<Locale, string> = { en: 'EN', fr: 'FR' };
+const names: Record<Locale, string> = { en: 'English', fr: 'Français' };
 
 /**
  * Simple pill switch. Each option is a real link (/about <-> /fr/about),
@@ -25,13 +18,13 @@ export function LanguageSwitch() {
   const pathname = usePathname();
 
   return (
-    <div
-      role="group"
+    <nav
       aria-label={t('language')}
       className="flex items-center rounded-full border border-border p-0.5"
     >
       {routing.locales.map((lng) => {
         const isActive = lng === locale;
+
         return (
           <Link
             key={lng}
@@ -52,6 +45,6 @@ export function LanguageSwitch() {
           </Link>
         );
       })}
-    </div>
+    </nav>
   );
 }

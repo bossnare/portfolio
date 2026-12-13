@@ -2,9 +2,12 @@
 
 import { animate } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { useReveal } from '../../hooks/use-reveal';
+import { useReveal } from '@/src/hooks/use-reveal';
 
-export function Counter({ value, suffix }: { value: number; suffix?: string }) {
+type CounterProps = { value: number; suffix?: string };
+
+/** Counts up to `value` when scrolled into view. Screen readers get the final value only. */
+export function Counter({ value, suffix = '' }: CounterProps) {
   const [display, setDisplay] = useState(0);
   const { isInView, ref } = useReveal<HTMLSpanElement>({
     once: true,
@@ -24,9 +27,15 @@ export function Counter({ value, suffix }: { value: number; suffix?: string }) {
   }, [value, isInView]);
 
   return (
-    <span ref={ref}>
-      {display}
-      {suffix}
-    </span>
+    <>
+      <span ref={ref} aria-hidden="true">
+        {display}
+        {suffix}
+      </span>
+      <span className="sr-only">
+        {value}
+        {suffix}
+      </span>
+    </>
   );
 }

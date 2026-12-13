@@ -15,7 +15,11 @@
     "downloadCv": "Download CV",
     "menu": "Menu",
     "closeMenu": "Close menu",
-    "language": "Language"
+    "language": "Language",
+    "homeLabel": "LET'S GO CHRIS, home",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "skipToContent": "Skip to main content"
   },
   "Theme": {
     "toLight": "Switch to light mode",
@@ -51,11 +55,11 @@
   "Stats": {
     "experience": {
       "label": "Years of experience",
-      "description": "Years spent building and refering real-word projects."
+      "description": "Years spent building and refining real-world projects."
     },
     "projects": {
       "label": "Completed projects",
-      "description": "Projects successfuly designed, developed, and delivered."
+      "description": "Projects successfully designed, developed, and delivered."
     },
     "clients": {
       "label": "Satisfied clients",
@@ -165,7 +169,7 @@
     "items": {
       "email": {
         "name": "Email",
-        "content": "For professional inquires."
+        "content": "For professional inquiries."
       },
       "call": {
         "name": "Direct call",
@@ -262,15 +266,19 @@
     "previewAlt": "{name} preview",
     "screenAlt": "{name} screen {n}",
     "type": "Type",
-    "status": "Status"
+    "status": "Status",
+    "role": "Role",
+    "year": "Year",
+    "framework": "Framework",
+    "scope": "Scope",
+    "noFramework": "None",
+    "category": "Category",
+    "subcategory": "Subcategory"
   },
   "WorkItems": {
     "trimly": {
-      "category": "Web app",
-      "type": "Image-processing",
-      "description": "Resize, convert, compress and removebackground an image in one tab.",
+      "description": "Resize, convert, compress and remove the background of an image in one tab.",
       "overview": "Image tools are usually scattered across several sites, each with its own limits. Trimly brings resizing, format conversion, compression and background removal into a single tab, so a quick edit takes seconds instead of a handful of tools.",
-      "status": "In-progress",
       "features": [
         {
           "title": "Resize and crop",
@@ -284,41 +292,11 @@
           "title": "Remove background",
           "description": "Cut out the subject from a photo."
         }
-      ],
-      "metadata": [
-        {
-          "label": "Role",
-          "value": [
-            "Full-stack developer"
-          ]
-        },
-        {
-          "label": "Year",
-          "value": [
-            "2026"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "Next.js",
-            "Fastify"
-          ]
-        },
-        {
-          "label": "Category",
-          "value": [
-            "Web app"
-          ]
-        }
       ]
     },
     "oneway": {
-      "category": "Web app",
-      "type": "Time management",
       "description": "Work out exactly when to leave, with a live countdown to departure.",
       "overview": "Being late rarely comes from one big mistake, it comes from small time estimates that never get added up. Oneway brings meeting time, travel, preparation and a safety buffer into one place, so you always know when to walk out the door.",
-      "status": "In-progress",
       "features": [
         {
           "title": "Departure calculator",
@@ -332,41 +310,11 @@
           "title": "History and favorites",
           "description": "Reuse recent calculations and saved destinations."
         }
-      ],
-      "metadata": [
-        {
-          "label": "Role",
-          "value": [
-            "Designer",
-            "Developer"
-          ]
-        },
-        {
-          "label": "Year",
-          "value": [
-            "2026"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "None"
-          ]
-        },
-        {
-          "label": "Category",
-          "value": [
-            "Front-end"
-          ]
-        }
       ]
     },
     "talor": {
-      "category": "SaaS",
-      "type": "Task management app",
       "description": "A collaborative note-taking and writing web app built for small teams, students and writers. It turns scattered notes into finished stories, from first draft to publication, all in one workspace.",
-      "overview": "Tasks get lost when they live in chats and scattered lists. Talor gathers them on shared Kanban boards where work can be dragged between stages and followed by the whole team.",
-      "status": "In-progress",
+      "overview": "Notes and drafts end up scattered across apps and files, so good ideas never become finished stories. Talor brings them into one workspace where notes are stitched into drafts, moved through the stages of writing on a kanban, and refined with teammates.",
       "features": [
         {
           "title": "From notes to stories",
@@ -380,41 +328,11 @@
           "title": "Writing together",
           "description": "Roles, suggested edits and paragraph-level comments, plus a read-only link to share without requiring an account."
         }
-      ],
-      "metadata": [
-        {
-          "label": "Role",
-          "value": [
-            "Full-stack developer"
-          ]
-        },
-        {
-          "label": "Year",
-          "value": [
-            "2026"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "React/Vite",
-            "NestJS"
-          ]
-        },
-        {
-          "label": "Category",
-          "value": [
-            "Full-stack"
-          ]
-        }
       ]
     },
     "melodayz-music": {
-      "category": "Web app",
-      "type": "Music platform",
       "description": "A modern music streaming platform with personalised recommendations and seamless audio playback.",
       "overview": "Music apps tend to bury what you actually want to hear. MelodayzMusic focuses on discovery by mood and personalised shelves, backed by a full-stack setup built for smooth, uninterrupted playback.",
-      "status": "In-progress",
       "features": [
         {
           "title": "Search by vibe",
@@ -428,41 +346,11 @@
           "title": "Seamless playback",
           "description": "Smooth, uninterrupted audio."
         }
-      ],
-      "metadata": [
-        {
-          "label": "Role",
-          "value": [
-            "Full-stack developer"
-          ]
-        },
-        {
-          "label": "Year",
-          "value": [
-            "2025"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "Next.js",
-            "NestJS"
-          ]
-        },
-        {
-          "label": "Category",
-          "value": [
-            "Full-stack"
-          ]
-        }
       ]
     },
     "portfolio": {
-      "category": "Portfolio",
-      "type": "Portfolio website",
       "description": "Bilingual personal site with a polished, fast and accessible interface.",
       "overview": "A portfolio should show the work and the care behind it. This site presents my projects in English and French, with an interface designed to be fast, polished and accessible on any device.",
-      "status": "Completed",
       "features": [
         {
           "title": "Bilingual",
@@ -475,33 +363,6 @@
         {
           "title": "Accessible",
           "description": "Usable on any device and by everyone."
-        }
-      ],
-      "metadata": [
-        {
-          "label": "Role",
-          "value": [
-            "Designer",
-            "Developer"
-          ]
-        },
-        {
-          "label": "Year",
-          "value": [
-            "2026"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "Next.js"
-          ]
-        },
-        {
-          "label": "Category",
-          "value": [
-            "Full-stack"
-          ]
         }
       ]
     }
@@ -596,7 +457,7 @@
     "download": "Download CV"
   },
   "Footer": {
-    "description": "Full-stack web developement & design. Creating scalable products, polished interfaces, and reliable experiences from concept to launch.",
+    "description": "Full-stack web development & design. Creating scalable products, polished interfaces, and reliable experiences from concept to launch.",
     "connect": "Connect",
     "navAria": "Footer navigation"
   },
@@ -608,5 +469,40 @@
   "Social": {
     "sendMessage": "Send me a message {name}",
     "whatsappText": "Hello Christo"
+  },
+  "WorkTerms": {
+    "category": {
+      "productivity": "Productivity",
+      "creative-tools": "Creative tools",
+      "entertainment": "Entertainment",
+      "personal-branding": "Personal branding"
+    },
+    "status": {
+      "in-progress": "In progress",
+      "completed": "Completed",
+      "mvp": "MVP"
+    },
+    "scope": {
+      "frontend": "Front-end",
+      "fullstack": "Full-stack"
+    },
+    "role": {
+      "fullstack-developer": "Full-stack developer",
+      "developer": "Developer",
+      "designer": "Designer"
+    },
+    "type": {
+      "web-app": "Web app",
+      "saas": "SaaS",
+      "cli": "CLI",
+      "website": "Website"
+    },
+    "subcategory": {
+      "image-processing": "Image processing",
+      "time-management": "Time management",
+      "writing-and-notes": "Writing and note-taking",
+      "music-streaming": "Music streaming",
+      "portfolio": "Portfolio"
+    }
   }
 }

@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { FolderKanban, Layers3, Rocket, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { Pill } from '@/src/components/ui/pill';
 
 type Step = {
   title: string;
@@ -14,22 +15,23 @@ type Step = {
 // Icons by step order. Texts live in messages/*.json under `Works.method`.
 const stepIcons: LucideIcon[] = [Sparkles, Layers3, FolderKanban, Rocket];
 
-const pillCn =
-  'w-fit rounded-lg border border-border px-3.5 py-1.5 text-sm text-muted-foreground';
-
 export function HowIWork() {
   const t = useTranslations('Works.method');
+  const baseId = useId();
   const steps = t.raw('steps') as Step[];
   const [active, setActive] = useState(0);
   const progress = ((active + 1) / steps.length) * 100;
 
   return (
-    <section aria-labelledby="how-i-work" className="flex flex-col gap-5">
+    <section
+      aria-labelledby={`${baseId}-title`}
+      className="flex flex-col gap-5"
+    >
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-5">
-          <span className={pillCn}>{t('pill')}</span>
+          <Pill>{t('pill')}</Pill>
           <h2
-            id="how-i-work"
+            id={`${baseId}-title`}
             className="font-display text-3xl font-extrabold leading-none tracking-tight md:text-6xl"
           >
             {t('title')}
@@ -96,7 +98,7 @@ export function HowIWork() {
                     <button
                       type="button"
                       aria-expanded={isActive}
-                      aria-controls={`step-${i}`}
+                      aria-controls={`${baseId}-step-${i}`}
                       onClick={() => setActive(i)}
                       onFocus={() => setActive(i)}
                       className="text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary"
@@ -106,7 +108,7 @@ export function HowIWork() {
                   </h3>
 
                   <div
-                    id={`step-${i}`}
+                    id={`${baseId}-step-${i}`}
                     className={isActive ? 'block' : 'hidden'}
                   >
                     <p className="mt-3 max-w-sm text-muted-foreground">

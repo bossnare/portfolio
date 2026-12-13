@@ -1,26 +1,25 @@
 'use client';
 
-import { stacks } from '@/src/data/stacks';
-import { stats } from '@/src/data/stats';
-import { useNavigation } from '@/src/hooks/use-navigation';
-import { handleWait } from '@/src/utils/handle-wait';
 import { ChevronRight, Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { MaskedIcon } from '../MaskedIcon';
-import { Availability } from './Availability';
+import { useId } from 'react';
+import { Availability } from '@/src/components/hero/Availability';
+import { MaskedIcon } from '@/src/components/shared/MaskedIcon';
 import { ButtonLink } from '@/src/components/ui/button-link';
+import { stacks } from '@/src/data/stacks';
+import { useNavigation } from '@/src/hooks/use-navigation';
+import { handleWait } from '@/src/utils/handle-wait';
 
 function HeroIntroduction() {
   const t = useTranslations('Hero');
 
   return (
     <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
-      {/* <p className="uppercase text-muted-foreground">Hi, I&apos;m...</p> */}
-      <div className="flex items-center rounded-lg border border-border px-3.5 py-1.5 text-sm">
+      <p className="flex items-center rounded-lg border border-border px-3.5 py-1.5 text-sm">
         <span className="border-r animate-typewriter text-foreground/90">
           Christo Razafimanga
         </span>
-      </div>
+      </p>
 
       {/* Short, big headline. The rest moves to the lead below. */}
       <h1 className="max-w-3xl w-full font-display text-5xl font-extrabold leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
@@ -42,30 +41,24 @@ function HeroActions() {
   const t = useTranslations('Hero');
   const { goTo } = useNavigation();
 
+  const goWithDelay = (href: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    handleWait(() => goTo({ href }), 300);
+  };
+
   return (
     <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-      <ButtonLink
-        className=""
-        href="/works"
-        onClick={(e) => {
-          e.preventDefault();
-          handleWait(() => goTo({ href: '/works' }), 300);
-        }}
-      >
+      <ButtonLink href="/works" onClick={goWithDelay('/works')}>
         {t('viewWorks')}
-        <ChevronRight />
+        <ChevronRight aria-hidden="true" />
       </ButtonLink>
       <ButtonLink
-        className=""
         variant="outline"
         href="/contact"
-        onClick={(e) => {
-          e.preventDefault();
-          handleWait(() => goTo({ href: '/contact' }), 300);
-        }}
+        onClick={goWithDelay('/contact')}
       >
         {t('getInTouch')}
-        <Send className="size-5" />
+        <Send aria-hidden="true" className="size-5" />
       </ButtonLink>
     </div>
   );
@@ -73,52 +66,37 @@ function HeroActions() {
 
 function Technologies() {
   const t = useTranslations('Hero');
+  const labelId = useId();
 
   return (
     <div className="flex flex-col items-center md:items-start w-full">
-      <span className="text-sm text-muted-foreground">
+      <p id={labelId} className="text-sm text-muted-foreground">
         {t('technologies')}
-      </span>
+      </p>
       <div className="w-[90%] md:w-[70%] mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] overflow-hidden">
-        <ul className="mt-4 w-max inline-flex animate-marquee items-center gap-3">
+        {/* The list is rendered twice for the endless marquee: the copy is hidden from assistive tech. */}
+        <ul
+          aria-labelledby={labelId}
+          className="mt-4 w-max inline-flex animate-marquee items-center gap-3"
+        >
           {[...stacks, ...stacks].map((stack, index) => (
             <li
               title={stack.name}
-              key={`${stack}-${index}`}
+              key={`${stack.name}-${index}`}
+              aria-hidden={index >= stacks.length ? true : undefined}
               className="rounded-xl border border-border p-2.5"
             >
               <MaskedIcon
                 icon={stack.icon}
                 className="size-6 bg-muted-foreground"
               />
+              <span className="sr-only">{stack.name}</span>
             </li>
           ))}
         </ul>
       </div>
     </div>
   );
-}
-
-function HeroStats() {
-  return null;
-  // <div>
-  //   <ul className="flex justify-between gap-4 md:gap-10">
-  //     {stats.map((stat) => (
-  //       <li
-  //         key={stat.label}
-  //         className="flex flex-col items-center flex-1 gap-1.5 md:items-start"
-  //       >
-  //         <span className="text-2xl font-bold font-display text-primary">
-  //           {stat.value}
-  //           {stat.suffix}
-  //         </span>
-  //         <span className="text-sm leading-4 text-center md:text-nowrap md:text-start text-muted-foreground">
-  //           {stat.label}
-  //         </span>
-  //       </li>
-  //     ))}
-  //   </ul>
-  // </div>
 }
 
 export function HeroContent() {
@@ -128,7 +106,6 @@ export function HeroContent() {
       <HeroActions />
       <Availability />
       <Technologies />
-      <HeroStats />
     </div>
   );
 }

@@ -15,7 +15,11 @@
     "downloadCv": "Télécharger le CV",
     "menu": "Menu",
     "closeMenu": "Fermer le menu",
-    "language": "Langue"
+    "language": "Langue",
+    "homeLabel": "LET'S GO CHRIS, accueil",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile",
+    "skipToContent": "Aller au contenu principal"
   },
   "Theme": {
     "toLight": "Passer en mode clair",
@@ -262,15 +266,19 @@
     "previewAlt": "Aperçu de {name}",
     "screenAlt": "{name}, écran {n}",
     "type": "Type",
-    "status": "Statut"
+    "status": "Statut",
+    "role": "Rôle",
+    "year": "Année",
+    "framework": "Framework",
+    "scope": "Périmètre",
+    "noFramework": "Aucun",
+    "category": "Catégorie",
+    "subcategory": "Sous-catégorie"
   },
   "WorkItems": {
     "trimly": {
-      "category": "Application web",
-      "type": "Traitement d'images",
       "description": "Redimensionnez, convertissez, compressez et supprimez l'arrière-plan d'une image dans un seul onglet.",
       "overview": "Les outils d'image sont souvent dispersés sur plusieurs sites, chacun avec ses limites. Trimly réunit redimensionnement, conversion de format, compression et suppression d'arrière-plan dans un seul onglet, pour qu'une retouche rapide prenne quelques secondes plutôt que plusieurs outils.",
-      "status": "En cours",
       "features": [
         {
           "title": "Redimensionner et recadrer",
@@ -284,41 +292,11 @@
           "title": "Supprimer l'arrière-plan",
           "description": "Détourez le sujet d'une photo."
         }
-      ],
-      "metadata": [
-        {
-          "label": "Rôle",
-          "value": [
-            "Développeur full-stack"
-          ]
-        },
-        {
-          "label": "Année",
-          "value": [
-            "2026"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "Next.js",
-            "Fastify"
-          ]
-        },
-        {
-          "label": "Catégorie",
-          "value": [
-            "Application web"
-          ]
-        }
       ]
     },
     "oneway": {
-      "category": "Application web",
-      "type": "Gestion du temps",
       "description": "Sachez exactement quand partir, avec un compte à rebours en direct.",
       "overview": "Être en retard vient rarement d'une grosse erreur, mais de petites estimations qu'on n'additionne jamais. Oneway réunit l'heure du rendez-vous, le trajet, la préparation et une marge de sécurité au même endroit, pour toujours savoir quand sortir.",
-      "status": "En cours",
       "features": [
         {
           "title": "Calcul de l'heure de départ",
@@ -332,41 +310,11 @@
           "title": "Historique et favoris",
           "description": "Réutilisez vos derniers calculs et vos destinations enregistrées."
         }
-      ],
-      "metadata": [
-        {
-          "label": "Rôle",
-          "value": [
-            "Designer",
-            "Développeur"
-          ]
-        },
-        {
-          "label": "Année",
-          "value": [
-            "2026"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "Aucun"
-          ]
-        },
-        {
-          "label": "Catégorie",
-          "value": [
-            "Front-end"
-          ]
-        }
       ]
     },
     "talor": {
-      "category": "SaaS",
-      "type": "Application de gestion de tâches",
       "description": "Une application web de prise de notes et d'écriture collaborative, pensée pour les pétites équipes, les étudiants et les auteurs. Elle transforme des notes éparses en histoires abouties, du premier jet jusqu'à la publication, dans un seul espace.",
-      "overview": "Les tâches se perdent quand elles vivent dans des discussions et des listes éparpillées. Talor les rassemble sur des tableaux Kanban partagés, où le travail se déplace d'une étape à l'autre et reste suivi par toute l'équipe.",
-      "status": "En cours",
+      "overview": "Les notes et les brouillons finissent éparpillés entre plusieurs applications et fichiers, et les bonnes idées ne deviennent jamais de vraies histoires. Talor les réunit dans un seul espace : les notes se transforment en brouillons, avancent étape par étape sur un kanban et s'affinent avec l'équipe.",
       "features": [
         {
           "title": "Des notes aux histoires",
@@ -380,41 +328,11 @@
           "title": "Ecriture à plusieurs",
           "description": "Rôles, suggestions de modifications et commentaires par paragraphe, avec un lien de lecture à partager sans compte."
         }
-      ],
-      "metadata": [
-        {
-          "label": "Rôle",
-          "value": [
-            "Développeur full-stack"
-          ]
-        },
-        {
-          "label": "Année",
-          "value": [
-            "2026"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "React/Vite",
-            "NestJS"
-          ]
-        },
-        {
-          "label": "Catégorie",
-          "value": [
-            "Full-stack"
-          ]
-        }
       ]
     },
     "melodayz-music": {
-      "category": "Application web",
-      "type": "Plateforme musicale",
       "description": "Une plateforme moderne de streaming musical avec des recommandations personnalisées et une lecture audio fluide.",
       "overview": "Les applications musicales ont tendance à enfouir ce que l'on veut vraiment écouter. MelodayzMusic privilégie la découverte par ambiance et des sélections personnalisées, avec une architecture full-stack pensée pour une lecture fluide et ininterrompue.",
-      "status": "En cours",
       "features": [
         {
           "title": "Recherche par ambiance",
@@ -428,41 +346,11 @@
           "title": "Lecture fluide",
           "description": "Un son continu et sans coupure."
         }
-      ],
-      "metadata": [
-        {
-          "label": "Rôle",
-          "value": [
-            "Développeur full-stack"
-          ]
-        },
-        {
-          "label": "Année",
-          "value": [
-            "2025"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "Next.js",
-            "NestJS"
-          ]
-        },
-        {
-          "label": "Catégorie",
-          "value": [
-            "Full-stack"
-          ]
-        }
       ]
     },
     "portfolio": {
-      "category": "Portfolio",
-      "type": "Site portfolio",
       "description": "Un site personnel bilingue, avec une interface soignée, rapide et accessible.",
       "overview": "Un portfolio doit montrer le travail et le soin qui l'accompagne. Ce site présente mes projets en anglais et en français, avec une interface pensée pour être rapide, soignée et accessible sur tous les appareils.",
-      "status": "Terminé",
       "features": [
         {
           "title": "Bilingue",
@@ -475,33 +363,6 @@
         {
           "title": "Accessible",
           "description": "Utilisable sur tous les appareils et par tout le monde."
-        }
-      ],
-      "metadata": [
-        {
-          "label": "Rôle",
-          "value": [
-            "Designer",
-            "Développeur"
-          ]
-        },
-        {
-          "label": "Année",
-          "value": [
-            "2026"
-          ]
-        },
-        {
-          "label": "Framework",
-          "value": [
-            "Next.js"
-          ]
-        },
-        {
-          "label": "Catégorie",
-          "value": [
-            "Full-stack"
-          ]
         }
       ]
     }
@@ -608,5 +469,40 @@
   "Social": {
     "sendMessage": "Envoyez-moi un message sur {name}",
     "whatsappText": "Bonjour Christo"
+  },
+  "WorkTerms": {
+    "category": {
+      "productivity": "Productivité",
+      "creative-tools": "Outils créatifs",
+      "entertainment": "Divertissement",
+      "personal-branding": "Image personnelle"
+    },
+    "status": {
+      "in-progress": "En cours",
+      "completed": "Terminé",
+      "mvp": "MVP"
+    },
+    "scope": {
+      "frontend": "Front-end",
+      "fullstack": "Full-stack"
+    },
+    "role": {
+      "fullstack-developer": "Développeur full-stack",
+      "developer": "Développeur",
+      "designer": "Designer"
+    },
+    "type": {
+      "web-app": "Application web",
+      "saas": "SaaS",
+      "cli": "CLI",
+      "website": "Site web"
+    },
+    "subcategory": {
+      "image-processing": "Traitement d'images",
+      "time-management": "Gestion du temps",
+      "writing-and-notes": "Écriture et prise de notes",
+      "music-streaming": "Streaming musical",
+      "portfolio": "Portfolio"
+    }
   }
 }

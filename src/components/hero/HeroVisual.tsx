@@ -1,6 +1,5 @@
 'use client';
 
-import { Plus } from 'lucide-react';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 import { stats } from '@/src/data/stats';
@@ -44,9 +43,15 @@ export function HeroVisual() {
           />
         </motion.div>
 
-        <div className="absolute inset-0 z-10 bg-[radial-gradient(circle,rgba(115,115,115)_1px,transparent_1px)] dark:bg-[radial-gradient(circle,rgba(148,163,184,0.6)_1px,transparent_1px)] bg-size-[24px_24px] opacity-50 mask-[radial-gradient(circle_at_center,black_35%,transparent_100%)] [-webkit-mask-image:radial-gradient(circle_at_center,black_35%,transparent_100%)]"></div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 bg-[radial-gradient(circle,rgba(115,115,115)_1px,transparent_1px)] dark:bg-[radial-gradient(circle,rgba(148,163,184,0.6)_1px,transparent_1px)] bg-size-[24px_24px] opacity-50 mask-[radial-gradient(circle_at_center,black_35%,transparent_100%)] [-webkit-mask-image:radial-gradient(circle_at_center,black_35%,transparent_100%)]"
+        />
 
-        <div className="absolute bottom-15 sm:bottom-6 z-10 flex lg:bottom-40">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-15 sm:bottom-6 z-10 flex lg:bottom-40"
+        >
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
@@ -55,22 +60,17 @@ export function HeroVisual() {
             />
           ))}
         </div>
-
-        {/* <div className="absolute left-8 top-10 z-20 size-3 rounded-full border-3 border-foreground md:left-30 md:top-20 md:size-4"></div>
-      <div className="absolute bottom-50 right-14 z-20 md:bottom-80 md:right-38">
-        <Plus className="size-5" />
-      </div> */}
       </div>
 
       {projectsStat && (
-        <div className="absolute bottom-15  lg:bottom-40 -left-4 z-20 rounded-2xl border border-border bg-background/70 px-4 py-2.5 backdrop-blur-md lg:-left-16">
+        <p className="absolute bottom-15 lg:bottom-40 -left-4 z-20 rounded-2xl border border-border bg-background/70 px-4 py-2.5 backdrop-blur-md lg:-left-16">
           <span className="block font-display text-base font-bold leading-tight">
             {t('projects', {
               count: `${projectsStat.value}${projectsStat.suffix}`,
             })}
           </span>
           <span className="text-xs text-muted-foreground">{t('shipped')}</span>
-        </div>
+        </p>
       )}
     </div>
   );

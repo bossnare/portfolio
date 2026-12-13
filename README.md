@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Christo Razafimanga — Portfolio
 
-## Getting Started
+Bilingual (EN / FR) portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4** and **next-intl**.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev        # http://localhost:3000
+bun run build      # production build
+bun run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## URLs and languages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- English keeps the original URLs: `/`, `/about`, `/works/trimly`…
+- French lives under `/fr`: `/fr`, `/fr/about`, `/fr/works/trimly`…
+- Each page exposes `canonical`, `hreflang` (`en`, `fr`, `x-default`), a localized sitemap and JSON-LD.
+- Texts live in `messages/en.json` and `messages/fr.json` (same keys in both files).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+app/
+  [locale]/            Pages (thin: metadata + composition of components)
+    layout.tsx         <html lang>, providers, header/footer, skip link, JSON-LD
+    page.tsx · about/ · works/ · works/[id]/ · experience/ · contact/ · cv/
+  globals.css · robots.ts · sitemap.ts
+messages/              en.json · fr.json
+proxy.ts               next-intl routing (Next 16 "proxy")
+src/
+  components/
+    layout/header/     Header, NavTab, Logo, LanguageSwitch, ThemeToggle
+    layout/footer/     Footer, SocialLinks
+    hero/              Hero, HeroContent, HeroVisual, Availability
+    home/              AboutMe, FeaturedWorks (home sections)
+    about/             Intro, PersonalInformation, StatsImpacts, SkillsExpertise, Education…
+    works/             ProjectCard, HowIWork, WorksSummary, WorkLogo
+    works/detail/      WorkHeader, WorkCover, WorkMeta, WorkOverview, WorkGallery, OtherWorks
+    experience/        ExpertiseCard, ExperienceItem
+    contact/           ContactCard
+    cv/                CvCard
+    shared/            Page, PageHeader, Section, MaskedIcon, AppLinks, LetsWork
+    providers/         ThemeProvider, ThemeClassKeeper
+    ui/                button, button-link, tag, pill
+  data/                Non-translatable data (works, stacks, skills, contacts…)
+  hooks/               use-navigation, use-reveal, use-active-path
+  i18n/                routing, navigation, request, seo helpers
+  lib/ · utils/        cn(), handleWait()
+public/                images, icons, CV (PDF)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Conventions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Import with the `@/src/...` alias (no deep relative paths).
+- One component per file, PascalCase file names; hooks and utilities use kebab-case.
+- Visible text never lives in components or `data/`: add a key to **both** `messages/*.json`.
+- Use `Link`, `useRouter`, `usePathname` from `@/src/i18n/navigation` (locale-aware), not from `next/*`.
+- Works (`src/data/works.ts`) hold language-neutral codes only: `type` (web-app, saas, cli, website), `category` (productivity…), `subcategory` (time-management…), `status`, `scope`, `roles`, `origin`, and `technologies` (`framework: true` marks the main frameworks). Their labels are in `WorkTerms`, their texts in `WorkItems.<id>`; `gallery` lists extra screenshots.
+- Semantics: one `<h1>` per page, heading levels never skipped, lists for lists, `aria-hidden` on decoration.
