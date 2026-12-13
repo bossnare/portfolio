@@ -189,6 +189,7 @@ export const works: Work[] = [
       tech('Tailwind CSS'),
       tech('TypeScript'),
       tech('Next.js', true),
+      tech('i18n'),
     ],
     link: 'https://christorazafimanga.is-a.dev',
     github: 'https://github.com/bossnare/portfolio',
@@ -197,6 +198,7 @@ export const works: Work[] = [
       'portfolio-mockup-about.png',
       'portfolio-mockup-works.png',
       'portfolio-mockup-work-detail.png',
+      'portfolio-mockup-oneway-detail.png'
     ],
     logoIcon: 'letsgochris.svg',
     color: '#191414',
