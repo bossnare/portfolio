@@ -28,7 +28,7 @@ export function WorkGallery({ brandName, images }: WorkGalleryProps) {
               src={`/images/gallery/${file}`}
               alt={t('screenAlt', { name: brandName, n: i + 1 })}
               fill
-              quality={90}
+              quality={98}
               sizes="(min-width: 768px) 480px, 350px"
               className="object-cover"
             />

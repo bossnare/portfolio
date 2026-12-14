@@ -168,11 +168,11 @@ export const works: Work[] = [
     ],
     link: 'https://melodayzmusic.vercel.app',
     github: 'https://github.com/bossnare/melodayzmusic',
-    coverImage: 'melodayzmusic-dashboard-screenshot.png',
+    coverImage: 'melodayzmusic-hero.png',
     gallery: [],
     logoIcon: 'melodayzmusic.svg',
-    color: '#296EC9',
-    textColor: '#f5f5f5',
+    color: '#4169E1',
+    textColor: '#f1f1f1',
   },
   {
     id: 'portfolio',
@@ -198,7 +198,7 @@ export const works: Work[] = [
       'portfolio-mockup-about.png',
       'portfolio-mockup-works.png',
       'portfolio-mockup-work-detail.png',
-      'portfolio-mockup-oneway-detail.png'
+      'portfolio-mockup-oneway-detail.png',
     ],
     logoIcon: 'letsgochris.svg',
     color: '#191414',
