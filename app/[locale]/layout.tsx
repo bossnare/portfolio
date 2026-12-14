@@ -12,6 +12,7 @@ import { Header } from '@/src/components/layout/header/Header';
 import { ThemeProvider } from '@/src/components/providers/ThemeProvider';
 import { ThemeClassKeeper } from '@/src/components/providers/ThemeClassKeeper';
 import '../globals.css';
+import { SmoothAnchor } from '@/src/components/providers/smooth-anchor';
 
 const clashDisplay = localFont({
   src: '../fonts/ClashDisplay-Variable.woff2',
@@ -139,6 +140,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
     >
       <body className="font-sans font-[optical-sizing:auto] flex flex-col">
         <NextIntlClientProvider>
+          <SmoothAnchor />
           <ThemeProvider
             attribute="class"
             defaultTheme="dark"
