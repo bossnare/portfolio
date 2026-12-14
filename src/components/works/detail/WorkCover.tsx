@@ -14,7 +14,7 @@ export function WorkCover({ work }: { work: Work }) {
         fill
         // Real rendered width: 1152px (max-w-6xl) on desktop, full width below.
         sizes="(min-width: 1152px) 1152px, (min-width: 768px) 100vw, calc(100vw - 2rem)"
-        quality={90}
+        quality={98}
         className="object-cover"
       />
     </figure>
