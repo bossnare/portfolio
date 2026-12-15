@@ -55,6 +55,7 @@ export function ProjectCard({ work, className }: ProjectCardProps) {
           {tTerms(`type.${work.type}`)}
         </Tag>
         <Image
+          quality={95}
           src={`/images/${work.coverImage}`}
           alt={t('previewAlt', { name: work.brandName })}
           fill
