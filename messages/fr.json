@@ -141,6 +141,18 @@
         }
       }
     },
+    "softSkills": {
+      "title": "Compétences humaines",
+      "description": "Les qualités qui guident ma façon de travailler, de collaborer et de relever les défis.",
+      "items": {
+        "autonomy": "Autonomie",
+        "detail": "Rugueur",
+        "analytic": "Esprit d'analyse",
+        "adaptability": "Adaptabilité",
+        "curiosity": "Curiosité technique",
+        "problem-solving": "Résolution de problèmes"
+      }
+    },
     "beyond": {
       "title": "Au-delà du code / Centres d'intérêt",
       "description": "Je suis plus qu'un développeur. Voici quelques-unes des choses qui m'inspirent chaque jour.",

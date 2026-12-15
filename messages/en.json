@@ -141,6 +141,18 @@
         }
       }
     },
+    "softSkills": {
+      "title": "Soft Skills",
+      "description": "The qualities that shape how I work, collaborate, and approach challenges.",
+      "items": {
+        "autonomy": "Autonomy",
+        "detail": "Attention to detail",
+        "analytic": "Analytic Thinking",
+        "adaptability": "Adaptability",
+        "curiosity": "Technical Curiosity",
+        "problem-solving": "Problem Solving"
+      }
+    },
     "beyond": {
       "title": "Beyond code / Interests",
       "description": "I'm more than a developer. Here are a few things that inspire me every day.",

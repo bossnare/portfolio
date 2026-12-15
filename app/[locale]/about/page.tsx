@@ -13,6 +13,7 @@ import { LetsWork } from '@/src/components/shared/LetsWork';
 import { SkillsExpertise } from '@/src/components/about/SkillsExpertise';
 import { Education } from '@/src/components/about/Education';
 import { BeyondCode } from '@/src/components/about/BeyondCode';
+import { SoftSkills } from '@/src/components/about/SoftSkills';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -47,6 +48,7 @@ export default async function AboutPage({ params }: Props) {
       <StatsImpacts />
       <SkillsExpertise />
       <Education />
+      <SoftSkills />
       <BeyondCode />
       <LetsWork />
     </Page>
