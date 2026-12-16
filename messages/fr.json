@@ -144,12 +144,18 @@
       "title": "Compétences humaines",
       "description": "Les qualités qui guident ma façon de travailler, de collaborer et de relever les défis.",
       "items": {
-        "autonomy": "Autonomie",
-        "detail": "Rugueur",
-        "analytic": "Esprit d'analyse",
-        "adaptability": "Adaptabilité",
-        "curiosity": "Curiosité technique",
-        "problem-solving": "Résolution de problèmes"
+        "autonomy": {
+          "title": "Autonomie",
+          "hintProof": "Réalisation de Talor en solo, de l'idée à la mise en ligne"
+        },
+        "detail": {
+          "title": "Souci du détail",
+          "hintProof": "Conception d'une interface soignée avec Adobe pour MelodayzMusic"
+        },
+        "problem-solving": {
+          "title": "Résolution de problèmes",
+          "hintProof": "Refonte d'une architecture désorganisée sur le projet MelodayzMusic"
+        }
       }
     },
     "beyond": {

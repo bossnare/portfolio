@@ -144,12 +144,18 @@
       "title": "Soft Skills",
       "description": "The qualities that shape how I work, collaborate, and approach challenges.",
       "items": {
-        "autonomy": "Autonomy",
-        "detail": "Attention to detail",
-        "analytic": "Analytic Thinking",
-        "adaptability": "Adaptability",
-        "curiosity": "Technical Curiosity",
-        "problem-solving": "Problem Solving"
+        "autonomy": {
+          "title": "Autonomy",
+          "hintProof": "Built Talor solo, from idea to lauch"
+        },
+        "detail": {
+          "title": "Attention to detail",
+          "hintProof": "Built a polished UI with Adobe for MelodayzMusic"
+        },
+        "problem-solving": {
+          "title": "Problem Solving",
+          "hintProof": "Refactored a messy architecture on project MelodayzMusic"
+        }
       }
     },
     "beyond": {
