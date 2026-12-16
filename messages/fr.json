@@ -87,14 +87,13 @@
       "studio": "Studio indépendant",
       "studioText": "Une initiative pour créer des solutions numériques utiles grâce à la technologie et au design.",
       "markAlt": "logo",
-      "infoStudioLabel": "Studio numérique",
       "infoFoundedLabel": "Fondé",
       "infoFoundedValue": "23 septembre 2026"
     },
     "personal": {
       "title": "Informations personnelles",
       "role": "Développeur web full-stack et designer",
-      "text": "Je suis Razafimanga Gervais Christo, connu professionnellement sous le nom de Christo Razafimanga, développeur web full-stack et designer malgache basé à Antananarivo, Madagascar. Né le 9 décembre 2003, je parle malgache et anglais et je suis prêt à travailler dans la technologie, le développement logiciel et le design.",
+      "text": "Je suis Razafimanga Gervais Christo, connu professionnellement sous le nom de Christo Razafimanga, développeur web full-stack et designer malgache basé à Antananarivo, Madagascar. Je parle malgache et anglais et je suis prêt à travailler dans la technologie, le développement logiciel et le design.",
       "photoAlt": "photo-de-christo"
     },
     "statsTitle": "Mes chiffres et mon impact",
@@ -106,7 +105,7 @@
         "frontend": "Frontend",
         "backend": "Backend",
         "database": "Base de données",
-        "design": "Design et outils"
+        "design": "DevOps / Design / outils"
       },
       "expertise": "Niveau d'expertise",
       "levels": {
