@@ -1,10 +1,12 @@
+import { works } from '@/src/data/works';
 import { useTranslations } from 'next-intl';
 
 export function WorksSummary() {
   const t = useTranslations('Works.summary');
+  const projectLength = works.length;
 
   const items = [
-    { value: '04', label: t('selected') },
+    { value: `${projectLength}`, label: t('selected') },
     { value: '08+', label: t('iterations') },
     { value: '100%', label: t('care') },
   ];

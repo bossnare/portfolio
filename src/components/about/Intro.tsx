@@ -14,9 +14,7 @@ export const Intro = () => {
           <p className="max-w-2xl font-display font-medium text-2xl leading-snug">
             {t('p1')}
           </p>
-          <p className="max-w-xl leading-7 text-muted-foreground">
-            {t('p2')}
-          </p>
+          <p className="max-w-xl leading-7 text-muted-foreground">{t('p2')}</p>
         </div>
 
         <div className="flex flex-col gap-5 border-t-2 border-foreground bg-card p-5 md:border-l-2 md:border-t-0 md:p-7">
@@ -38,17 +36,10 @@ export const Intro = () => {
             </div>
           </div>
 
-          <p className="leading-7 text-muted-foreground">
-            {t('studioText')}
-          </p>
+          <p className="leading-7 text-muted-foreground">{t('studioText')}</p>
 
           <dl className="grid grid-cols-2 gap-4 border-t border-border pt-4">
             {[
-              {
-                label: t('infoStudioLabel'),
-                value: intro.letsgochris.name,
-                valueClassName: 'font-semibold',
-              },
               {
                 label: t('infoFoundedLabel'),
                 value: t('infoFoundedValue'),

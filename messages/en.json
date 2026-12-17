@@ -87,14 +87,13 @@
       "studio": "Independent studio",
       "studioText": "Is an initiative to create meaningful digital solutions through technology and design.",
       "markAlt": "mark",
-      "infoStudioLabel": "Digital Studio",
       "infoFoundedLabel": "Founded",
       "infoFoundedValue": "September 23, 2026"
     },
     "personal": {
       "title": "Personal Information",
       "role": "Full-stack web developer and designer",
-      "text": "I am Razafimanga Gervais Christo, professionally known as Christo Razafimanga, a Malagasy full-stack web developer and designer based in Antananarivo, Madagascar. Born on December 9, 2003, I speak Malagasy and English and am ready to work about technology, software development, design.",
+      "text": "I am Razafimanga Gervais Christo, professionally known as Christo Razafimanga, a Malagasy full-stack web developer and designer based in Antananarivo, Madagascar. I speak Malagasy and English and am ready to work in technology, software development, design.",
       "photoAlt": "christo-profile"
     },
     "statsTitle": "My stats & impacts",
@@ -106,7 +105,7 @@
         "frontend": "Frontend",
         "backend": "Backend",
         "database": "Database",
-        "design": "Design & Tools"
+        "design": "DevOps / Design / AI"
       },
       "expertise": "Expertise Level",
       "levels": {
@@ -145,12 +144,18 @@
       "title": "Soft Skills",
       "description": "The qualities that shape how I work, collaborate, and approach challenges.",
       "items": {
-        "autonomy": "Autonomy",
-        "detail": "Attention to detail",
-        "analytic": "Analytic Thinking",
-        "adaptability": "Adaptability",
-        "curiosity": "Technical Curiosity",
-        "problem-solving": "Problem Solving"
+        "autonomy": {
+          "title": "Autonomy",
+          "hintProof": "Built Talor solo, from idea to lauch"
+        },
+        "detail": {
+          "title": "Attention to detail",
+          "hintProof": "Built a polished UI with Adobe for MelodayzMusic"
+        },
+        "problem-solving": {
+          "title": "Problem Solving",
+          "hintProof": "Refactored a messy architecture on project MelodayzMusic"
+        }
       }
     },
     "beyond": {

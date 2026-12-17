@@ -43,7 +43,7 @@ export function ProjectCard({ work, className }: ProjectCardProps) {
       className={cn(
         'group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card',
         'transition-[border-color,transform] duration-300 motion-reduce:transition-none',
-        'hover:border-secondary/40 active:scale-[0.985]',
+        'hover:border-secondary/40 active:border-secondary/40 active:scale-[0.985]',
         'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-secondary',
         'before:absolute before:inset-0 active:before:opacity-100 before:opacity-0 before:bg-muted/50 before:z-12 before:pointer-events-none',
         className
