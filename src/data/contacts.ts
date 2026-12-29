@@ -15,7 +15,7 @@ export const contacts = [
   {
     key: 'whatsapp',
     icon: 'message',
-    contact: "LET'S GO CHRIS",
+    contact: 'Inbox me',
     link: 'https://wa.me/261382742449',
   },
 ];

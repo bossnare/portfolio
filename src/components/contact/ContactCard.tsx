@@ -48,7 +48,9 @@ export function ContactCard({ contact }: { contact: Contact }) {
             handleWait(() => goTo({ href: link, openExternal: true }), 500);
           }}
         >
-          {contact.contact}
+          {contact.key === 'whatsapp'
+            ? t(`items.${contact.key}.contactHint`)
+            : contact.contact}
         </a>
       </div>
     </article>

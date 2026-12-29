@@ -194,7 +194,8 @@
       },
       "whatsapp": {
         "name": "WhatsApp",
-        "content": "Démarrons une conversation."
+        "content": "Démarrons une conversation.",
+        "contactHint": "Discutons d'une opportunité"
       }
     },
     "emailSubject": "Demande via le portfolio",

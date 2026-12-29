@@ -48,6 +48,7 @@ export function Button({
   return (
     <button
       type={type}
+      data-ripple=""
       className={cn(buttonVariants({ variant, size }), className)}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}

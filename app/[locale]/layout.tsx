@@ -11,8 +11,10 @@ import { Footer } from '@/src/components/layout/footer/Footer';
 import { Header } from '@/src/components/layout/header/Header';
 import { ThemeProvider } from '@/src/components/providers/ThemeProvider';
 import { ThemeClassKeeper } from '@/src/components/providers/ThemeClassKeeper';
+import { RippleRoot } from '@/src/components/providers/RippleRoot';
 import '../globals.css';
 import { SmoothAnchor } from '@/src/components/providers/smooth-anchor';
+import { MotionConfig } from 'motion/react';
 
 const clashDisplay = localFont({
   src: '../fonts/ClashDisplay-Variable.woff2',
@@ -140,35 +142,38 @@ export default async function RootLayout({ children, params }: LayoutProps) {
     >
       <body className="font-sans font-[optical-sizing:auto] flex flex-col">
         <NextIntlClientProvider>
-          <SmoothAnchor />
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <ThemeClassKeeper />
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-2000 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg"
+          <MotionConfig reducedMotion="user">
+            <SmoothAnchor />
+            <RippleRoot />
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="dark"
+              enableSystem
+              disableTransitionOnChange
             >
-              {tHeader('skipToContent')}
-            </a>
-            <div className="flex flex-col items-center justify-center flex-1 min-h-screen">
-              <Header />
-              <main
-                id="main-content"
-                tabIndex={-1}
-                className="w-full pt-8 pb-20 md:pt-0 focus:outline-none"
+              <ThemeClassKeeper />
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-2000 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg"
               >
-                {children}
-              </main>
-              <Footer />
-            </div>
+                {tHeader('skipToContent')}
+              </a>
+              <div className="flex flex-col items-center justify-center flex-1 min-h-screen">
+                <Header />
+                <main
+                  id="main-content"
+                  tabIndex={-1}
+                  className="w-full pt-8 pb-20 md:pt-0 focus:outline-none"
+                >
+                  {children}
+                </main>
+                <Footer />
+              </div>
 
-            {/* <GoogleAnalytics /> */}
-            <Analytics />
-          </ThemeProvider>
+              {/* <GoogleAnalytics /> */}
+              <Analytics />
+            </ThemeProvider>
+          </MotionConfig>
         </NextIntlClientProvider>
         {/* jsonLd - SEO */}
         <script
