@@ -1,9 +1,5 @@
 'use client';
 
-import { Download, Menu, X } from 'lucide-react';
-import { motion } from 'motion/react';
-import { useTranslations } from 'next-intl';
-import { useId, useState } from 'react';
 import { LanguageSwitch } from '@/src/components/layout/header/LanguageSwitch';
 import { WordMark } from '@/src/components/layout/header/Logo';
 import { NavTab, tabs } from '@/src/components/layout/header/NavTab';
@@ -12,6 +8,10 @@ import { buttonVariants } from '@/src/components/ui/button';
 import { Link, usePathname } from '@/src/i18n/navigation';
 import { cn } from '@/src/lib/utils';
 import { handleWait } from '@/src/utils/handle-wait';
+import { Download, Menu, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useTranslations } from 'next-intl';
+import { useId, useState } from 'react';
 
 const CV_URL = '/christo_razafimanga_cv.pdf';
 
@@ -59,13 +59,32 @@ export function Header() {
           <a
             className={cn(
               buttonVariants({ variant: 'outline', size: 'xs' }),
-              'hidden lg:inline-flex'
+              'group hidden overflow-hidden lg:inline-flex'
             )}
             href={CV_URL}
             download
+            aria-label={t('downloadCv')}
           >
-            {t('downloadCv')}
-            <Download className="size-4" aria-hidden="true" />
+            <span className="flex items-center" aria-hidden="true">
+              {/* Short label: collapses on hover */}
+              <span className="grid grid-cols-[1fr] opacity-100 transition-[grid-template-columns,opacity,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-cols-[0fr] group-hover:-translate-y-2 group-hover:opacity-0 group-focus-visible:grid-cols-[0fr] group-focus-visible:-translate-y-2 group-focus-visible:opacity-0 motion-reduce:transition-none">
+                <span className="min-w-0 overflow-hidden whitespace-nowrap">
+                  CV
+                </span>
+              </span>
+
+              {/* Full label: expands on hover */}
+              <span className="grid translate-y-2 grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-cols-[1fr] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:grid-cols-[1fr] group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none">
+                <span className="min-w-0 overflow-hidden whitespace-nowrap">
+                  {t('downloadCv')}
+                </span>
+              </span>
+            </span>
+
+            <Download
+              className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5 group-focus-visible:translate-y-0.5 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
           </a>
           <LanguageSwitch />
           <button
