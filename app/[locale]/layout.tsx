@@ -11,6 +11,7 @@ import { Footer } from '@/src/components/layout/footer/Footer';
 import { Header } from '@/src/components/layout/header/Header';
 import { ThemeProvider } from '@/src/components/providers/ThemeProvider';
 import { ThemeClassKeeper } from '@/src/components/providers/ThemeClassKeeper';
+import { RippleRoot } from '@/src/components/providers/RippleRoot';
 import '../globals.css';
 import { SmoothAnchor } from '@/src/components/providers/smooth-anchor';
 import { MotionConfig } from 'motion/react';
@@ -143,6 +144,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
         <NextIntlClientProvider>
           <MotionConfig reducedMotion="user">
             <SmoothAnchor />
+            <RippleRoot />
             <ThemeProvider
               attribute="class"
               defaultTheme="dark"
