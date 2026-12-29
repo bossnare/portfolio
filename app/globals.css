@@ -129,7 +129,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .typewriter {
+  .animate-typewriter {
     animation: none;
     width: 14ch;
   }
