@@ -194,7 +194,8 @@
       },
       "whatsapp": {
         "name": "WhatsApp",
-        "content": "Start a conversation."
+        "content": "Start a conversation.",
+        "contactHint": "Discuss an opportunity"
       }
     },
     "emailSubject": "Portfolio Inquiry",
