@@ -88,6 +88,7 @@ export function Header() {
           </a>
           <LanguageSwitch />
           <button
+            data-ripple
             type="button"
             aria-label={isOpenMenu ? t('closeMenu') : t('menu')}
             aria-expanded={isOpenMenu}
