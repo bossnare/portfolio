@@ -16,7 +16,7 @@ export function BeyondCode() {
       <ul className="flex flex-wrap gap-5">
         {interests.map((interest) => (
           <li key={interest.key} className="flex flex-col items-center gap-2">
-            <div className="size-24 sm:size-32 flex items-center justify-center shadow-lg bg-secondary text-secondary-foreground dark:bg-muted/80 dark:text-neutral-300 rounded-full">
+            <div data-ripple className="size-24 sm:size-32 flex items-center justify-center shadow-lg bg-secondary text-secondary-foreground dark:bg-muted/80 dark:text-neutral-300 rounded-full">
               <interest.icon
                 aria-hidden="true"
                 className="size-9 sm:size-12 stroke-[1.8]"
