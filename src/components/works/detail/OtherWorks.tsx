@@ -20,6 +20,7 @@ export function OtherWorks({ works }: { works: Work[] }) {
         {works.map((other) => (
           <li key={other.id} className="border-b border-border">
             <Link
+              data-ripple
               href={`/works/${other.id}`}
               className="flex items-center gap-4 py-4 transition-colors group active:opacity-70"
             >
