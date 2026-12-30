@@ -40,6 +40,7 @@ export function ProjectCard({ work, className }: ProjectCardProps) {
 
   return (
     <article
+      data-ripple
       className={cn(
         'group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card',
         'transition-[border-color,transform] duration-300 motion-reduce:transition-none',

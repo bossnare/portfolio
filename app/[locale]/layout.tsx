@@ -15,6 +15,7 @@ import { RippleRoot } from '@/src/components/providers/RippleRoot';
 import '../globals.css';
 import { SmoothAnchor } from '@/src/components/providers/smooth-anchor';
 import { MotionConfig } from 'motion/react';
+import { ImagePreview } from '@/src/components/layout/ImagePreview';
 
 const clashDisplay = localFont({
   src: '../fonts/ClashDisplay-Variable.woff2',
@@ -170,6 +171,17 @@ export default async function RootLayout({ children, params }: LayoutProps) {
                 <Footer />
               </div>
 
+              <div className="fixed inset-0 hidden bg-black/70 z-999">
+                <div className="h-full mx-auto py-auto max-w-[1200px]">
+                  <ImagePreview
+                    className="size-full"
+                    src="/images/profile.png"
+                    width={1000}
+                    height={1000}
+                    alt=""
+                  />
+                </div>
+              </div>
               {/* <GoogleAnalytics /> */}
               <Analytics />
             </ThemeProvider>

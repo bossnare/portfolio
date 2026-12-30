@@ -50,6 +50,7 @@ export function HowIWork() {
 
           return (
             <li
+              data-ripple
               key={title}
               onMouseEnter={() => setActive(i)}
               className={`relative overflow-hidden border-t border-border first:border-t-0 md:basis-0 md:border-t-0 md:border-l md:first:border-l-0 md:transition-[flex-grow] md:duration-500 md:ease-out motion-reduce:transition-none ${

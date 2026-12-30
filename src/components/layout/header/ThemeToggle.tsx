@@ -4,6 +4,7 @@ import { Moon, Sun } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
+import { Button } from '../../ui/button';
 
 const subscribe = () => () => {};
 
@@ -19,9 +20,10 @@ export function ThemeToggle() {
   const isDark = resolvedTheme === 'dark';
 
   return (
-    <button
-      type="button"
-      className="flex items-center justify-center border rounded-full size-11 md:size-10 hover:bg-accent border-input active:bg-accent"
+    <Button
+      size="icon"
+      variant="outline"
+      className="md:size-10"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={mounted ? (isDark ? t('toLight') : t('toDark')) : t('toggle')}
     >
@@ -31,6 +33,6 @@ export function ThemeToggle() {
         ) : (
           <Moon aria-hidden="true" className="size-4.5" />
         ))}
-    </button>
+    </Button>
   );
 }

@@ -31,6 +31,7 @@ export function WorkHeader({ work }: { work: Work }) {
         <div className="flex flex-wrap items-center gap-3 mt-2">
           {work.link && (
             <OpenExternalLink
+              data-ripple
               href={work.link}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-display font-semibold text-primary-foreground transition hover:brightness-110 active:scale-[0.98] active:opacity-80"
             >
@@ -40,6 +41,7 @@ export function WorkHeader({ work }: { work: Work }) {
           )}
           {work.github && (
             <OpenExternalLink
+              data-ripple
               href={work.github}
               aria-label={t('sourceAria', { name: work.brandName })}
               className="inline-flex items-center justify-center h-12 gap-2 px-5 font-medium transition-colors border rounded-full border-border hover:border-primary/50 hover:text-primary active:opacity-70"

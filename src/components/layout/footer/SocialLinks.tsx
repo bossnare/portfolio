@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { MaskedIcon } from '@/src/components/shared/MaskedIcon';
+import { ButtonLink } from '../../ui/button-link';
 
 const socialLinks = [
   {
@@ -31,7 +32,9 @@ export function SocialLinks() {
     <ul className="flex gap-4">
       {socialLinks.map((socialLink) => (
         <li key={socialLink.icon}>
-          <a
+          <ButtonLink
+            size="icon"
+            variant="ghost"
             href={
               socialLink.name === 'WhatsApp'
                 ? `${socialLink.href}?text=${encodeURIComponent(t('whatsappText'))}`
@@ -41,10 +44,13 @@ export function SocialLinks() {
             aria-label={t('sendMessage', { name: socialLink.name })}
             target="_blank"
             rel="noopener noreferrer"
-            className="block p-3 rounded-full bg-[#242424]/40 hover:opacity-80 active:bg-[#242424]"
+            className="rounded-full bg-[#242424]/40 active:bg-[#242424]"
           >
-            <MaskedIcon icon={socialLink.icon} className="size-5 bg-[#f5f5f5]!" />
-          </a>
+            <MaskedIcon
+              icon={socialLink.icon}
+              className="size-5 bg-[#f5f5f5]!"
+            />
+          </ButtonLink>
         </li>
       ))}
     </ul>

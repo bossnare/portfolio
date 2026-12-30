@@ -27,6 +27,7 @@ export function LanguageSwitch() {
 
         return (
           <Link
+            data-ripple
             key={lng}
             href={pathname}
             locale={lng}

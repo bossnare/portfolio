@@ -14,6 +14,7 @@ export function LetsWork() {
         <p className="mt-1 text-lg font-medium text-foreground">{t('text')}</p>
       </div>
       <Link
+        data-ripple
         href="/contact"
         className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium transition border rounded-full border-border bg-secondary text-secondary-foreground hover:opacity-90 active:opacity-80"
       >
