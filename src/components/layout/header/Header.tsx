@@ -37,7 +37,7 @@ export function Header() {
   const direction = nav.direction;
 
   return (
-    <header className="sticky w-full top-0 z-1000 bg-background dark:bg-black [#131313]">
+    <header className="sticky w-full top-0 z-50 bg-background dark:bg-black [#131313]">
       <div className="flex items-center mx-auto max-w-[1200px] justify-between px-5 py-2.5 md:py-5 xl:px-0">
         <Link data-ripple href="/" aria-label={t('homeLabel')}>
           <WordMark />
