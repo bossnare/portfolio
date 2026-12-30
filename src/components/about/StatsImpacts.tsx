@@ -10,6 +10,7 @@ import { useNavigation } from '@/src/hooks/use-navigation';
 import { useReveal } from '@/src/hooks/use-reveal';
 import { Link } from '@/src/i18n/navigation';
 import { handleWait } from '@/src/utils/handle-wait';
+import { ButtonLink } from '../ui/button-link';
 
 export function StatsImpacts() {
   const t = useTranslations('About');
@@ -47,7 +48,8 @@ export function StatsImpacts() {
         initial={{ opacity: 0, y: 50 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
       >
-        <Link
+        <ButtonLink
+          variant="ghost"
           className="relative flex items-center justify-center w-auto h-12 gap-2 px-6 mt-10 overflow-hidden font-medium transition-colors duration-300 ease-in-out rounded-full hover:text-background hover:shadow-lg hover:outline-transparent active:text-background sm:duration-1200 group font-display outline outline-foreground dark:outline-foreground/70 active:opacity-70"
           href="/works"
           onClick={(e) => {
@@ -61,7 +63,7 @@ export function StatsImpacts() {
             aria-hidden="true"
             className="absolute rounded-full transition-all z-2 size-8 left-[-30%] ease-in-out duration-300 sm:duration-1200 group-active:size-[100rem] group-hover:size-[100rem] bg-foreground"
           />
-        </Link>
+        </ButtonLink>
       </motion.div>
     </section>
   );

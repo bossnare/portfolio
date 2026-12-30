@@ -39,7 +39,7 @@ export function Header() {
   return (
     <header className="sticky w-full top-0 z-1000 bg-background dark:bg-black [#131313]">
       <div className="flex items-center mx-auto max-w-[1200px] justify-between px-5 py-2.5 md:py-5 xl:px-0">
-        <Link href="/" aria-label={t('homeLabel')}>
+        <Link data-ripple href="/" aria-label={t('homeLabel')}>
           <WordMark />
         </Link>
 
@@ -57,6 +57,7 @@ export function Header() {
           <ThemeToggle />
           {/* Plain anchor: the PDF is a static file, it must not get a locale prefix. */}
           <a
+            data-ripple
             className={cn(
               buttonVariants({ variant: 'outline', size: 'xs' }),
               'group hidden overflow-hidden lg:inline-flex'
