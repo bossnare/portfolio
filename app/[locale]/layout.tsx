@@ -171,7 +171,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
                 <Footer />
               </div>
 
-              <div className="fixed inset-0 bg-black/70 z-999">
+              <div className="fixed inset-0 hidden bg-black/70 z-999">
                 <div className="h-full mx-auto py-auto max-w-[1200px]">
                   <ImagePreview
                     className="size-full"
